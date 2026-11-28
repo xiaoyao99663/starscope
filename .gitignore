@@ -6,3 +6,6 @@ dist
 .env.*
 !.env.example
 .workbuddy/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
