@@ -1,0 +1,117 @@
+{
+  "morluto/rea": {
+    "descriptionZh": "给 AI 编程助手用的逆向工程 MCP 工具：它能在没有源码的情况下分析一个应用的功能是怎么实现的，一直追到二进制层面，适合想搞懂别人软件原理的开发者。",
+    "usage": "先装好 Node.js 和 npm\n在待分析项目之外的目录运行 npx rea-agents setup\n选择你的 AI 助手，确认安装方案后重启助手\n也可到 rea.tools 按操作系统查看上手教程",
+    "highlights": ["MCP 接入助手", "本地分析", "深挖到二进制"]
+  },
+  "openclaw/openclaw": {
+    "descriptionZh": "跑在自己电脑上的开源 AI 助手，能接入 Discord、Telegram、WhatsApp 等二十多个聊天渠道，也有各平台原生应用；状态、记忆和密钥都留在自己设备上，适合想要可控私人助手的人。",
+    "usage": "macOS / Linux / WSL2 执行 curl -fsSL https://openclaw.ai/install.sh | bash\nWindows PowerShell 执行 iwr -useb https://openclaw.ai/install.ps1 | iex\n已管理 Node.js 可执行 npm install -g openclaw@latest --allow-scripts=openclaw",
+    "highlights": ["自托管助手", "多聊天渠道", "数据留在本地"]
+  },
+  "nilbuild/developer-roadmap": {
+    "descriptionZh": "roadmap.sh 的开发者学习路线图仓库，把前端、后端、DevOps、AI 工程师等方向的成长路径做成可点击的交互图，适合不知道下一步该学什么的程序员。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的链接访问 roadmap.sh\n挑一条路线图，点击节点查看各个主题的说明\n不确定从哪开始时先看 get started 页面",
+    "highlights": ["交互路线图", "方向齐全", "社区维护"]
+  },
+  "awesome-selfhosted/awesome-selfhosted": {
+    "descriptionZh": "一份自托管软件清单，收录可以部署到自己服务器上的免费网络服务和网页应用，想少依赖 SaaS、自己掌控数据的人可以从这里挑工具。",
+    "usage": "打开 GitHub 仓库阅读 README，按分类查找需要的软件\n也可以用推荐的 HTML 版本 awesome-selfhosted.net 浏览\n发现好的自由软件可按贡献指南提交",
+    "highlights": ["自托管清单", "免费软件", "分类细致"]
+  },
+  "vinta/awesome-python": {
+    "descriptionZh": "Python 生态的精选资源清单，按 Web 开发、数据分析、AI、运维、安全等方向整理了大量框架、库和工具，适合想知道「做某件事该用哪个库」的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按目录分类查找需要的库\n也可到 awesome-python.com 搜索和筛选项目\n按分类定位到具体方向后再逐个比较",
+    "highlights": ["Python 精选", "分类清晰", "可按站搜索"]
+  },
+  "mattpocock/skills": {
+    "descriptionZh": "Matt Pocock 日常使用的编程代理技能集合，特点是小、可组合、能适配任意模型，强调做真正的工程而不是「氛围编程」，适合用 Claude Code、Codex 等工具的开发者。",
+    "usage": "Claude Code 执行 claude plugin install mattpocock-skills@claude-plugins-official\nCodex 依次执行 codex plugin marketplace add mattpocock/skills 和 codex plugin add mattpocock-skills@mattpocock\n在代理里运行 /setup-matt-pocock-skills，按提示回答问题",
+    "highlights": ["小巧可组合", "适配多模型", "真实工程向"]
+  },
+  "obra/superpowers": {
+    "descriptionZh": "给编程代理用的一整套软件开发方法论：让 AI 先问清需求、确认设计，再按计划分步实现并自我检查，技能会自动触发，适合想让代理稳定产出代码的开发者。",
+    "usage": "Claude Code 执行 /plugin install superpowers@claude-plugins-official\n或先执行 /plugin marketplace add obra/superpowers-marketplace，再执行 /plugin install superpowers@superpowers-marketplace\nAntigravity 执行 agy plugin install https://github.com/obra/superpowers",
+    "highlights": ["完整方法论", "技能自动触发", "计划驱动"]
+  },
+  "affaan-m/ECC": {
+    "descriptionZh": "面向 Claude Code、Codex、OpenCode、Cursor 等编程代理的性能优化系统，把技能、直觉、记忆、安全和「先研究再开发」整合在一起，适合重度使用 AI 编码代理的人。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的安装说明操作\nREADME 提供多语言链接，可切换到中文说明阅读",
+    "highlights": ["代理操作系统", "多语言文档", "MIT 许可"]
+  },
+  "practical-tutorials/project-based-learning": {
+    "descriptionZh": "按编程语言分类的「从零做项目」教程清单，涵盖 C/C++、Python、Java、Go、Rust 等语言，适合想通过写解释器、操作系统、数据库这类项目来练手的程序员。",
+    "usage": "打开 GitHub 仓库阅读 README，按语言目录挑选教程\n想贡献教程可先 fork 这个仓库，再按 CONTRIBUTING.md 提交",
+    "highlights": ["项目驱动", "按语言分类", "从零构建"]
+  },
+  "deepseek-ai/deepseek-harness": {
+    "descriptionZh": "DeepSeek 开源的 AI 代理运行框架（dsh），主打「一切都是插件」的架构，还能直接启动网页界面使用，适合想折腾代理插件或做相关开发的程序员。",
+    "usage": "装好 Node.js 后执行 npx @deepseek-ai/dsh web\n默认在 http://127.0.0.1:3080 打开网页界面，加 --no-open 可只启动服务\n从源码运行：git clone 后依次执行 pnpm install、pnpm run build、pnpm dsh web",
+    "highlights": ["一切皆插件", "自带网页界面", "开发者预览"]
+  },
+  "996icu/996.ICU": {
+    "descriptionZh": "围绕「996」工作制发起的开源倡议仓库，整理相关媒体报道、公司名单和一份 Anti 996 License；支持者可以给项目加徽章或补充资料，适合关注开发者工作环境的程序员了解这段历史。",
+    "usage": "打开 GitHub 仓库阅读 README，了解这个倡议的背景和主张\n可按 README 的指引补充名单证据、给项目加徽章或提出建议",
+    "highlights": ["反 996 许可证", "公司名单", "媒体报道"]
+  },
+  "NousResearch/hermes-agent": {
+    "descriptionZh": "Nous Research 做的会「自我成长」的 AI 代理：能在使用中积累技能、记住跨会话的上下文，还能通过 Telegram 等聊天工具远程指挥，适合想长期养一个私人代理的玩家。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的安装说明操作\nREADME 提供中文版本 README.zh-CN.md，可切换阅读",
+    "highlights": ["自我改进", "跨会话记忆", "多平台接入"]
+  },
+  "trimstray/the-book-of-secret-knowledge": {
+    "descriptionZh": "一份面向系统/网络管理员、DevOps、渗透测试和安全研究者的资源合集，把常用的清单、手册、速查表、博客、命令行小技巧和工具汇在一处，适合日常查资料。",
+    "usage": "打开 GitHub 仓库阅读 README，按目录找到需要的分类\n这个仓库主要是资料索引，点击对应链接查看具体内容\n发现好资源可按贡献指南提交 PR",
+    "highlights": ["运维安全向", "速查表合集", "命令行技巧"]
+  },
+  "torvalds/linux": {
+    "descriptionZh": "Linux 内核的官方源码仓库，负责管理硬件和系统资源，为上层软件提供基础服务；面向内核开发者、驱动作者、系统管理员和研究人员。",
+    "usage": "打开 GitHub 仓库阅读 README，按 Quick Start 和文档指引操作\n从 kernel.org 获取最新内核，按 quickly-build-trimmed-linux.rst 编译\n想看文档可执行 make htmldocs 或访问 kernel.org/doc/html/latest",
+    "highlights": ["内核源码", "文档齐全", "驱动开发"]
+  },
+  "react/react": {
+    "descriptionZh": "用 JavaScript 构建用户界面的库，主打声明式写法和组件化，既能渐进式加进老项目，也能配合 React Native 写移动端，适合前端开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按 Installation 一节选择接入方式\n想先体验可从官网的 Quick Start 入手\n要新建项目可按 Create a New React App 的指引操作",
+    "highlights": ["声明式 UI", "组件化", "一处学会多处用"]
+  },
+  "multica-ai/andrej-karpathy-skills": {
+    "descriptionZh": "根据 Andrej Karpathy 对大模型写代码的吐槽整理出的一份 CLAUDE.md 指南，用四条原则约束 AI：先想清楚再写、保持简单、只改该改的地方、用可验证的目标推进。",
+    "usage": "在 Claude Code 中执行 /plugin marketplace add forrestchang/andrej-karpathy-skills\n再按 README 中的 /plugin install 命令安装插件\n完整的安装选项见 README 的 Install 一节",
+    "highlights": ["四条原则", "先想再写", "保持简单"]
+  },
+  "anomalyco/opencode": {
+    "descriptionZh": "开源的 AI 编程代理，提供命令行和桌面应用，内置可切换的 build（全权限）和 plan（只读、适合探索代码）两个代理，适合在终端里干活的开发者。",
+    "usage": "执行 curl -fsSL https://opencode.ai/v2/install | bash 一键安装\n也可用 npm i -g @opencode/cli@latest 或 brew install anomalyco/tap/opencode-v2\n桌面版到 opencode.ai/download 下载对应系统的安装包",
+    "highlights": ["开源编码代理", "终端与桌面", "双代理切换"]
+  },
+  "TheAlgorithms/Python": {
+    "descriptionZh": "用 Python 实现的算法与数据结构集合，README 明确写着「仅供学习」，有些实现可能不如标准库高效；适合通过读代码学算法的学生和求职者。",
+    "usage": "打开 GitHub 仓库阅读 README，通过 DIRECTORY.md 查找想看的算法\n代码主要用于学习，实际项目请优先用 Python 标准库\n想贡献代码可先读 CONTRIBUTING.md",
+    "highlights": ["算法示例", "仅供学习", "社区贡献"]
+  },
+  "vuejs/vue": {
+    "descriptionZh": "Vue 2 的源码仓库，已在 2023 年底停止维护；Vue 本身是一套渐进式前端框架，专注于视图层，适合还需维护老项目的开发者查阅。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的说明操作\n新项目请改用 vuejs/core 的 Vue 3，老项目可参考 README 里的迁移指南",
+    "highlights": ["Vue 2 仓库", "已停止维护", "迁移指南"]
+  },
+  "firecrawl/firecrawl": {
+    "descriptionZh": "把网页变成干净 Markdown 的抓取工具，可本地跑成单个二进制、也可作为 MCP 服务接入 AI 代理，另外还有托管云和自托管服务器两种用法，适合给 AI 应用准备数据。",
+    "usage": "本地版执行 cargo install firecrawl-local（需 Rust 和 C 编译器）\n抓单个页面：firecrawl-local scrape https://firecrawl.dev --markdown\n抓整站：firecrawl-local crawl https://docs.firecrawl.dev --limit 50 --out ./pages\n列出站点所有链接：firecrawl-local map https://firecrawl.dev",
+    "highlights": ["网页转 Markdown", "可当 MCP 服务", "本地云都能用"]
+  },
+  "ossu/computer-science": {
+    "descriptionZh": "一套用免费在线课程拼出来的计算机科学自学路线，按本科 CS 课程结构分成入门、核心、进阶和毕业项目，适合愿意每周花约 20 小时系统补基础的人。",
+    "usage": "打开 GitHub 仓库阅读 README，按 Curriculum 的顺序选课\n可复制 README 里的表格，填入起始时间和每周学习时长估算进度\n课程清单以 cs.ossu.dev 网站或仓库为准",
+    "highlights": ["免费自学", "本科课程体系", "约两年完成"]
+  },
+  "yt-dlp/yt-dlp": {
+    "descriptionZh": "功能丰富的命令行音视频下载器，支持上千个网站，是 youtube-dl 的衍生分支；适合习惯用命令行下载、挑选画质和字幕的用户。",
+    "usage": "Windows 下载发布页的 yt-dlp.exe 直接运行，Mac 用 yt-dlp_macos\nLinux/BSD 推荐用平台无关的 yt-dlp 二进制（需 Python）\n也可用 pip 或第三方包管理器安装，详细步骤见 Wiki 的 Installation 页",
+    "highlights": ["支持千站", "命令行下载", "可选画质字幕"]
+  },
+  "DigitalPlatDev/FreeDomain": {
+    "descriptionZh": "提供免费域名注册和配套 DNS 学习资料的仓库，可以申请几个免费后缀的域名，并通过自定义 nameserver 接入自己选的 DNS 服务，适合想低成本拥有自己域名的人。",
+    "usage": "到 dash.domain.digitalplat.org 注册免费域名\n按 README 中的教程 documents/tutorial/index.md 配置自定义 nameserver\n从 LEARN.md 跟着学习 DNS、网站、邮箱等后续内容",
+    "highlights": ["免费域名", "DNS 教程", "多后缀可选"]
+  }
+}

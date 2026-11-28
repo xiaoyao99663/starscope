@@ -1,0 +1,69 @@
+{
+  "_readme": "经过 README 核对的安装命令。key 为小写 owner/repo；值为各平台可直接复制的命令。未收录的项目前端只展示包管理器搜索命令，不编造安装命令。",
+  "yt-dlp/yt-dlp": {
+    "windows": "winget install yt-dlp",
+    "macos": "brew install yt-dlp",
+    "linux": "python3 -m pip install -U yt-dlp",
+    "note": "README 提供 pip 安装方式；Windows/macOS 也可直接下载右侧 Release 可执行文件"
+  },
+  "n8n-io/n8n": {
+    "windows": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+    "macos": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+    "linux": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+    "note": "来自官方 README；也可执行 curl -fsSL https://get.n8n.io | sh 一键安装"
+  },
+  "microsoft/vscode": {
+    "windows": "winget install Microsoft.VisualStudioCode",
+    "macos": "brew install --cask visual-studio-code",
+    "linux": "sudo snap install code --classic",
+    "note": "这是 VS Code 开源源码仓库；普通用户也可从 code.visualstudio.com 下载安装包"
+  },
+  "anomalyco/opencode": {
+    "windows": "",
+    "macos": "brew install anomalyco/tap/opencode-v2",
+    "linux": "curl -fsSL https://opencode.ai/v2/install | bash",
+    "note": "来自官方 README；Windows 用户请参考仓库 README 的安装脚本或桌面版"
+  },
+  "microsoft/markitdown": {
+    "windows": "python -m pip install \"markitdown[all]\"",
+    "macos": "python3 -m pip install \"markitdown[all]\"",
+    "linux": "python3 -m pip install \"markitdown[all]\"",
+    "note": "来自官方 README 的 pip 安装方式，[] 内的可选依赖按需调整"
+  },
+  "tensorflow/tensorflow": {
+    "windows": "python -m pip install tensorflow",
+    "macos": "python3 -m pip install tensorflow",
+    "linux": "python3 -m pip install tensorflow",
+    "note": "来自官方 README；无 GPU 环境可改用 tensorflow-cpu"
+  },
+  "openvinotoolkit/openvino": {
+    "windows": "python -m pip install -U openvino",
+    "macos": "python3 -m pip install -U openvino",
+    "linux": "python3 -m pip install -U openvino",
+    "note": "来自官方 README 的 Python 安装方式"
+  },
+  "vercel-labs/agent-browser": {
+    "windows": "npm install -g agent-browser",
+    "macos": "brew install agent-browser && agent-browser install",
+    "linux": "npx agent-browser --help",
+    "note": "来自官方 README；也可直接 npx 免安装试用"
+  },
+  "pingdotgg/t3code": {
+    "windows": "winget install T3Tools.T3Code",
+    "macos": "brew install --cask t3-code",
+    "linux": "curl -fsSL https://t3.codes/install.sh | sh",
+    "note": "来自官方 README 的多平台安装方式"
+  },
+  "firecrawl/firecrawl": {
+    "windows": "npx -y firecrawl-cli@latest scrape https://example.com",
+    "macos": "npx -y firecrawl-cli@latest scrape https://example.com",
+    "linux": "npx -y firecrawl-cli@latest scrape https://example.com",
+    "note": "来自官方 README 的免安装试用命令；完整部署请参考仓库文档"
+  },
+  "nginx/nginx": {
+    "windows": "",
+    "macos": "brew install nginx",
+    "linux": "sudo apt install nginx",
+    "note": "这是 NGINX 源码仓库；包管理器安装的是发行版构建版本"
+  }
+}

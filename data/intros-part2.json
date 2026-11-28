@@ -1,0 +1,117 @@
+{
+  "anthropics/skills": {
+    "descriptionZh": "Anthropic 官方的 Claude 技能仓库，把指令、脚本和资源打包成一个个按需加载的技能，让 Claude 按固定套路做好文档创作、数据分析等专门任务。适合想直接试用或照着做自定义技能的开发者。",
+    "usage": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills\n/plugin install example-skills@anthropic-agent-skills\n装好后直接提到技能名即可，例如让 Claude 用 PDF 技能提取表单字段",
+    "highlights": ["技能示例集合", "含文档技能", "SKILL.md 组织", "Apache 2.0"]
+  },
+  "tensorflow/tensorflow": {
+    "descriptionZh": "谷歌团队发起的开源机器学习平台，提供从研究到部署的一整套工具和库，训练模型、上线应用都能用。适合研究人员和想落地 AI 应用的开发者。",
+    "usage": "pip install tensorflow\npip install tensorflow-cpu\n在 python 中 import tensorflow as tf 试跑第一个程序\nGPU 与源码编译方式见官方安装指南",
+    "highlights": ["端到端 ML 平台", "Python/C++", "支持 GPU", "pip 安装"]
+  },
+  "massgravel/Microsoft-Activation-Scripts": {
+    "descriptionZh": "开源的 Windows 和 Office 激活脚本合集，内置 HWID、Ohook、TSforge、Online KMS 几种方式，并附带排障说明。适合需要多种激活方式和故障排查指引的用户。",
+    "usage": "打开 PowerShell，按 README 运行 irm https://get.activated.win | iex\n在弹出的菜单里输入绿色选项对应的数字\n或下载 MAS_AIO.cmd 直接运行，再按菜单选择",
+    "highlights": ["Windows 激活", "多种激活方式", "含排障指南", "开源脚本"]
+  },
+  "DietrichGebert/ponytail": {
+    "descriptionZh": "一个给 AI 编程 Agent 用的技能，主张最好的代码是没写的代码，引导 Agent 少写、写对，并强调改动要有测试。适合想让 AI 更克制地写代码的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的安装说明操作",
+    "highlights": ["少写代码", "强调测试", "多 Agent 通用", "MIT 协议"]
+  },
+  "microsoft/markitdown": {
+    "descriptionZh": "微软出品的 Python 小工具，把 PDF、Word、Excel、PPT、图片、网页等文件转成 Markdown，方便喂给大模型做文本分析。适合要批量处理文档、搭分析流程的人。",
+    "usage": "pip install 'markitdown[all]'\nmarkitdown path-to-file.pdf > document.md\n也可用 markitdown path-to-file.pdf -o document.md 指定输出\n需要 Python 3.10 到 3.14，建议用虚拟环境",
+    "highlights": ["转 Markdown", "PDF/Office", "面向 LLM", "命令行可用"]
+  },
+  "trekhleb/javascript-algorithms": {
+    "descriptionZh": "用 JavaScript 写的算法和数据结构学习库，每种实现都配了单独讲解和延伸阅读链接，还有多语言版本。适合边看代码边补算法基础的前端和 JS 学习者。",
+    "usage": "打开仓库 README，按分类挑一个数据结构或算法\n进入对应目录读它的讲解和 JavaScript 实现\n顺着文末链接（含视频）继续深入",
+    "highlights": ["JS 算法实现", "每项带讲解", "多语言 README", "含数据结构"]
+  },
+  "avelino/awesome-go": {
+    "descriptionZh": "Go 语言资源精选清单，把框架、库、软件按领域分好类，找 Go 项目时可以直接按目录翻。适合想找现成轮子或了解 Go 生态的开发者。",
+    "usage": "打开 awesome-go.com 或仓库 README，按分类找需要的库\n点条目进入项目主页查看用法\n发现失效或不合适的项目可提 PR 更新",
+    "highlights": ["Go 资源清单", "分类齐全", "社区维护", "可提 PR"]
+  },
+  "microsoft/vscode": {
+    "descriptionZh": "微软和社区一起开发 Visual Studio Code 的开源仓库，也就是 VS Code 的 Code - OSS 源码。普通用户直接下载编辑器用，想改编辑器本身的人从这里入手。",
+    "usage": "到 code.visualstudio.com 下载 Windows、macOS 或 Linux 版\n想每天跟进最新功能可安装 Insiders 版\n想改源码按 wiki 的 How to Contribute 从源码构建",
+    "highlights": ["开源代码编辑器", "MIT 协议", "扩展生态", "每月更新"]
+  },
+  "ultraworkers/claw-code": {
+    "descriptionZh": "一个由 Agent 自己打理的博物馆展品项目，用 Rust 写成、靠 LazyCodex 和 Gajae-Code 自动维护，作者明确说它不是正经生产项目。适合想围观 Agent 自主运作实验的人。",
+    "usage": "先读 README 的 IMPORTANT 说明，了解这是 Agent 维护的展品\n想真正跑任务请转去 LazyCodex 或 Gajae-Code\n想看细节可读仓库里的 USAGE.md 与 rust/README.md",
+    "highlights": ["Agent 维护展品", "Rust 编写", "非生产项目", "有中文文档"]
+  },
+  "elementalsouls/claude-bughunter": {
+    "descriptionZh": "给 Claude Code 用的漏洞挖掘技能包，把 85 个技能、16 个命令和大量公开漏洞报告模式打包在一起，用于授权范围内的安全测试与找漏洞。适合做渗透测试和安全研究的人。",
+    "usage": "/plugin marketplace add elementalsouls/Claude-BugHunter\n/plugin install claude-bughunter@elementalsouls\n或 git clone 后运行 bash scripts/install.sh（Windows 用 pwsh ./scripts/install.ps1）",
+    "highlights": ["85 个技能", "16 个命令", "漏洞挖掘", "Burp MCP 集成"]
+  },
+  "mjmirza/app-store-compliance": {
+    "descriptionZh": "一份上架前自查手册，用脚本扫描 iOS 和 Android 项目里常见的 App Store、Google Play 拒审原因，并配了人工核对清单。适合准备提审的移动开发者。",
+    "usage": "git clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance\nbash ~/repositories/app-store-compliance/agent-os/hooks/app-store-compliance-guard.sh \"/path/to/your/app\"\n按输出的 BLOCKED 或 CLEAR 结果逐条处理或继续人工核对",
+    "highlights": ["上架前自查", "iOS/Android", "命令行扫描", "不保证过审"]
+  },
+  "xiaoyouchr/ghost-downloader-3": {
+    "descriptionZh": "开源的多协议下载器，把 HTTP、磁力/BT、FTP、M3U8 以及 YouTube、B 站等站点都收进一个桌面应用，还能配合浏览器扩展直接下载。适合有大量下载需求的用户。",
+    "usage": "打开仓库 README，按文档链接下载桌面端\n需要网页里直接下载可安装浏览器扩展\n具体协议与站点支持见 README 的 Features 和官方文档",
+    "highlights": ["多协议下载", "视频站点支持", "镜像加速", "浏览器扩展"]
+  },
+  "hkuds/cli-anything": {
+    "descriptionZh": "把各种软件包装成 Agent 能用的命令行工具的项目，配套 CLI-Hub 可以浏览、安装社区做好的 CLI。适合想让 AI Agent 操作专业软件的人。",
+    "usage": "pip install cli-anything-hub\ncli-hub install <name>\n先到 CLI-Hub 浏览社区构建的 CLI 再选要装的",
+    "highlights": ["软件 Agent 化", "CLI-Hub", "Python 3.10+", "Apache 2.0"]
+  },
+  "mvanhorn/last30days-skill": {
+    "descriptionZh": "一个 AI Agent 搜索技能，把 Reddit、X、YouTube、Polymarket 等平台上的讨论和热度并行搜一遍，按真实互动数据打分后汇成一份简报。适合想快速了解某人、某公司或某话题近期动态的人。",
+    "usage": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days\n或 npx skills add mvanhorn/last30days-skill -g\n装好后用 /last30days 加主题词，例如 /last30days Peter Steinberger",
+    "highlights": ["跨平台检索", "按热度排序", "AI 汇总", "零配置起步"]
+  },
+  "zhouxiaoka/autoclip": {
+    "descriptionZh": "开源、本地运行的 AI 视频剪辑桌面工具，能把视频、链接或直播回看自动切成可发布的短片，带智能重构图、字幕和封面。适合做播客、访谈和游戏切片的内容创作者。",
+    "usage": "从 Releases 下载桌面端安装包\n按 README 的 Quick Start 导入视频、链接或直播回看\n生成片段后会带上字幕、封面等可发布素材",
+    "highlights": ["本地剪辑", "播客/直播切片", "自动字幕", "内置 MCP"]
+  },
+  "cathrynlavery/diagram-design": {
+    "descriptionZh": "给编程 Agent 用的画图技能，用自然语言描述需求就能生成一份独立的 HTML + SVG 图，内置 52 种图类型并能套用品牌配色。适合需要出架构图、时序图等示意图的开发者。",
+    "usage": "npx skills add cathrynlavery/diagram-design\nClaude Code 可用 /plugin marketplace add cathrynlavery/diagram-design 再 /plugin install diagram-design@diagram-design\n用自然语言告诉 Agent 要画什么图即可",
+    "highlights": ["52 种图", "HTML + SVG", "品牌配色", "可导出 PNG/SVG"]
+  },
+  "toeverything/affine": {
+    "descriptionZh": "开源的一体化知识库工具，把文档、白板和表格揉在一个无边界画布里，数据默认存在本地，也支持实时协作和自托管。适合想替代 Notion/Miro 又在意数据掌控的人。",
+    "usage": "到 affine.pro/download 下载客户端\n也可在 app.affine.pro 直接在线体验\n想自己部署按官方文档的 self-host 说明操作",
+    "highlights": ["文档白板一体", "本地优先", "实时协作", "可自托管"]
+  },
+  "jingyaogong/minimind": {
+    "descriptionZh": "从零手搓超小语言模型的教程式项目，用很少的算力和时间在单张显卡上训出约 64M 参数的 MiniMind，覆盖预训练、SFT、RLHF 等完整链路。适合想真正搞懂大模型训练过程的初学者。",
+    "usage": "打开 README，按项目介绍从数据、预训练到 SFT 跑一遍\n先看在线体验或视频介绍了解模型效果\n核心代码用 PyTorch 原生实现，可按阶段逐步阅读",
+    "highlights": ["64M 小模型", "2 小时训练", "PyTorch 手写", "含 MoE/RLHF"]
+  },
+  "google-labs-code/stitch-skills": {
+    "descriptionZh": "配合 Google Stitch 使用的 Agent 技能与插件集合，遵循 Agent Skills 开放标准，可在 Codex、Claude Code、Cursor 等多种编程 Agent 里安装。适合用 Stitch 做界面设计并把流程接进编码工具的人。",
+    "usage": "按 README 在 Codex 添加 Stitch Skills marketplace 并安装所需插件\nClaude Code 用 npx plugins add google-labs-code/stitch-skills --scope project --target claude-code\nCursor 用 npx plugins add google-labs-code/stitch-skills --scope workspace --target cursor\n使用前需按文档配置 Stitch MCP",
+    "highlights": ["Stitch 设计技能", "Skills 标准", "多 Agent 兼容", "需 Stitch MCP"]
+  },
+  "tracer-cloud/opensre": {
+    "descriptionZh": "开源的 CI/CD 可靠性 Agent，能读失败的流水线、追出原因并给出待你审阅的修复补丁，支持自托管和自带模型。适合被 CI 报错折腾的团队。",
+    "usage": "curl -fsSL https://install.opensre.com | bash -s -- -gh\nWindows 用户按 README 的 PowerShell 安装命令操作\nopensre",
+    "highlights": ["自动修 CI", "定位根因", "自托管", "公共 Alpha"]
+  },
+  "cursor/plugins": {
+    "descriptionZh": "Cursor 官方维护的插件仓库，里面是按目录独立存放的插件，涵盖教学、代码审查、团队工作流以及 Gmail、Google Drive 等工具。适合想给 Cursor 扩展能力的用户和插件作者。",
+    "usage": "打开仓库 README，按分类浏览插件表格\n点进感兴趣的插件目录，阅读它自己的说明\n需要新插件可用 Create Plugin 插件来搭建和校验",
+    "highlights": ["官方插件集", "独立目录", "含 SDK 插件", "可创建插件"]
+  },
+  "nginx/nginx": {
+    "descriptionZh": "高性能的开源 Web 服务器，同时能做反向代理、负载均衡、API 网关和内容缓存，这份仓库是面向新手的入门介绍。适合要搭网站或做流量分发的运维和开发者。",
+    "usage": "按官网下载页或系统包管理器安装 NGINX\n新手可照 README 的入门章节配置 TLS、负载均衡和限流\n需要定制功能时按文档从源码构建",
+    "highlights": ["Web 服务器", "反向代理", "负载均衡", "内容缓存"]
+  },
+  "openvinotoolkit/openvino": {
+    "descriptionZh": "开源的模型优化与推理部署工具包，能把 PyTorch、TensorFlow、ONNX 等框架训出的模型跑到 CPU、Intel GPU 和 NPU 上，从边缘设备到云都能用。适合要落地推理性能的开发者。",
+    "usage": "pip install -U openvino\npython 中运行 import openvino as ov; print(ov.__version__) 验证\n按 Quickstart 部署第一个模型，或看 Notebooks 示例",
+    "highlights": ["推理加速", "多框架模型", "CPU/GPU/NPU", "边缘到云"]
+  }
+}

@@ -1,0 +1,252 @@
+import { useEffect, useMemo, useState } from 'react'
+import type { Period, RankMovement, Repo, SortKey } from './types'
+import { useAppData } from './hooks/useAppData'
+import Header from './components/Header'
+import Hero from './components/Hero'
+import FilterBar, { type CommercialFilter } from './components/FilterBar'
+import RankRow from './components/RankRow'
+import ProjectDetail from './components/ProjectDetail'
+import { timeAgo } from './utils/format'
+
+interface HistoryView {
+  date: string
+  ranks: Record<Period, string[]>
+  stars: Record<string, number>
+  rankChanges?: Record<Period, Record<string, RankMovement>>
+}
+
+function SkeletonList() {
+  return (
+    <div className="rank-list" aria-busy="true">
+      {Array.from({ length: 8 }, (_, i) => (
+        <div className="skeleton-row" key={i}>
+          <span className="sk sk-num" />
+          <span className="sk sk-avatar" />
+          <span className="sk-lines">
+            <span className="sk sk-title" />
+            <span className="sk sk-desc" />
+            <span className="sk sk-tags" />
+          </span>
+          <span className="sk sk-metric" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export default function App() {
+  const app = useAppData()
+  const [period, setPeriod] = useState<Period>('daily')
+  const [category, setCategory] = useState('all')
+  const [commercial, setCommercial] = useState<CommercialFilter>('all')
+  const [sort, setSort] = useState<SortKey>('default')
+  const [search, setSearch] = useState('')
+  const [selected, setSelected] = useState<string | null>(null)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [tokenDraft, setTokenDraft] = useState(app.token)
+  const [selectedDate, setSelectedDate] = useState('latest')
+  const [historyView, setHistoryView] = useState<HistoryView | null>(null)
+  const [historyLoading, setHistoryLoading] = useState(false)
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement
+      if (event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) {
+        event.preventDefault()
+        document.getElementById('global-search')?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const listed = useMemo(() => {
+    if (!app.data) return []
+    const ranks = historyView?.ranks || app.data.ranks
+    const order = ranks[period] || []
+    const repoMap = new Map<string, Repo>(
+      app.data.repos.map((r) => [
+        r.fullName,
+        historyView ? { ...r, stars: historyView.stars[r.fullName] ?? r.stars } : r,
+      ]),
+    )
+    let list = order.map((name) => repoMap.get(name)).filter((r): r is Repo => !!r)
+    if (!list.length && historyView) {
+      list = [...repoMap.values()].sort((a, b) => b.stars - a.stars)
+    }
+
+    if (category !== 'all') list = list.filter((r) => r.category === category)
+    if (commercial !== 'all') {
+      list = list.filter((r) => commercial === 'free' ? r.commercial === 'free' : r.commercial !== 'free')
+    }
+    const query = search.trim().toLowerCase()
+    if (query) {
+      list = list.filter((r) => [r.name, r.fullName, r.descriptionZh, r.description, ...r.topics]
+        .join(' ').toLowerCase().includes(query))
+    }
+
+    if (sort === 'stars') list = [...list].sort((a, b) => b.stars - a.stars)
+    if (sort === 'recent') {
+      list = [...list].sort((a, b) => new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime())
+    }
+    if (sort === 'growth') {
+      const key = period === 'overall' ? 'daily' : period
+      list = [...list].sort((a, b) => (b.gains[key] || 0) - (a.gains[key] || 0))
+    }
+    return list
+  }, [app.data, historyView, period, category, commercial, search, sort])
+
+  const selectedRepo = useMemo(
+    () => app.data?.repos.find((r) => r.fullName === selected) || null,
+    [app.data, selected],
+  )
+  const categoryName = (id: string) => app.data?.categories.find((c) => c.id === id)?.name || '其他'
+
+  const handleDate = async (value: string) => {
+    setSelectedDate(value)
+    if (value === 'latest') {
+      setHistoryView(null)
+      return
+    }
+    setHistoryLoading(true)
+    try {
+      const res = await fetch(`./data/history/${value}.json?t=${Date.now()}`, { cache: 'no-store' })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const json = await res.json()
+      setHistoryView(json)
+    } catch {
+      app.showToast('这个日期的快照文件不可用，已切回最新榜单', 'err')
+      setSelectedDate('latest')
+      setHistoryView(null)
+    } finally {
+      setHistoryLoading(false)
+    }
+  }
+
+  return (
+    <div className="app-shell">
+      <Header
+        theme={app.theme}
+        onToggleTheme={() => app.setTheme(app.theme === 'dark' ? 'light' : 'dark')}
+        onRefresh={app.refresh}
+        refreshing={app.refreshing}
+        liveInfo={app.liveInfo}
+        onOpenSettings={() => { setTokenDraft(app.token); setSettingsOpen(true) }}
+        search={search}
+        onSearch={setSearch}
+      />
+
+      <main className="page">
+        {app.loading && <Hero stats={{ totalRepos: 0, totalStars: 0, gainedToday: 0, withDownloads: 0, trendingCount: 0 }} />}
+        {app.data && <Hero stats={app.data.stats} />}
+
+        {app.error ? (
+          <section className="error-box">
+            <h2>数据还没准备好</h2>
+            <p>{app.error}</p>
+            <p className="muted">在项目目录运行 <code>npm run fetch</code> 生成数据文件，或稍后重试。</p>
+            <button className="primary-btn" onClick={app.reload}>重新加载</button>
+          </section>
+        ) : app.loading ? (
+          <SkeletonList />
+        ) : (
+          <>
+            {app.data && (
+              <FilterBar
+                period={period}
+                onPeriod={setPeriod}
+                category={category}
+                onCategory={setCategory}
+                categories={app.data.categories}
+                commercial={commercial}
+                onCommercial={setCommercial}
+                sort={sort}
+                onSort={setSort}
+                history={app.data.history}
+                comparisonDate={historyView?.date || app.data.rankComparisonDate}
+                selectedDate={selectedDate}
+                onDate={handleDate}
+                resultCount={listed.length}
+              />
+            )}
+            {historyLoading ? (
+              <SkeletonList />
+            ) : listed.length > 0 ? (
+              <div className="rank-list">
+                {listed.map((repo, index) => (
+                  <RankRow
+                    key={repo.fullName}
+                    repo={repo}
+                    rank={index + 1}
+                    period={period}
+                    categoryName={categoryName(repo.category)}
+                    movement={
+                      historyView
+                        ? historyView.rankChanges?.[period]?.[repo.fullName] || null
+                        : repo.rankChanges?.[period] || null
+                    }
+                    onOpen={() => setSelected(repo.fullName)}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="empty-state">
+                <div className="empty-illustration">⌕</div>
+                <h3>没有找到匹配的项目</h3>
+                <p>试试换个分类、商业模式，或者清空搜索关键词。</p>
+                <button onClick={() => { setSearch(''); setCategory('all'); setCommercial('all') }}>清除筛选</button>
+              </div>
+            )}
+          </>
+        )}
+      </main>
+
+      <footer className="footer">
+        <div className="footer-inner">
+          <div>
+            <strong>星榜 StarScope</strong>
+            <p>数据来自 GitHub 官方接口与 Trending 页面 · 快照时间：{app.data ? timeAgo(app.data.generatedAt) : '加载中'}</p>
+          </div>
+          <div className="footer-note">
+            <p>排行与星数均取自公开数据，不人工干预排序。下载文件由各项目作者在 GitHub 发布。</p>
+            <p>按 <kbd>/</kbd> 快速搜索 · 按 <kbd>Esc</kbd> 关闭详情</p>
+          </div>
+        </div>
+      </footer>
+
+      {selectedRepo && (
+        <ProjectDetail
+          repo={selectedRepo}
+          categoryName={categoryName(selectedRepo.category)}
+          onClose={() => setSelected(null)}
+        />
+      )}
+
+      {settingsOpen && (
+        <div className="modal-overlay" onClick={() => setSettingsOpen(false)}>
+          <div className="settings-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+            <button className="modal-close" onClick={() => setSettingsOpen(false)} aria-label="关闭">×</button>
+            <h2>设置</h2>
+            <p className="muted">可选：填入 GitHub Personal Access Token，提高手动刷新时的接口限流额度。Token 只保存在你的浏览器本地，不会上传到任何服务器。</p>
+            <label className="field-label" htmlFor="token-input">GitHub Token（只读 public_repo 权限即可）</label>
+            <input
+              id="token-input"
+              type="password"
+              className="token-input"
+              value={tokenDraft}
+              onChange={(e) => setTokenDraft(e.target.value)}
+              placeholder="ghp_xxxxxxxxxxxx"
+              autoComplete="off"
+            />
+            <div className="settings-actions">
+              <button className="ghost-btn" onClick={() => { setTokenDraft(''); app.setToken(''); setSettingsOpen(false) }}>清除</button>
+              <button className="primary-btn" onClick={() => { app.setToken(tokenDraft); setSettingsOpen(false); app.showToast('设置已保存到本地') }}>保存</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {app.toast && <div className={`toast ${app.toast.kind}`}>{app.toast.text}</div>}
+    </div>
+  )
+}

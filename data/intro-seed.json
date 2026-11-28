@@ -1,0 +1,958 @@
+{
+  "_readme": "编辑精选的中文通俗介绍。key 使用小写的 owner/repo，与抓取脚本匹配。未收录的项目由 AI 生成或降级展示原文。",
+  "codecrafters-io/build-your-own-x": {
+    "descriptionZh": "一份「自己动手重造经典软件」的学习清单。它把数据库、编译器、操作系统、Git、Docker 等复杂项目拆成可跟做的教程，适合想真正读懂底层原理的程序员。",
+    "usage": "- 打开仓库 README，按兴趣选一个主题，比如「自己写一个 Git」\n- 跟着教程一步步实现，过程中查阅对应语言的文档\n- 做完一个再换下一个，建议先挑规模小的练手\n- 把成品放到自己的 GitHub，作为学习记录",
+    "highlights": [
+      "动手学习",
+      "覆盖广",
+      "零基础友好"
+    ]
+  },
+  "sindresorhus/awesome": {
+    "descriptionZh": "开源世界最有名的「清单的清单」。它汇总了上百个按领域整理的 awesome 列表，从编程语言到设计、安全、硬件都有，是找优质资源的入口。",
+    "usage": "- 打开 README，按目录找到你关心的领域\n- 点击对应 awesome 列表链接，进入专题仓库\n- 收藏常看的几个列表，需要时直接翻\n- 发现好项目也可以给列表提 PR 贡献",
+    "highlights": [
+      "资源导航",
+      "社区维护",
+      "领域齐全"
+    ]
+  },
+  "public-apis/public-apis": {
+    "descriptionZh": "免费公开 API 的大合集，按动物、天气、金融、游戏、开发等类别整理，并标注了是否需要注册、是否支持 HTTPS 和 CORS。做 Demo 或练手项目时找数据源很方便。",
+    "usage": "- 打开 README 按分类找到需要的 API\n- 看清楚认证方式和 CORS 支持情况\n- 先用浏览器或 curl 试一下接口是否可用\n- 正式使用前确认对方的服务条款和调用限额",
+    "highlights": [
+      "免费接口",
+      "分类清晰",
+      "标注认证"
+    ]
+  },
+  "freecodecamp/freecodecamp": {
+    "descriptionZh": "免费的编程学习平台，提供从零基础到全栈的完整课程，通过完成项目来考核，不需要考试。全部内容开源，适合想转行或系统补基础的人。",
+    "usage": "- 进入 freeCodeCamp 官网注册免费账号\n- 从「响应式网页设计」等入门认证开始\n- 按课程要求完成实战项目，通过后再进阶\n- 遇到卡点可以查中文社区和仓库源码",
+    "highlights": [
+      "完全免费",
+      "项目驱动",
+      "认证体系"
+    ]
+  },
+  "ebookfoundation/free-programming-books": {
+    "descriptionZh": "免费编程书籍和教程的索引，涵盖几十种语言和技术方向，还提供多语言版本和在线课程、速查表、播客等资源，适合自学者按主题找材料。",
+    "usage": "- 打开 README，按语言或主题查找书目\n- 找到中文版本可优先看中文链接\n- 点击链接跳转到原站阅读，注意版权说明\n- 发现优质免费书可以按贡献指南提交",
+    "highlights": [
+      "书单丰富",
+      "多语言",
+      "持续更新"
+    ]
+  },
+  "donnemartin/system-design-primer": {
+    "descriptionZh": "系统设计入门教程，用图解讲清楚缓存、负载均衡、数据库分片、消息队列等大规模架构的核心概念，还附带面试案例和复习卡片，是准备技术面试的经典资料。",
+    "usage": "- 先看「学习路径」部分，按章节顺序读\n- 每章结合图解理解设计思路，不急着背\n- 用 Anki 卡片做定期复习\n- 最后用真实面试题自测，试着画出架构图",
+    "highlights": [
+      "图解清晰",
+      "面试向",
+      "有复习卡"
+    ]
+  },
+  "kamranahmedse/developer-roadmap": {
+    "descriptionZh": "开发者成长路线图，用交互式图表展示前端、后端、DevOps、AI 等方向该学什么、按什么顺序学，每个节点都能点开看推荐资源，适合规划学习路径。",
+    "usage": "- 打开网站或仓库，选择你想走的方向\n- 按路线图顺序逐项打勾，避免东一榔头西一棒子\n- 点击节点查看推荐课程和文档\n- 定期回头看进度，按需调整方向",
+    "highlights": [
+      "路线图",
+      "交互图谱",
+      "方向齐全"
+    ]
+  },
+  "jwasham/coding-interview-university": {
+    "descriptionZh": "一份程序员面试备考的完整自学计划，从数据结构、算法到系统设计、行为面试都有安排，并给出每周该做什么的具体建议，适合长期准备大厂面试。",
+    "usage": "- 先看开头的学习计划，评估自己所处阶段\n- 按周推进，重点补齐数据结构和算法\n- 每完成一个主题就做对应练习题\n- 冲刺阶段用模拟面试检验效果",
+    "highlights": [
+      "备考计划",
+      "算法为主",
+      "长期路线"
+    ]
+  },
+  "facebook/react": {
+    "descriptionZh": "Meta 出品的前端界面库，用组件的方式搭建网页和原生应用。生态庞大、文档完善，是目前最主流的 Web 开发框架之一，新手和大型团队都在用。",
+    "usage": "- 用 create-react-app 或 Vite 快速建项目\n- 从函数组件和 Hooks 开始学起\n- 状态简单时用 useState，复杂时用状态管理库\n- 打包构建后部署到任意静态托管平台",
+    "highlights": [
+      "组件化",
+      "生态完善",
+      "跨平台"
+    ]
+  },
+  "vuejs/core": {
+    "descriptionZh": "Vue 3 的核心框架源码，采用组合式 API，响应式系统清晰易读。相比 React 上手门槛更低，国内使用广泛，文档和中文资料都很丰富。",
+    "usage": "- 用 Vite 创建 Vue 3 项目\n- 从模板语法和响应式变量开始上手\n- 组件多了再用 Pinia 管理状态、Vue Router 管理路由\n- 想深入原理可以直接读这个源码仓库",
+    "highlights": [
+      "上手快",
+      "中文资料多",
+      "源码可读"
+    ]
+  },
+  "vercel/next.js": {
+    "descriptionZh": "基于 React 的全栈框架，把路由、服务端渲染、静态生成、API 接口都整合在一起。适合需要 SEO、首屏速度和完整前后端能力的网站项目。",
+    "usage": "- 用 npx create-next-app 初始化项目\n- 用 App Router 组织页面和布局\n- 需要动态数据时选择服务端组件或 Route Handler\n- 部署到 Vercel 最简单，也可自托管 Node 服务",
+    "highlights": [
+      "全栈框架",
+      "SSR 支持",
+      "部署方便"
+    ]
+  },
+  "microsoft/typescript": {
+    "descriptionZh": "JavaScript 的超集，给前端代码加上静态类型检查，能在写代码时揪出不少低级错误。大型项目几乎标配，也是很多库的开发语言。",
+    "usage": "- 用 tsc --init 生成 tsconfig.json\n- 先把 .js 文件逐步改名为 .ts，不用一次全改\n- 从 any 过渡到具体类型，慢慢收紧 strict 选项\n- 配合编辑器的类型提示能大幅提升效率",
+    "highlights": [
+      "类型安全",
+      "渐进采用",
+      "编辑器友好"
+    ]
+  },
+  "nodejs/node": {
+    "descriptionZh": "让 JavaScript 跑在服务器端的运行时，基于 Chrome 的 V8 引擎。前端开发者可以用同一门语言写后端、命令行工具和自动化脚本。",
+    "usage": "- 从官网下载对应系统的安装包，或使用 nvm 管理版本\n- 新建 package.json，用 npm 安装依赖\n- 写一个 index.js 就能启动 HTTP 服务\n- 线上项目建议配合 PM2 或 Docker 部署",
+    "highlights": [
+      "JS 后端",
+      "生态庞大",
+      "跨平台"
+    ]
+  },
+  "rust-lang/rust": {
+    "descriptionZh": "一门注重安全和性能的系统级语言，没有垃圾回收也能保证内存安全。编译期检查严格，适合写底层工具、高性能服务和对稳定性要求高的组件。",
+    "usage": "- 用 rustup 安装工具链，稳定版即可入手\n- 从《Rust 程序设计语言》这本书开始学\n- 用 cargo 建项目、管理依赖和运行测试\n- 一开始会跟编译器「斗争」，熟悉后效率很高",
+    "highlights": [
+      "内存安全",
+      "高性能",
+      "工具链完善"
+    ]
+  },
+  "golang/go": {
+    "descriptionZh": "Google 开发的编程语言，语法简单、编译快、天生支持并发，特别适合写网络服务和命令行工具。单文件二进制部署是它的一大优势。",
+    "usage": "- 从官网下载安装包，配置 GOPATH 或直接用模块\n- 用 go mod init 建项目，go run 直接运行\n- 并发用 goroutine 和 channel，注意不要滥用\n- go build 编译出单个二进制，丢到服务器就能跑",
+    "highlights": [
+      "部署简单",
+      "并发友好",
+      "编译快"
+    ]
+  },
+  "kubernetes/kubernetes": {
+    "descriptionZh": "容器编排系统，负责自动部署、扩缩容和管理容器化应用。大型微服务架构的基座，能显著提升运维效率，但学习和维护成本也不低。",
+    "usage": "- 本地用 minikube 或 kind 搭一个测试集群\n- 先学会写 Deployment 和 Service 的 YAML\n- 用 kubectl apply 部署应用，kubectl get 查看状态\n- 生产环境建议先用托管集群，别一上来就自建",
+    "highlights": [
+      "容器编排",
+      "自动扩缩",
+      "生态强大"
+    ]
+  },
+  "n8n-io/n8n": {
+    "descriptionZh": "开源的工作流自动化工具，可以把几百个应用和 API 像搭积木一样连起来，实现自动发邮件、同步数据、定时任务等。既能用官方云，也能自己部署。",
+    "usage": "- 用 Docker 一行命令自托管，或注册官方云账号\n- 在画布上拖出「触发器 → 处理节点 → 输出」的流程\n- 先用一个简单流程试通，比如定时抓取数据发邮件\n- 复杂逻辑可以加 Code 节点写 JavaScript",
+    "highlights": [
+      "可视化编排",
+      "自托管免费",
+      "集成丰富"
+    ]
+  },
+  "grafana/grafana": {
+    "descriptionZh": "开源的监控数据可视化平台，能把 Prometheus、数据库、云服务的指标做成漂亮的仪表盘，并支持告警通知。运维和可观测性领域的事实标准之一。",
+    "usage": "- 用 Docker 启动 Grafana，浏览器访问 3000 端口\n- 在 Configuration 里添加数据源，比如 Prometheus\n- 导入现成 Dashboard 模板，或自己建面板\n- 配置 Alert 规则，异常时推送到钉钉或邮件",
+    "highlights": [
+      "仪表盘",
+      "多数据源",
+      "告警"
+    ]
+  },
+  "supabase/supabase": {
+    "descriptionZh": "开源的后端即服务平台，基于 PostgreSQL 提供数据库、登录认证、文件存储和实时订阅，被称为 Firebase 的开源替代品。可以自托管，也能用官方云。",
+    "usage": "- 在官网建项目，或按文档用 Docker 自托管\n- 在 Table Editor 里建表，自动生成 REST API\n- 前端用官方 SDK 直接读写数据，无需自己写后端\n- 开启 Auth 后可以快速接入邮箱和第三方登录",
+    "highlights": [
+      "开源 Firebase",
+      "Postgres",
+      "实时订阅"
+    ]
+  },
+  "langgenius/dify": {
+    "descriptionZh": "开源的大模型应用开发平台，用可视化方式搭建聊天机器人、知识库问答和 AI 工作流，支持接入多家模型。适合不会写代码也想做 AI 应用的人。",
+    "usage": "- 用 Docker Compose 一键本地部署，或直接用 Dify Cloud\n- 在设置里填入模型 API Key，比如 DeepSeek 或 OpenAI\n- 创建知识库上传文档，再建一个对话应用绑定它\n- 调试满意后通过 API 或网页嵌入到自己的产品",
+    "highlights": [
+      "可视化搭建",
+      "知识库",
+      "多模型"
+    ]
+  },
+  "open-webui/open-webui": {
+    "descriptionZh": "给本地大模型用的 Web 界面，界面接近 ChatGPT，支持多用户、知识库上传和模型切换。配合 Ollama 使用，就能在完全离线的环境里聊天。",
+    "usage": "- 先安装 Ollama 并拉一个模型，比如 ollama pull qwen2.5\n- 用 Docker 启动 Open WebUI，连接本机 Ollama 服务\n- 浏览器打开 3000 端口，选择模型开始对话\n- 上传文档建知识库，实现基于自己资料的问答",
+    "highlights": [
+      "本地私有",
+      "Chat 界面",
+      "知识库"
+    ]
+  },
+  "ollama/ollama": {
+    "descriptionZh": "在本机运行大模型的工具，一条命令就能下载并启动开源模型，自动适配 CPU 和显卡。数据不出本机，适合注重隐私或想离线使用 AI 的场景。",
+    "usage": "- 从官网下载 Windows/macOS/Linux 安装包\n- 终端执行 ollama pull qwen2.5 拉取模型\n- 执行 ollama run qwen2.5 开始对话\n- 想接入程序可调用本地 11434 端口的 API",
+    "highlights": [
+      "本地运行",
+      "一条命令",
+      "隐私安全"
+    ]
+  },
+  "home-assistant/core": {
+    "descriptionZh": "开源的家庭自动化中枢，能把不同品牌的智能设备统一管理和联动，比如回家自动开灯、离家关闭空调。本地运行，不依赖单一厂商的云。",
+    "usage": "- 用 Docker 或树莓派安装 Home Assistant\n- 在集成页面搜索并添加你的设备品牌\n- 用「自动化」配置触发条件和执行动作\n- 手机装官方 App 远程控制和查看状态",
+    "highlights": [
+      "智能家居",
+      "本地优先",
+      "集成众多"
+    ]
+  },
+  "jellyfin/jellyfin": {
+    "descriptionZh": "开源的个人媒体服务器，可以把自己收藏的电影、剧集、音乐整理成 Netflix 式的界面，支持多端播放和外网访问，完全免费没有付费墙。",
+    "usage": "- 用 Docker 或系统安装包部署 Jellyfin Server\n- 把影视文件按「影片/剧集」目录结构放好\n- 在服务端添加媒体库，自动刮削封面和简介\n- 手机、电视或浏览器装对应客户端即可观看",
+    "highlights": [
+      "免费无广告",
+      "多端播放",
+      "自托管"
+    ]
+  },
+  "bitwarden/server": {
+    "descriptionZh": "开源密码管理器，可以安全保存账号密码、生成强密码并在多设备间同步。支持自建服务器，避免把全部密码交给第三方托管。",
+    "usage": "- 用官方云快速开始，或用 Docker 自建服务器\n- 浏览器装插件，手机装 App，登录同一账号同步\n- 用内置生成器创建新密码，逐步替换弱密码\n- 开启两步登录，并妥善保管恢复密钥",
+    "highlights": [
+      "密码管理",
+      "可自托管",
+      "多端同步"
+    ]
+  },
+  "tailscale/tailscale": {
+    "descriptionZh": "基于 WireGuard 的组网工具，能把分散在不同网络的设备连成一个私有网络，远程访问家里电脑、自建服务很方便，个人使用免费。",
+    "usage": "- 在各设备官网下载客户端并用同一账号登录\n- 设备自动出现在同一个 Tailnet 里\n- 直接用内网 IP 或 MagicDNS 域名互访\n- 需要共享给他人可用 Taildrop 或 ACL 精细控制",
+    "highlights": [
+      "异地组网",
+      "零配置",
+      "个人免费"
+    ]
+  },
+  "neovim/neovim": {
+    "descriptionZh": "Vim 的现代分支，保留 modal 编辑的高效操作，加入 Lua 配置、内置 LSP 和终端。配好之后几乎不用离开键盘，深受重度文本编辑者喜爱。",
+    "usage": "- 从官网或包管理器安装 Neovim 0.9 以上版本\n- 先用 lazy.nvim 管理插件，从 LSP 和补全开始配\n- 装上 fzf 和 treesitter，编辑体验会明显提升\n- 初学建议先用发行版配置，熟悉后再自己定制",
+    "highlights": [
+      "键盘流",
+      "Lua 配置",
+      "轻量快速"
+    ]
+  },
+  "obsproject/obs-studio": {
+    "descriptionZh": "免费开源的直播和录屏软件，支持多场景切换、画面叠加、滤镜和推流到各大平台。主播、录课和游戏录制场景几乎都能覆盖。",
+    "usage": "- 从官网下载 Windows/macOS/Linux 安装包\n- 新建场景，添加「显示器捕获」或摄像头等来源\n- 在设置里填推流地址和密钥，或先本地录制试效果\n- 调整码率和分辨率后开始直播或录制",
+    "highlights": [
+      "直播录屏",
+      "免费开源",
+      "多平台推流"
+    ]
+  },
+  "fatedier/frp": {
+    "descriptionZh": "内网穿透工具，把家里或公司局域网里的服务暴露到公网。有一台带公网 IP 的服务器就能自己搭建，常用于远程桌面、NAS 和本地开发调试。",
+    "usage": "- 在公网服务器部署 frps 服务端并开放端口\n- 在内网设备部署 frpc 客户端，配置要转发的端口\n- 启动后通过服务器 IP 和指定端口访问内网服务\n- 注意设置 token 鉴权，避免端口被他人滥用",
+    "highlights": [
+      "内网穿透",
+      "自托管",
+      "配置灵活"
+    ]
+  },
+  "pytorch/pytorch": {
+    "descriptionZh": "主流的深度学习框架，用 Python 写模型、自动求导，支持 GPU 加速。研究和工业界都在广泛使用，也是多数新模型的首发实现平台。",
+    "usage": "- 按官网指引安装匹配 CUDA 版本的 PyTorch\n- 用 Tensor 做计算，用 nn.Module 定义网络结构\n- 写好数据加载器，跑训练循环并记录 loss\n- 训练完用 torch.save 保存模型，推理时加载",
+    "highlights": [
+      "深度学习",
+      "GPU 加速",
+      "生态成熟"
+    ]
+  },
+  "huggingface/transformers": {
+    "descriptionZh": "Hugging Face 出品的模型库，用几行代码就能加载上万种预训练模型，覆盖文本、图像、语音。做 NLP 或微调模型时几乎是必备工具。",
+    "usage": "- 安装 transformers 和 tokenizers 库\n- 用 pipeline 一行代码跑通文本分类或翻译\n- 需要定制时用 AutoModel 加载指定模型\n- 微调建议配合 datasets 和 Trainer 使用",
+    "highlights": [
+      "预训练模型",
+      "几行上手",
+      "多模态"
+    ]
+  },
+  "langchain-ai/langchain": {
+    "descriptionZh": "大模型应用开发框架，把模型调用、提示词、工具、记忆和检索串成可编排的流程。适合做有工具调用、知识库检索能力的 AI Agent。",
+    "usage": "- 安装 langchain 及对应模型厂商的集成包\n- 先用 ChatModel + PromptTemplate 跑通一次调用\n- 加 Retriever 接入自己的知识库\n- 复杂任务用 Agent 和 Tool 编排多步流程",
+    "highlights": [
+      "Agent 编排",
+      "多模型",
+      "检索增强"
+    ]
+  },
+  "immich-app/immich": {
+    "descriptionZh": "开源的自托管照片管理应用，界面类似 Google Photos，能自动备份手机照片、人脸识别、按地点和时间浏览。想摆脱云相册订阅可以试试它。",
+    "usage": "- 用 Docker Compose 部署 Immich Server\n- 手机安装官方 App，填写服务器地址并登录\n- 开启自动备份，照片上传后自动备份到自己的硬盘\n- 在网页端用人脸和地图功能整理照片",
+    "highlights": [
+      "照片备份",
+      "人脸识别",
+      "自托管"
+    ]
+  },
+  "pocketbase/pocketbase": {
+    "descriptionZh": "一个单文件后端服务，内置数据库、登录认证、文件存储和实时订阅，不用写后端代码就能给前端项目配上完整的数据服务，非常轻量。",
+    "usage": "- 从 GitHub 下载对应系统的二进制文件并运行\n- 浏览器打开管理后台，建 Collection 定义数据结构\n- 前端用官方 SDK 直接增删查改\n- 需要扩展时用 Go 写自定义 Hook",
+    "highlights": [
+      "单文件",
+      "零配置",
+      "内置认证"
+    ]
+  },
+  "moby/moby": {
+    "descriptionZh": "Docker 引擎的开源项目，用容器把应用和依赖打包，保证在开发机、测试环境和服务器上运行结果一致。是现代部署流程的基础设施。",
+    "usage": "- 安装 Docker Engine 或 Docker Desktop\n- 写一个 Dockerfile 描述应用运行环境\n- 用 docker build 构建镜像，docker run 启动容器\n- 多服务场景用 docker compose 编排",
+    "highlights": [
+      "容器化",
+      "部署一致",
+      "生态强大"
+    ]
+  },
+  "morluto/rea": {
+    "descriptionZh": "给 AI 编程助手用的逆向工程 MCP 工具：它能在没有源码的情况下分析一个应用的功能是怎么实现的，一直追到二进制层面，适合想搞懂别人软件原理的开发者。",
+    "usage": "先装好 Node.js 和 npm\n在待分析项目之外的目录运行 npx rea-agents setup\n选择你的 AI 助手，确认安装方案后重启助手\n也可到 rea.tools 按操作系统查看上手教程",
+    "highlights": [
+      "MCP 接入助手",
+      "本地分析",
+      "深挖到二进制"
+    ]
+  },
+  "openclaw/openclaw": {
+    "descriptionZh": "跑在自己电脑上的开源 AI 助手，能接入 Discord、Telegram、WhatsApp 等二十多个聊天渠道，也有各平台原生应用；状态、记忆和密钥都留在自己设备上，适合想要可控私人助手的人。",
+    "usage": "macOS / Linux / WSL2 执行 curl -fsSL https://openclaw.ai/install.sh | bash\nWindows PowerShell 执行 iwr -useb https://openclaw.ai/install.ps1 | iex\n已管理 Node.js 可执行 npm install -g openclaw@latest --allow-scripts=openclaw",
+    "highlights": [
+      "自托管助手",
+      "多聊天渠道",
+      "数据留在本地"
+    ]
+  },
+  "nilbuild/developer-roadmap": {
+    "descriptionZh": "roadmap.sh 的开发者学习路线图仓库，把前端、后端、DevOps、AI 工程师等方向的成长路径做成可点击的交互图，适合不知道下一步该学什么的程序员。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的链接访问 roadmap.sh\n挑一条路线图，点击节点查看各个主题的说明\n不确定从哪开始时先看 get started 页面",
+    "highlights": [
+      "交互路线图",
+      "方向齐全",
+      "社区维护"
+    ]
+  },
+  "awesome-selfhosted/awesome-selfhosted": {
+    "descriptionZh": "一份自托管软件清单，收录可以部署到自己服务器上的免费网络服务和网页应用，想少依赖 SaaS、自己掌控数据的人可以从这里挑工具。",
+    "usage": "打开 GitHub 仓库阅读 README，按分类查找需要的软件\n也可以用推荐的 HTML 版本 awesome-selfhosted.net 浏览\n发现好的自由软件可按贡献指南提交",
+    "highlights": [
+      "自托管清单",
+      "免费软件",
+      "分类细致"
+    ]
+  },
+  "vinta/awesome-python": {
+    "descriptionZh": "Python 生态的精选资源清单，按 Web 开发、数据分析、AI、运维、安全等方向整理了大量框架、库和工具，适合想知道「做某件事该用哪个库」的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按目录分类查找需要的库\n也可到 awesome-python.com 搜索和筛选项目\n按分类定位到具体方向后再逐个比较",
+    "highlights": [
+      "Python 精选",
+      "分类清晰",
+      "可按站搜索"
+    ]
+  },
+  "mattpocock/skills": {
+    "descriptionZh": "Matt Pocock 日常使用的编程代理技能集合，特点是小、可组合、能适配任意模型，强调做真正的工程而不是「氛围编程」，适合用 Claude Code、Codex 等工具的开发者。",
+    "usage": "Claude Code 执行 claude plugin install mattpocock-skills@claude-plugins-official\nCodex 依次执行 codex plugin marketplace add mattpocock/skills 和 codex plugin add mattpocock-skills@mattpocock\n在代理里运行 /setup-matt-pocock-skills，按提示回答问题",
+    "highlights": [
+      "小巧可组合",
+      "适配多模型",
+      "真实工程向"
+    ]
+  },
+  "obra/superpowers": {
+    "descriptionZh": "给编程代理用的一整套软件开发方法论：让 AI 先问清需求、确认设计，再按计划分步实现并自我检查，技能会自动触发，适合想让代理稳定产出代码的开发者。",
+    "usage": "Claude Code 执行 /plugin install superpowers@claude-plugins-official\n或先执行 /plugin marketplace add obra/superpowers-marketplace，再执行 /plugin install superpowers@superpowers-marketplace\nAntigravity 执行 agy plugin install https://github.com/obra/superpowers",
+    "highlights": [
+      "完整方法论",
+      "技能自动触发",
+      "计划驱动"
+    ]
+  },
+  "affaan-m/ecc": {
+    "descriptionZh": "面向 Claude Code、Codex、OpenCode、Cursor 等编程代理的性能优化系统，把技能、直觉、记忆、安全和「先研究再开发」整合在一起，适合重度使用 AI 编码代理的人。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的安装说明操作\nREADME 提供多语言链接，可切换到中文说明阅读",
+    "highlights": [
+      "代理操作系统",
+      "多语言文档",
+      "MIT 许可"
+    ]
+  },
+  "practical-tutorials/project-based-learning": {
+    "descriptionZh": "按编程语言分类的「从零做项目」教程清单，涵盖 C/C++、Python、Java、Go、Rust 等语言，适合想通过写解释器、操作系统、数据库这类项目来练手的程序员。",
+    "usage": "打开 GitHub 仓库阅读 README，按语言目录挑选教程\n想贡献教程可先 fork 这个仓库，再按 CONTRIBUTING.md 提交",
+    "highlights": [
+      "项目驱动",
+      "按语言分类",
+      "从零构建"
+    ]
+  },
+  "deepseek-ai/deepseek-harness": {
+    "descriptionZh": "DeepSeek 开源的 AI 代理运行框架（dsh），主打「一切都是插件」的架构，还能直接启动网页界面使用，适合想折腾代理插件或做相关开发的程序员。",
+    "usage": "装好 Node.js 后执行 npx @deepseek-ai/dsh web\n默认在 http://127.0.0.1:3080 打开网页界面，加 --no-open 可只启动服务\n从源码运行：git clone 后依次执行 pnpm install、pnpm run build、pnpm dsh web",
+    "highlights": [
+      "一切皆插件",
+      "自带网页界面",
+      "开发者预览"
+    ]
+  },
+  "996icu/996.icu": {
+    "descriptionZh": "围绕「996」工作制发起的开源倡议仓库，整理相关媒体报道、公司名单和一份 Anti 996 License；支持者可以给项目加徽章或补充资料，适合关注开发者工作环境的程序员了解这段历史。",
+    "usage": "打开 GitHub 仓库阅读 README，了解这个倡议的背景和主张\n可按 README 的指引补充名单证据、给项目加徽章或提出建议",
+    "highlights": [
+      "反 996 许可证",
+      "公司名单",
+      "媒体报道"
+    ]
+  },
+  "nousresearch/hermes-agent": {
+    "descriptionZh": "Nous Research 做的会「自我成长」的 AI 代理：能在使用中积累技能、记住跨会话的上下文，还能通过 Telegram 等聊天工具远程指挥，适合想长期养一个私人代理的玩家。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的安装说明操作\nREADME 提供中文版本 README.zh-CN.md，可切换阅读",
+    "highlights": [
+      "自我改进",
+      "跨会话记忆",
+      "多平台接入"
+    ]
+  },
+  "trimstray/the-book-of-secret-knowledge": {
+    "descriptionZh": "一份面向系统/网络管理员、DevOps、渗透测试和安全研究者的资源合集，把常用的清单、手册、速查表、博客、命令行小技巧和工具汇在一处，适合日常查资料。",
+    "usage": "打开 GitHub 仓库阅读 README，按目录找到需要的分类\n这个仓库主要是资料索引，点击对应链接查看具体内容\n发现好资源可按贡献指南提交 PR",
+    "highlights": [
+      "运维安全向",
+      "速查表合集",
+      "命令行技巧"
+    ]
+  },
+  "torvalds/linux": {
+    "descriptionZh": "Linux 内核的官方源码仓库，负责管理硬件和系统资源，为上层软件提供基础服务；面向内核开发者、驱动作者、系统管理员和研究人员。",
+    "usage": "打开 GitHub 仓库阅读 README，按 Quick Start 和文档指引操作\n从 kernel.org 获取最新内核，按 quickly-build-trimmed-linux.rst 编译\n想看文档可执行 make htmldocs 或访问 kernel.org/doc/html/latest",
+    "highlights": [
+      "内核源码",
+      "文档齐全",
+      "驱动开发"
+    ]
+  },
+  "react/react": {
+    "descriptionZh": "用 JavaScript 构建用户界面的库，主打声明式写法和组件化，既能渐进式加进老项目，也能配合 React Native 写移动端，适合前端开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按 Installation 一节选择接入方式\n想先体验可从官网的 Quick Start 入手\n要新建项目可按 Create a New React App 的指引操作",
+    "highlights": [
+      "声明式 UI",
+      "组件化",
+      "一处学会多处用"
+    ]
+  },
+  "multica-ai/andrej-karpathy-skills": {
+    "descriptionZh": "根据 Andrej Karpathy 对大模型写代码的吐槽整理出的一份 CLAUDE.md 指南，用四条原则约束 AI：先想清楚再写、保持简单、只改该改的地方、用可验证的目标推进。",
+    "usage": "在 Claude Code 中执行 /plugin marketplace add forrestchang/andrej-karpathy-skills\n再按 README 中的 /plugin install 命令安装插件\n完整的安装选项见 README 的 Install 一节",
+    "highlights": [
+      "四条原则",
+      "先想再写",
+      "保持简单"
+    ]
+  },
+  "anomalyco/opencode": {
+    "descriptionZh": "开源的 AI 编程代理，提供命令行和桌面应用，内置可切换的 build（全权限）和 plan（只读、适合探索代码）两个代理，适合在终端里干活的开发者。",
+    "usage": "执行 curl -fsSL https://opencode.ai/v2/install | bash 一键安装\n也可用 npm i -g @opencode/cli@latest 或 brew install anomalyco/tap/opencode-v2\n桌面版到 opencode.ai/download 下载对应系统的安装包",
+    "highlights": [
+      "开源编码代理",
+      "终端与桌面",
+      "双代理切换"
+    ]
+  },
+  "thealgorithms/python": {
+    "descriptionZh": "用 Python 实现的算法与数据结构集合，README 明确写着「仅供学习」，有些实现可能不如标准库高效；适合通过读代码学算法的学生和求职者。",
+    "usage": "打开 GitHub 仓库阅读 README，通过 DIRECTORY.md 查找想看的算法\n代码主要用于学习，实际项目请优先用 Python 标准库\n想贡献代码可先读 CONTRIBUTING.md",
+    "highlights": [
+      "算法示例",
+      "仅供学习",
+      "社区贡献"
+    ]
+  },
+  "vuejs/vue": {
+    "descriptionZh": "Vue 2 的源码仓库，已在 2023 年底停止维护；Vue 本身是一套渐进式前端框架，专注于视图层，适合还需维护老项目的开发者查阅。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的说明操作\n新项目请改用 vuejs/core 的 Vue 3，老项目可参考 README 里的迁移指南",
+    "highlights": [
+      "Vue 2 仓库",
+      "已停止维护",
+      "迁移指南"
+    ]
+  },
+  "firecrawl/firecrawl": {
+    "descriptionZh": "把网页变成干净 Markdown 的抓取工具，可本地跑成单个二进制、也可作为 MCP 服务接入 AI 代理，另外还有托管云和自托管服务器两种用法，适合给 AI 应用准备数据。",
+    "usage": "本地版执行 cargo install firecrawl-local（需 Rust 和 C 编译器）\n抓单个页面：firecrawl-local scrape https://firecrawl.dev --markdown\n抓整站：firecrawl-local crawl https://docs.firecrawl.dev --limit 50 --out ./pages\n列出站点所有链接：firecrawl-local map https://firecrawl.dev",
+    "highlights": [
+      "网页转 Markdown",
+      "可当 MCP 服务",
+      "本地云都能用"
+    ]
+  },
+  "ossu/computer-science": {
+    "descriptionZh": "一套用免费在线课程拼出来的计算机科学自学路线，按本科 CS 课程结构分成入门、核心、进阶和毕业项目，适合愿意每周花约 20 小时系统补基础的人。",
+    "usage": "打开 GitHub 仓库阅读 README，按 Curriculum 的顺序选课\n可复制 README 里的表格，填入起始时间和每周学习时长估算进度\n课程清单以 cs.ossu.dev 网站或仓库为准",
+    "highlights": [
+      "免费自学",
+      "本科课程体系",
+      "约两年完成"
+    ]
+  },
+  "yt-dlp/yt-dlp": {
+    "descriptionZh": "功能丰富的命令行音视频下载器，支持上千个网站，是 youtube-dl 的衍生分支；适合习惯用命令行下载、挑选画质和字幕的用户。",
+    "usage": "Windows 下载发布页的 yt-dlp.exe 直接运行，Mac 用 yt-dlp_macos\nLinux/BSD 推荐用平台无关的 yt-dlp 二进制（需 Python）\n也可用 pip 或第三方包管理器安装，详细步骤见 Wiki 的 Installation 页",
+    "highlights": [
+      "支持千站",
+      "命令行下载",
+      "可选画质字幕"
+    ]
+  },
+  "digitalplatdev/freedomain": {
+    "descriptionZh": "提供免费域名注册和配套 DNS 学习资料的仓库，可以申请几个免费后缀的域名，并通过自定义 nameserver 接入自己选的 DNS 服务，适合想低成本拥有自己域名的人。",
+    "usage": "到 dash.domain.digitalplat.org 注册免费域名\n按 README 中的教程 documents/tutorial/index.md 配置自定义 nameserver\n从 LEARN.md 跟着学习 DNS、网站、邮箱等后续内容",
+    "highlights": [
+      "免费域名",
+      "DNS 教程",
+      "多后缀可选"
+    ]
+  },
+  "anthropics/skills": {
+    "descriptionZh": "Anthropic 官方的 Claude 技能仓库，把指令、脚本和资源打包成一个个按需加载的技能，让 Claude 按固定套路做好文档创作、数据分析等专门任务。适合想直接试用或照着做自定义技能的开发者。",
+    "usage": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills\n/plugin install example-skills@anthropic-agent-skills\n装好后直接提到技能名即可，例如让 Claude 用 PDF 技能提取表单字段",
+    "highlights": [
+      "技能示例集合",
+      "含文档技能",
+      "SKILL.md 组织",
+      "Apache 2.0"
+    ]
+  },
+  "tensorflow/tensorflow": {
+    "descriptionZh": "谷歌团队发起的开源机器学习平台，提供从研究到部署的一整套工具和库，训练模型、上线应用都能用。适合研究人员和想落地 AI 应用的开发者。",
+    "usage": "pip install tensorflow\npip install tensorflow-cpu\n在 python 中 import tensorflow as tf 试跑第一个程序\nGPU 与源码编译方式见官方安装指南",
+    "highlights": [
+      "端到端 ML 平台",
+      "Python/C++",
+      "支持 GPU",
+      "pip 安装"
+    ]
+  },
+  "massgravel/microsoft-activation-scripts": {
+    "descriptionZh": "开源的 Windows 和 Office 激活脚本合集，内置 HWID、Ohook、TSforge、Online KMS 几种方式，并附带排障说明。适合需要多种激活方式和故障排查指引的用户。",
+    "usage": "打开 PowerShell，按 README 运行 irm https://get.activated.win | iex\n在弹出的菜单里输入绿色选项对应的数字\n或下载 MAS_AIO.cmd 直接运行，再按菜单选择",
+    "highlights": [
+      "Windows 激活",
+      "多种激活方式",
+      "含排障指南",
+      "开源脚本"
+    ]
+  },
+  "dietrichgebert/ponytail": {
+    "descriptionZh": "一个给 AI 编程 Agent 用的技能，主张最好的代码是没写的代码，引导 Agent 少写、写对，并强调改动要有测试。适合想让 AI 更克制地写代码的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的安装说明操作",
+    "highlights": [
+      "少写代码",
+      "强调测试",
+      "多 Agent 通用",
+      "MIT 协议"
+    ]
+  },
+  "microsoft/markitdown": {
+    "descriptionZh": "微软出品的 Python 小工具，把 PDF、Word、Excel、PPT、图片、网页等文件转成 Markdown，方便喂给大模型做文本分析。适合要批量处理文档、搭分析流程的人。",
+    "usage": "pip install 'markitdown[all]'\nmarkitdown path-to-file.pdf > document.md\n也可用 markitdown path-to-file.pdf -o document.md 指定输出\n需要 Python 3.10 到 3.14，建议用虚拟环境",
+    "highlights": [
+      "转 Markdown",
+      "PDF/Office",
+      "面向 LLM",
+      "命令行可用"
+    ]
+  },
+  "trekhleb/javascript-algorithms": {
+    "descriptionZh": "用 JavaScript 写的算法和数据结构学习库，每种实现都配了单独讲解和延伸阅读链接，还有多语言版本。适合边看代码边补算法基础的前端和 JS 学习者。",
+    "usage": "打开仓库 README，按分类挑一个数据结构或算法\n进入对应目录读它的讲解和 JavaScript 实现\n顺着文末链接（含视频）继续深入",
+    "highlights": [
+      "JS 算法实现",
+      "每项带讲解",
+      "多语言 README",
+      "含数据结构"
+    ]
+  },
+  "avelino/awesome-go": {
+    "descriptionZh": "Go 语言资源精选清单，把框架、库、软件按领域分好类，找 Go 项目时可以直接按目录翻。适合想找现成轮子或了解 Go 生态的开发者。",
+    "usage": "打开 awesome-go.com 或仓库 README，按分类找需要的库\n点条目进入项目主页查看用法\n发现失效或不合适的项目可提 PR 更新",
+    "highlights": [
+      "Go 资源清单",
+      "分类齐全",
+      "社区维护",
+      "可提 PR"
+    ]
+  },
+  "microsoft/vscode": {
+    "descriptionZh": "微软和社区一起开发 Visual Studio Code 的开源仓库，也就是 VS Code 的 Code - OSS 源码。普通用户直接下载编辑器用，想改编辑器本身的人从这里入手。",
+    "usage": "到 code.visualstudio.com 下载 Windows、macOS 或 Linux 版\n想每天跟进最新功能可安装 Insiders 版\n想改源码按 wiki 的 How to Contribute 从源码构建",
+    "highlights": [
+      "开源代码编辑器",
+      "MIT 协议",
+      "扩展生态",
+      "每月更新"
+    ]
+  },
+  "ultraworkers/claw-code": {
+    "descriptionZh": "一个由 Agent 自己打理的博物馆展品项目，用 Rust 写成、靠 LazyCodex 和 Gajae-Code 自动维护，作者明确说它不是正经生产项目。适合想围观 Agent 自主运作实验的人。",
+    "usage": "先读 README 的 IMPORTANT 说明，了解这是 Agent 维护的展品\n想真正跑任务请转去 LazyCodex 或 Gajae-Code\n想看细节可读仓库里的 USAGE.md 与 rust/README.md",
+    "highlights": [
+      "Agent 维护展品",
+      "Rust 编写",
+      "非生产项目",
+      "有中文文档"
+    ]
+  },
+  "elementalsouls/claude-bughunter": {
+    "descriptionZh": "给 Claude Code 用的漏洞挖掘技能包，把 85 个技能、16 个命令和大量公开漏洞报告模式打包在一起，用于授权范围内的安全测试与找漏洞。适合做渗透测试和安全研究的人。",
+    "usage": "/plugin marketplace add elementalsouls/Claude-BugHunter\n/plugin install claude-bughunter@elementalsouls\n或 git clone 后运行 bash scripts/install.sh（Windows 用 pwsh ./scripts/install.ps1）",
+    "highlights": [
+      "85 个技能",
+      "16 个命令",
+      "漏洞挖掘",
+      "Burp MCP 集成"
+    ]
+  },
+  "mjmirza/app-store-compliance": {
+    "descriptionZh": "一份上架前自查手册，用脚本扫描 iOS 和 Android 项目里常见的 App Store、Google Play 拒审原因，并配了人工核对清单。适合准备提审的移动开发者。",
+    "usage": "git clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance\nbash ~/repositories/app-store-compliance/agent-os/hooks/app-store-compliance-guard.sh \"/path/to/your/app\"\n按输出的 BLOCKED 或 CLEAR 结果逐条处理或继续人工核对",
+    "highlights": [
+      "上架前自查",
+      "iOS/Android",
+      "命令行扫描",
+      "不保证过审"
+    ]
+  },
+  "xiaoyouchr/ghost-downloader-3": {
+    "descriptionZh": "开源的多协议下载器，把 HTTP、磁力/BT、FTP、M3U8 以及 YouTube、B 站等站点都收进一个桌面应用，还能配合浏览器扩展直接下载。适合有大量下载需求的用户。",
+    "usage": "打开仓库 README，按文档链接下载桌面端\n需要网页里直接下载可安装浏览器扩展\n具体协议与站点支持见 README 的 Features 和官方文档",
+    "highlights": [
+      "多协议下载",
+      "视频站点支持",
+      "镜像加速",
+      "浏览器扩展"
+    ]
+  },
+  "hkuds/cli-anything": {
+    "descriptionZh": "把各种软件包装成 Agent 能用的命令行工具的项目，配套 CLI-Hub 可以浏览、安装社区做好的 CLI。适合想让 AI Agent 操作专业软件的人。",
+    "usage": "pip install cli-anything-hub\ncli-hub install <name>\n先到 CLI-Hub 浏览社区构建的 CLI 再选要装的",
+    "highlights": [
+      "软件 Agent 化",
+      "CLI-Hub",
+      "Python 3.10+",
+      "Apache 2.0"
+    ]
+  },
+  "mvanhorn/last30days-skill": {
+    "descriptionZh": "一个 AI Agent 搜索技能，把 Reddit、X、YouTube、Polymarket 等平台上的讨论和热度并行搜一遍，按真实互动数据打分后汇成一份简报。适合想快速了解某人、某公司或某话题近期动态的人。",
+    "usage": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days\n或 npx skills add mvanhorn/last30days-skill -g\n装好后用 /last30days 加主题词，例如 /last30days Peter Steinberger",
+    "highlights": [
+      "跨平台检索",
+      "按热度排序",
+      "AI 汇总",
+      "零配置起步"
+    ]
+  },
+  "zhouxiaoka/autoclip": {
+    "descriptionZh": "开源、本地运行的 AI 视频剪辑桌面工具，能把视频、链接或直播回看自动切成可发布的短片，带智能重构图、字幕和封面。适合做播客、访谈和游戏切片的内容创作者。",
+    "usage": "从 Releases 下载桌面端安装包\n按 README 的 Quick Start 导入视频、链接或直播回看\n生成片段后会带上字幕、封面等可发布素材",
+    "highlights": [
+      "本地剪辑",
+      "播客/直播切片",
+      "自动字幕",
+      "内置 MCP"
+    ]
+  },
+  "cathrynlavery/diagram-design": {
+    "descriptionZh": "给编程 Agent 用的画图技能，用自然语言描述需求就能生成一份独立的 HTML + SVG 图，内置 52 种图类型并能套用品牌配色。适合需要出架构图、时序图等示意图的开发者。",
+    "usage": "npx skills add cathrynlavery/diagram-design\nClaude Code 可用 /plugin marketplace add cathrynlavery/diagram-design 再 /plugin install diagram-design@diagram-design\n用自然语言告诉 Agent 要画什么图即可",
+    "highlights": [
+      "52 种图",
+      "HTML + SVG",
+      "品牌配色",
+      "可导出 PNG/SVG"
+    ]
+  },
+  "toeverything/affine": {
+    "descriptionZh": "开源的一体化知识库工具，把文档、白板和表格揉在一个无边界画布里，数据默认存在本地，也支持实时协作和自托管。适合想替代 Notion/Miro 又在意数据掌控的人。",
+    "usage": "到 affine.pro/download 下载客户端\n也可在 app.affine.pro 直接在线体验\n想自己部署按官方文档的 self-host 说明操作",
+    "highlights": [
+      "文档白板一体",
+      "本地优先",
+      "实时协作",
+      "可自托管"
+    ]
+  },
+  "jingyaogong/minimind": {
+    "descriptionZh": "从零手搓超小语言模型的教程式项目，用很少的算力和时间在单张显卡上训出约 64M 参数的 MiniMind，覆盖预训练、SFT、RLHF 等完整链路。适合想真正搞懂大模型训练过程的初学者。",
+    "usage": "打开 README，按项目介绍从数据、预训练到 SFT 跑一遍\n先看在线体验或视频介绍了解模型效果\n核心代码用 PyTorch 原生实现，可按阶段逐步阅读",
+    "highlights": [
+      "64M 小模型",
+      "2 小时训练",
+      "PyTorch 手写",
+      "含 MoE/RLHF"
+    ]
+  },
+  "google-labs-code/stitch-skills": {
+    "descriptionZh": "配合 Google Stitch 使用的 Agent 技能与插件集合，遵循 Agent Skills 开放标准，可在 Codex、Claude Code、Cursor 等多种编程 Agent 里安装。适合用 Stitch 做界面设计并把流程接进编码工具的人。",
+    "usage": "按 README 在 Codex 添加 Stitch Skills marketplace 并安装所需插件\nClaude Code 用 npx plugins add google-labs-code/stitch-skills --scope project --target claude-code\nCursor 用 npx plugins add google-labs-code/stitch-skills --scope workspace --target cursor\n使用前需按文档配置 Stitch MCP",
+    "highlights": [
+      "Stitch 设计技能",
+      "Skills 标准",
+      "多 Agent 兼容",
+      "需 Stitch MCP"
+    ]
+  },
+  "tracer-cloud/opensre": {
+    "descriptionZh": "开源的 CI/CD 可靠性 Agent，能读失败的流水线、追出原因并给出待你审阅的修复补丁，支持自托管和自带模型。适合被 CI 报错折腾的团队。",
+    "usage": "curl -fsSL https://install.opensre.com | bash -s -- -gh\nWindows 用户按 README 的 PowerShell 安装命令操作\nopensre",
+    "highlights": [
+      "自动修 CI",
+      "定位根因",
+      "自托管",
+      "公共 Alpha"
+    ]
+  },
+  "cursor/plugins": {
+    "descriptionZh": "Cursor 官方维护的插件仓库，里面是按目录独立存放的插件，涵盖教学、代码审查、团队工作流以及 Gmail、Google Drive 等工具。适合想给 Cursor 扩展能力的用户和插件作者。",
+    "usage": "打开仓库 README，按分类浏览插件表格\n点进感兴趣的插件目录，阅读它自己的说明\n需要新插件可用 Create Plugin 插件来搭建和校验",
+    "highlights": [
+      "官方插件集",
+      "独立目录",
+      "含 SDK 插件",
+      "可创建插件"
+    ]
+  },
+  "nginx/nginx": {
+    "descriptionZh": "高性能的开源 Web 服务器，同时能做反向代理、负载均衡、API 网关和内容缓存，这份仓库是面向新手的入门介绍。适合要搭网站或做流量分发的运维和开发者。",
+    "usage": "按官网下载页或系统包管理器安装 NGINX\n新手可照 README 的入门章节配置 TLS、负载均衡和限流\n需要定制功能时按文档从源码构建",
+    "highlights": [
+      "Web 服务器",
+      "反向代理",
+      "负载均衡",
+      "内容缓存"
+    ]
+  },
+  "openvinotoolkit/openvino": {
+    "descriptionZh": "开源的模型优化与推理部署工具包，能把 PyTorch、TensorFlow、ONNX 等框架训出的模型跑到 CPU、Intel GPU 和 NPU 上，从边缘设备到云都能用。适合要落地推理性能的开发者。",
+    "usage": "pip install -U openvino\npython 中运行 import openvino as ov; print(ov.__version__) 验证\n按 Quickstart 部署第一个模型，或看 Notebooks 示例",
+    "highlights": [
+      "推理加速",
+      "多框架模型",
+      "CPU/GPU/NPU",
+      "边缘到云"
+    ]
+  },
+  "kajisho5/ffmpeg-skill": {
+    "descriptionZh": "给 AI 编程助手装一个本地视频剪辑台，Claude Code、Cursor、Codex 等可通过 MCP 调用本机 FFmpeg 剪视频并自查结果；不上传云端、不需要 API key。",
+    "usage": "npx ffmpeg-skill setup 完成安装配置\nnpx ffmpeg-skill 启动\n在 MCP 客户端里让助手处理你的视频素材\n更多工具用法打开 GitHub 仓库阅读 README",
+    "highlights": [
+      "42 个本地工具",
+      "本地剪辑",
+      "无需 API key"
+    ]
+  },
+  "alibaba/open-code-review": {
+    "descriptionZh": "阿里开源的 AI 代码审查命令行工具，前身是阿里内部用了两年、服务上万开发者的审查助手；读 Git diff、调用可配置的大模型，给出精确到行的审查意见。",
+    "usage": "打开 GitHub 仓库阅读 README，按说明安装并配置模型端点\n在代码仓库中让它审查 Git diff，查看分行给出的意见",
+    "highlights": [
+      "阿里内部孵化",
+      "行级审查意见",
+      "多平台支持"
+    ]
+  },
+  "meta/astryx": {
+    "descriptionZh": "Meta 开源的设计系统，在内部打磨了八年、支撑 13000 多个应用；提供 150 多个无障碍组件、主题和 CLI，人和 AI 助手用同一套工具做界面。",
+    "usage": "npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex\nnpm install -D @astryxdesign/cli\nnpx @astryxdesign/cli init 完成初始化\n按 README 引入预置 CSS 和主题后开始写界面",
+    "highlights": [
+      "150+ 组件",
+      "React 19+",
+      "无需构建插件"
+    ]
+  },
+  "googlechrome/modern-web-guidance-src": {
+    "descriptionZh": "由 Chrome、Edge、Firefox 和 MDN 团队共同维护的 skill 源码仓库，把现代 Web 最佳实践和浏览器兼容数据塞进 AI 编程助手，让助手少用过时的老写法。",
+    "usage": "npx modern-web-guidance@latest install 交互安装（需 Node.js 22+）\nnpx modern-web-guidance@latest search 'animate a dialog modal backdrop' 查相关指南\nnpx modern-web-guidance@latest retrieve 'animate-to-from-top-layer' 按 ID 取指南\nnpx modern-web-guidance@latest legacy-scan . 扫描项目里的过时写法",
+    "highlights": [
+      "现代 Web API",
+      "浏览器兼容数据",
+      "过时写法扫描"
+    ]
+  },
+  "backnotprop/plannotator": {
+    "descriptionZh": "本地运行的网页审阅界面，给 AI 编程助手用的：在浏览器里给计划、文档、HTML 和代码改动画标注、写评论，反馈会直接回到助手那里。",
+    "usage": "打开 GitHub 仓库阅读 README，按说明通过插件、hooks 或命令接入编程助手\n助手给出计划或完成改动后，在浏览器打开的界面里标注并发送反馈",
+    "highlights": [
+      "浏览器审阅",
+      "标注与评论",
+      "审查 diff/PR"
+    ]
+  },
+  "we-promise/sure": {
+    "descriptionZh": "个人理财记账应用，是已停更的 Maybe Finance 的社区分支；可以用 Docker 自己部署，浏览器、桌面端、手机端都能访问，还能接 API 和 AI 助手。",
+    "usage": "按 docs/hosting/docker.md 用 Docker 自托管\n部署后通过浏览器或 macOS 桌面端、手机端访问\n想参与开发则按 README 的本地开发配置准备 Ruby 和 PostgreSQL",
+    "highlights": [
+      "个人理财",
+      "Docker 自托管",
+      "多端访问"
+    ]
+  },
+  "tradermonty/claude-trading-skills": {
+    "descriptionZh": "面向时间不多的个人投资者的 Claude Skills 交易工具包，侧重市场复盘、风险管理、交易计划和记录改进，不替你下单，也不是荐股或盈利承诺。",
+    "usage": "打开 GitHub 仓库阅读 README，从 Recommended Starting Path 里挑一个流程\n按所选 workflows/ 下的清单逐步执行，比如 15 分钟每日复盘\n部分流程需要配置 Alpaca 或 FMP 等 API，手动 CSV 可作为降级方案",
+    "highlights": [
+      "交易工作流",
+      "风险管理",
+      "交易复盘"
+    ]
+  },
+  "dream-num/univer": {
+    "descriptionZh": "用来搭「自己的 AI 办公套件」的 SDK，从开源的表格和文档出发，再接上自己的应用或 AI 助手。",
+    "usage": "打开 GitHub 仓库阅读 README，按 Quick start 从开源表格和文档入手\n参考官方文档 docs.univer.ai 把 SDK 接入自己的应用或 agent",
+    "highlights": [
+      "AI 办公 SDK",
+      "开源表格文档",
+      "可接入 agent"
+    ]
+  },
+  "ag-ui-protocol/ag-ui": {
+    "descriptionZh": "连接 AI 助手和用户应用的开放协议，用一套双向事件流统一流式输出、工具调用、共享状态和人工介入等交互；不管助手用什么框架写，同一套都能接网页、手机、终端或 Slack。",
+    "usage": "npx create-ag-ui-app@latest 生成项目骨架\nexport OPENAI_API_KEY=\"sk-...\" 设置密钥，然后 npm run dev 启动\n也可用 pip install ag-ui-protocol fastapi uvicorn 自己写 agent 服务",
+    "highlights": [
+      "事件驱动协议",
+      "1.0 稳定规范",
+      "多端接入"
+    ]
+  },
+  "chromedevtools/chrome-devtools-mcp": {
+    "descriptionZh": "让 AI 编程助手操控并调试真实 Chrome 浏览器的 MCP 服务和命令行工具，能录性能追踪、看网络请求和截图、读控制台报错，还能用 Puppeteer 自动操作页面。",
+    "usage": "在 MCP 客户端配置 npx -y chrome-devtools-mcp@latest\n本机准备好 Node.js LTS、Chrome 稳定版与 npm\n也可按 README 以 CLI 方式运行，按需加 --no-usage-statistics 关闭统计",
+    "highlights": [
+      "真浏览器调试",
+      "性能追踪",
+      "自动操作页面"
+    ]
+  },
+  "obsidianmd/obsidian-skills": {
+    "descriptionZh": "给 AI 助手用的 Obsidian 技能包，遵循 Agent Skills 规范，能让 Claude Code、ChatGPT、Cursor、Copilot 等助手按 Obsidian 的方式创建和编辑笔记与 Markdown。",
+    "usage": "npx skills add https://github.com/obsidianmd/obsidian-skills 选择要装入的助手\nClaude Code CLI 可用 claude plugin marketplace add obsidianmd/obsidian-skills 后 claude plugin install obsidian@obsidian-skills\n其他平台按 README 从各自的插件目录安装",
+    "highlights": [
+      "Obsidian 技能",
+      "通用技能规范",
+      "多助手支持"
+    ]
+  },
+  "n8n-io/nod": {
+    "descriptionZh": "n8n 做的开源个人助理，带一台「自己的电脑」：能在真实网站上帮你追发票、准备通话、取消试用；在你自己的机器上运行、自选模型，动手前会先问你。",
+    "usage": "从 GitHub Releases 下载 macOS 14+ 或 Windows 11 预览版安装包\n准备好 ChatGPT Plus/Pro 账号或自己的 AI key\n安装后让它处理网页任务，关键操作它会先征求同意",
+    "highlights": [
+      "个人助理",
+      "本地运行",
+      "先问再做"
+    ]
+  },
+  "pookjw/hermesenabler": {
+    "descriptionZh": "让更多 Apple Watch 用上 Hermes 表盘的开源工具，支持 watchOS 27.0 至 27.3 beta 1，需要把配套 App 装到手表上并按引导开启。",
+    "usage": "从 Releases 下载 IPA，用 Sideloadly 签名安装到已配对的手表（macOS 也可用 Xcode 编译）\nWindows 用户可用 WatchBridge 完成签名和安装\n在 iPhone 和 Apple Watch 上都打开开发者模式，再在手表 App 里按步骤操作",
+    "highlights": [
+      "Hermes 表盘",
+      "watchOS 27",
+      "需开发者模式"
+    ]
+  },
+  "pingdotgg/t3code": {
+    "descriptionZh": "开源的编码助手控制台，把 Claude Code、Codex 等助手集中到一个界面里跑；在电脑上开任务，用手机就能批准下一步，还支持 Git 工作流和远程连接。",
+    "usage": "brew install --cask t3-code（macOS）或 winget install T3Tools.T3Code（Windows）\n或 curl -fsSL https://t3.codes/install.sh | sh 安装命令行版，运行 t3 启动\n先登录一个助手（如 claude auth login 或 codex login），再用手机 App 连接",
+    "highlights": [
+      "多助手统一界面",
+      "手机审批",
+      "内置 Git"
+    ]
+  },
+  "cloudflare/security-audit-skill": {
+    "descriptionZh": "Cloudflare 开源的编码助手技能，把助手变成安全审计员：按六个阶段调度隔离的子助手做侦察、覆盖式排查、验证候选问题，最后产出结构化报告。",
+    "usage": "打开 GitHub 仓库阅读 README，按 SKILL.md 里的设置说明把技能装到编码助手\n让它对目标仓库按六个阶段跑审计，查看 findings.json 与 REPORT.md",
+    "highlights": [
+      "六阶段审计",
+      "隔离子助手",
+      "结构化报告"
+    ]
+  },
+  "pbakaus/impeccable": {
+    "descriptionZh": "给 AI 编程助手补一套「设计词汇」：用 polish、bolder 这类指令调界面风格，用 critique、audit 检查设计与无障碍问题，还能用规则查出常见的 AI 审美套路。",
+    "usage": "npx impeccable install\n重启编程工具后在助手里运行 /impeccable init（Codex 用 $impeccable init）\n针对具体组件用 /impeccable critique the pricing cards 这类指令",
+    "highlights": [
+      "设计指令集",
+      "24 条命令",
+      "AI 套路检测"
+    ]
+  },
+  "sherlock-project/sherlock": {
+    "descriptionZh": "输入用户名，在各大社交平台上查找对应账号的工具。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的安装说明操作",
+    "highlights": []
+  },
+  "milind-soni/openmausbot": {
+    "descriptionZh": "开源的 Grok Bot 替代品，一个聊天应用里养一支 AI 助手队伍：每个机器人背后都是本地运行的 Claude 或 Codex，有自己的性格、模型和工具，重要操作由你批准。",
+    "usage": "从 GitHub Releases 下载对应系统的安装包（macOS .dmg、Windows .exe、Ubuntu .deb）\n安装后在本机准备好 Claude 或 Codex 助手，打开应用即可与机器人对话",
+    "highlights": [
+      "AI 助手团队",
+      "本地运行",
+      "多平台客户端"
+    ]
+  },
+  "hkuds/deeptutor": {
+    "descriptionZh": "主打「终身个性化辅导」的学习工具，提供 macOS 和 Windows 桌面客户端，还有面向 AI 助手的 CLI 接口。",
+    "usage": "从 GitHub Releases 下载 macOS 或 Windows 安装包\n打开 GitHub 仓库阅读 README，按说明使用 CLI 或查看文档 deeptutor.info",
+    "highlights": [
+      "个性化辅导",
+      "桌面客户端",
+      "CLI 接口"
+    ]
+  },
+  "heygen-com/hyperframes": {
+    "descriptionZh": "HeyGen 开源的 AI 视频编辑器：写 HTML、渲染成视频，面向人和 AI 助手；可以描述需求生成可逐帧修改的项目，也能把素材重新剪成新片。",
+    "usage": "按 README 安装 CLI（npm 包 hyperframes，需 Node.js 22+）或下载桌面应用\n用 CLI 把 HTML、CSS、JavaScript 和媒体渲染成 MP4\n也可通过 skill 在 Claude Code、Codex、Cursor 等助手中使用",
+    "highlights": [
+      "HTML 渲染视频",
+      "逐帧可编辑",
+      "面向 AI 助手"
+    ]
+  },
+  "thedotmack/claude-mem": {
+    "descriptionZh": "给编码助手补上「跨会话记忆」的插件：助手下次开新会话时不会把之前的事忘得一干二净，还支持云同步。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的安装说明接入编码助手\nREADME 提供多语言说明，中文见 docs/i18n/README.zh.md",
+    "highlights": [
+      "跨会话记忆",
+      "云同步",
+      "多语言文档"
+    ]
+  },
+  "agricidaniel/claude-seo": {
+    "descriptionZh": "Claude Code 的免费 SEO 插件：给它一个网址，十来分钟跑完技术、内容、结构化数据、AI 搜索等审计，再按重要性排出行动清单。",
+    "usage": "打开 GitHub 仓库阅读 README，按 Install 章节把插件装进 Claude Code\n给它一个网站网址，等待 10 到 15 分钟的审计\n查看按优先级排序的行动清单",
+    "highlights": [
+      "SEO 全面审计",
+      "AI 搜索优化",
+      "按优先级行动"
+    ]
+  },
+  "vercel-labs/agent-browser": {
+    "descriptionZh": "Vercel 出的 Rust 命令行浏览器工具，让 AI 助手一条命令开页、读无障碍树、按引用点击元素；浏览器在命令之间保持打开，适合逐步自动操作。",
+    "usage": "npm install -g agent-browser && agent-browser install（首次下载 Chrome for Testing）\n或 npx agent-browser open example.com 免安装试用\nagent-browser open example.com → snapshot -i → click @e1 → get url → close",
+    "highlights": [
+      "Rust CLI",
+      "无障碍树快照",
+      "引用点击"
+    ]
+  }
+}

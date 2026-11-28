@@ -1,0 +1,117 @@
+{
+  "kajisho5/ffmpeg-skill": {
+    "descriptionZh": "给 AI 编程助手装一个本地视频剪辑台，Claude Code、Cursor、Codex 等可通过 MCP 调用本机 FFmpeg 剪视频并自查结果；不上传云端、不需要 API key。",
+    "usage": "npx ffmpeg-skill setup 完成安装配置\nnpx ffmpeg-skill 启动\n在 MCP 客户端里让助手处理你的视频素材\n更多工具用法打开 GitHub 仓库阅读 README",
+    "highlights": ["42 个本地工具", "本地剪辑", "无需 API key"]
+  },
+  "alibaba/open-code-review": {
+    "descriptionZh": "阿里开源的 AI 代码审查命令行工具，前身是阿里内部用了两年、服务上万开发者的审查助手；读 Git diff、调用可配置的大模型，给出精确到行的审查意见。",
+    "usage": "打开 GitHub 仓库阅读 README，按说明安装并配置模型端点\n在代码仓库中让它审查 Git diff，查看分行给出的意见",
+    "highlights": ["阿里内部孵化", "行级审查意见", "多平台支持"]
+  },
+  "meta/astryx": {
+    "descriptionZh": "Meta 开源的设计系统，在内部打磨了八年、支撑 13000 多个应用；提供 150 多个无障碍组件、主题和 CLI，人和 AI 助手用同一套工具做界面。",
+    "usage": "npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex\nnpm install -D @astryxdesign/cli\nnpx @astryxdesign/cli init 完成初始化\n按 README 引入预置 CSS 和主题后开始写界面",
+    "highlights": ["150+ 组件", "React 19+", "无需构建插件"]
+  },
+  "googlechrome/modern-web-guidance-src": {
+    "descriptionZh": "由 Chrome、Edge、Firefox 和 MDN 团队共同维护的 skill 源码仓库，把现代 Web 最佳实践和浏览器兼容数据塞进 AI 编程助手，让助手少用过时的老写法。",
+    "usage": "npx modern-web-guidance@latest install 交互安装（需 Node.js 22+）\nnpx modern-web-guidance@latest search 'animate a dialog modal backdrop' 查相关指南\nnpx modern-web-guidance@latest retrieve 'animate-to-from-top-layer' 按 ID 取指南\nnpx modern-web-guidance@latest legacy-scan . 扫描项目里的过时写法",
+    "highlights": ["现代 Web API", "浏览器兼容数据", "过时写法扫描"]
+  },
+  "backnotprop/plannotator": {
+    "descriptionZh": "本地运行的网页审阅界面，给 AI 编程助手用的：在浏览器里给计划、文档、HTML 和代码改动画标注、写评论，反馈会直接回到助手那里。",
+    "usage": "打开 GitHub 仓库阅读 README，按说明通过插件、hooks 或命令接入编程助手\n助手给出计划或完成改动后，在浏览器打开的界面里标注并发送反馈",
+    "highlights": ["浏览器审阅", "标注与评论", "审查 diff/PR"]
+  },
+  "we-promise/sure": {
+    "descriptionZh": "个人理财记账应用，是已停更的 Maybe Finance 的社区分支；可以用 Docker 自己部署，浏览器、桌面端、手机端都能访问，还能接 API 和 AI 助手。",
+    "usage": "按 docs/hosting/docker.md 用 Docker 自托管\n部署后通过浏览器或 macOS 桌面端、手机端访问\n想参与开发则按 README 的本地开发配置准备 Ruby 和 PostgreSQL",
+    "highlights": ["个人理财", "Docker 自托管", "多端访问"]
+  },
+  "tradermonty/claude-trading-skills": {
+    "descriptionZh": "面向时间不多的个人投资者的 Claude Skills 交易工具包，侧重市场复盘、风险管理、交易计划和记录改进，不替你下单，也不是荐股或盈利承诺。",
+    "usage": "打开 GitHub 仓库阅读 README，从 Recommended Starting Path 里挑一个流程\n按所选 workflows/ 下的清单逐步执行，比如 15 分钟每日复盘\n部分流程需要配置 Alpaca 或 FMP 等 API，手动 CSV 可作为降级方案",
+    "highlights": ["交易工作流", "风险管理", "交易复盘"]
+  },
+  "dream-num/univer": {
+    "descriptionZh": "用来搭「自己的 AI 办公套件」的 SDK，从开源的表格和文档出发，再接上自己的应用或 AI 助手。",
+    "usage": "打开 GitHub 仓库阅读 README，按 Quick start 从开源表格和文档入手\n参考官方文档 docs.univer.ai 把 SDK 接入自己的应用或 agent",
+    "highlights": ["AI 办公 SDK", "开源表格文档", "可接入 agent"]
+  },
+  "ag-ui-protocol/ag-ui": {
+    "descriptionZh": "连接 AI 助手和用户应用的开放协议，用一套双向事件流统一流式输出、工具调用、共享状态和人工介入等交互；不管助手用什么框架写，同一套都能接网页、手机、终端或 Slack。",
+    "usage": "npx create-ag-ui-app@latest 生成项目骨架\nexport OPENAI_API_KEY=\"sk-...\" 设置密钥，然后 npm run dev 启动\n也可用 pip install ag-ui-protocol fastapi uvicorn 自己写 agent 服务",
+    "highlights": ["事件驱动协议", "1.0 稳定规范", "多端接入"]
+  },
+  "chromedevtools/chrome-devtools-mcp": {
+    "descriptionZh": "让 AI 编程助手操控并调试真实 Chrome 浏览器的 MCP 服务和命令行工具，能录性能追踪、看网络请求和截图、读控制台报错，还能用 Puppeteer 自动操作页面。",
+    "usage": "在 MCP 客户端配置 npx -y chrome-devtools-mcp@latest\n本机准备好 Node.js LTS、Chrome 稳定版与 npm\n也可按 README 以 CLI 方式运行，按需加 --no-usage-statistics 关闭统计",
+    "highlights": ["真浏览器调试", "性能追踪", "自动操作页面"]
+  },
+  "obsidianmd/obsidian-skills": {
+    "descriptionZh": "给 AI 助手用的 Obsidian 技能包，遵循 Agent Skills 规范，能让 Claude Code、ChatGPT、Cursor、Copilot 等助手按 Obsidian 的方式创建和编辑笔记与 Markdown。",
+    "usage": "npx skills add https://github.com/obsidianmd/obsidian-skills 选择要装入的助手\nClaude Code CLI 可用 claude plugin marketplace add obsidianmd/obsidian-skills 后 claude plugin install obsidian@obsidian-skills\n其他平台按 README 从各自的插件目录安装",
+    "highlights": ["Obsidian 技能", "通用技能规范", "多助手支持"]
+  },
+  "n8n-io/nod": {
+    "descriptionZh": "n8n 做的开源个人助理，带一台「自己的电脑」：能在真实网站上帮你追发票、准备通话、取消试用；在你自己的机器上运行、自选模型，动手前会先问你。",
+    "usage": "从 GitHub Releases 下载 macOS 14+ 或 Windows 11 预览版安装包\n准备好 ChatGPT Plus/Pro 账号或自己的 AI key\n安装后让它处理网页任务，关键操作它会先征求同意",
+    "highlights": ["个人助理", "本地运行", "先问再做"]
+  },
+  "pookjw/hermesenabler": {
+    "descriptionZh": "让更多 Apple Watch 用上 Hermes 表盘的开源工具，支持 watchOS 27.0 至 27.3 beta 1，需要把配套 App 装到手表上并按引导开启。",
+    "usage": "从 Releases 下载 IPA，用 Sideloadly 签名安装到已配对的手表（macOS 也可用 Xcode 编译）\nWindows 用户可用 WatchBridge 完成签名和安装\n在 iPhone 和 Apple Watch 上都打开开发者模式，再在手表 App 里按步骤操作",
+    "highlights": ["Hermes 表盘", "watchOS 27", "需开发者模式"]
+  },
+  "pingdotgg/t3code": {
+    "descriptionZh": "开源的编码助手控制台，把 Claude Code、Codex 等助手集中到一个界面里跑；在电脑上开任务，用手机就能批准下一步，还支持 Git 工作流和远程连接。",
+    "usage": "brew install --cask t3-code（macOS）或 winget install T3Tools.T3Code（Windows）\n或 curl -fsSL https://t3.codes/install.sh | sh 安装命令行版，运行 t3 启动\n先登录一个助手（如 claude auth login 或 codex login），再用手机 App 连接",
+    "highlights": ["多助手统一界面", "手机审批", "内置 Git"]
+  },
+  "cloudflare/security-audit-skill": {
+    "descriptionZh": "Cloudflare 开源的编码助手技能，把助手变成安全审计员：按六个阶段调度隔离的子助手做侦察、覆盖式排查、验证候选问题，最后产出结构化报告。",
+    "usage": "打开 GitHub 仓库阅读 README，按 SKILL.md 里的设置说明把技能装到编码助手\n让它对目标仓库按六个阶段跑审计，查看 findings.json 与 REPORT.md",
+    "highlights": ["六阶段审计", "隔离子助手", "结构化报告"]
+  },
+  "pbakaus/impeccable": {
+    "descriptionZh": "给 AI 编程助手补一套「设计词汇」：用 polish、bolder 这类指令调界面风格，用 critique、audit 检查设计与无障碍问题，还能用规则查出常见的 AI 审美套路。",
+    "usage": "npx impeccable install\n重启编程工具后在助手里运行 /impeccable init（Codex 用 $impeccable init）\n针对具体组件用 /impeccable critique the pricing cards 这类指令",
+    "highlights": ["设计指令集", "24 条命令", "AI 套路检测"]
+  },
+  "sherlock-project/sherlock": {
+    "descriptionZh": "输入用户名，在各大社交平台上查找对应账号的工具。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的安装说明操作",
+    "highlights": []
+  },
+  "milind-soni/openmausbot": {
+    "descriptionZh": "开源的 Grok Bot 替代品，一个聊天应用里养一支 AI 助手队伍：每个机器人背后都是本地运行的 Claude 或 Codex，有自己的性格、模型和工具，重要操作由你批准。",
+    "usage": "从 GitHub Releases 下载对应系统的安装包（macOS .dmg、Windows .exe、Ubuntu .deb）\n安装后在本机准备好 Claude 或 Codex 助手，打开应用即可与机器人对话",
+    "highlights": ["AI 助手团队", "本地运行", "多平台客户端"]
+  },
+  "hkuds/deeptutor": {
+    "descriptionZh": "主打「终身个性化辅导」的学习工具，提供 macOS 和 Windows 桌面客户端，还有面向 AI 助手的 CLI 接口。",
+    "usage": "从 GitHub Releases 下载 macOS 或 Windows 安装包\n打开 GitHub 仓库阅读 README，按说明使用 CLI 或查看文档 deeptutor.info",
+    "highlights": ["个性化辅导", "桌面客户端", "CLI 接口"]
+  },
+  "heygen-com/hyperframes": {
+    "descriptionZh": "HeyGen 开源的 AI 视频编辑器：写 HTML、渲染成视频，面向人和 AI 助手；可以描述需求生成可逐帧修改的项目，也能把素材重新剪成新片。",
+    "usage": "按 README 安装 CLI（npm 包 hyperframes，需 Node.js 22+）或下载桌面应用\n用 CLI 把 HTML、CSS、JavaScript 和媒体渲染成 MP4\n也可通过 skill 在 Claude Code、Codex、Cursor 等助手中使用",
+    "highlights": ["HTML 渲染视频", "逐帧可编辑", "面向 AI 助手"]
+  },
+  "thedotmack/claude-mem": {
+    "descriptionZh": "给编码助手补上「跨会话记忆」的插件：助手下次开新会话时不会把之前的事忘得一干二净，还支持云同步。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中的安装说明接入编码助手\nREADME 提供多语言说明，中文见 docs/i18n/README.zh.md",
+    "highlights": ["跨会话记忆", "云同步", "多语言文档"]
+  },
+  "agricidaniel/claude-seo": {
+    "descriptionZh": "Claude Code 的免费 SEO 插件：给它一个网址，十来分钟跑完技术、内容、结构化数据、AI 搜索等审计，再按重要性排出行动清单。",
+    "usage": "打开 GitHub 仓库阅读 README，按 Install 章节把插件装进 Claude Code\n给它一个网站网址，等待 10 到 15 分钟的审计\n查看按优先级排序的行动清单",
+    "highlights": ["SEO 全面审计", "AI 搜索优化", "按优先级行动"]
+  },
+  "vercel-labs/agent-browser": {
+    "descriptionZh": "Vercel 出的 Rust 命令行浏览器工具，让 AI 助手一条命令开页、读无障碍树、按引用点击元素；浏览器在命令之间保持打开，适合逐步自动操作。",
+    "usage": "npm install -g agent-browser && agent-browser install（首次下载 Chrome for Testing）\n或 npx agent-browser open example.com 免安装试用\nagent-browser open example.com → snapshot -i → click @e1 → get url → close",
+    "highlights": ["Rust CLI", "无障碍树快照", "引用点击"]
+  }
+}

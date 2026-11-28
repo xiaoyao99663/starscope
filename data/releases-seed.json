@@ -1,0 +1,42 @@
+{
+  "_note": "本地开发降级用的真实 Release 快照（从 GitHub Releases 页面读取）。仅当 API 限流导致 releases 抓取失败时使用。生产环境由 Actions 带 Token 抓取实时数据自动覆盖。下载链接为 GitHub 官方地址，未做镜像。",
+  "yt-dlp/yt-dlp": [
+    {
+      "tag": "2026.11.23",
+      "name": "yt-dlp 2026.11.23",
+      "publishedAt": "2026-11-23T23:32:37Z",
+      "url": "https://github.com/yt-dlp/yt-dlp/releases/tag/2026.11.23",
+      "prerelease": false,
+      "assets": [
+        { "name": "yt-dlp.exe", "size": 23592960, "downloads": 0, "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp.exe", "platform": "windows" },
+        { "name": "yt-dlp_x86.exe", "size": 18664653, "downloads": 0, "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_x86.exe", "platform": "windows" },
+        { "name": "yt-dlp_arm64.exe", "size": 22870733, "downloads": 0, "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_arm64.exe", "platform": "windows" },
+        { "name": "yt-dlp_win.zip", "size": 23920640, "downloads": 0, "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_win.zip", "platform": "windows" },
+        { "name": "yt-dlp_macos", "size": 37439078, "downloads": 0, "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_macos", "platform": "macos" },
+        { "name": "yt-dlp_macos.zip", "size": 54211379, "downloads": 0, "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_macos.zip", "platform": "macos" },
+        { "name": "yt-dlp_linux", "size": 41246310, "downloads": 0, "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_linux", "platform": "linux" },
+        { "name": "yt-dlp_linux.zip", "size": 41246310, "downloads": 0, "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_linux.zip", "platform": "linux" },
+        { "name": "yt-dlp_linux_aarch64", "size": 40789709, "downloads": 0, "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_linux_aarch64", "platform": "linux" },
+        { "name": "yt-dlp.tar.gz", "size": 6023569, "downloads": 0, "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp.tar.gz", "platform": "universal" }
+      ]
+    }
+  ],
+  "xiaoyouchr/ghost-downloader-3": [
+    {
+      "tag": "v4.6.1",
+      "name": "v4.6.1",
+      "publishedAt": "2026-11-20T00:00:00Z",
+      "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/tag/v4.6.1",
+      "prerelease": false,
+      "assets": [
+        { "name": "Ghost-Downloader-v4.6.1-Windows-x86_64-Setup.exe", "size": 125829120, "downloads": 0, "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.1/Ghost-Downloader-v4.6.1-Windows-x86_64-Setup.exe", "platform": "windows" },
+        { "name": "Ghost-Downloader-v4.6.1-Windows-x86_64.zip", "size": 157286400, "downloads": 0, "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.1/Ghost-Downloader-v4.6.1-Windows-x86_64.zip", "platform": "windows" },
+        { "name": "Ghost-Downloader-v4.6.1-macOS-arm64.dmg", "size": 167772160, "downloads": 0, "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.1/Ghost-Downloader-v4.6.1-macOS-arm64.dmg", "platform": "macos" },
+        { "name": "Ghost-Downloader-v4.6.1-macOS-x86_64.dmg", "size": 172805324, "downloads": 0, "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.1/Ghost-Downloader-v4.6.1-macOS-x86_64.dmg", "platform": "macos" },
+        { "name": "Ghost-Downloader-v4.6.1-Linux-x86_64.AppImage", "size": 188743680, "downloads": 0, "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.1/Ghost-Downloader-v4.6.1-Linux-x86_64.AppImage", "platform": "linux" },
+        { "name": "Ghost-Downloader-v4.6.1-Linux-x86_64.tar.xz", "size": 178257920, "downloads": 0, "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.1/Ghost-Downloader-v4.6.1-Linux-x86_64.tar.xz", "platform": "linux" },
+        { "name": "Ghost-Downloader-v4.6.1-Android-arm64-v8a.apk", "size": 94371840, "downloads": 0, "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.1/Ghost-Downloader-v4.6.1-Android-arm64-v8a.apk", "platform": "android" }
+      ]
+    }
+  ]
+}
