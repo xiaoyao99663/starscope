@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update:
@@ -36,6 +37,7 @@ jobs:
         run: npm run fetch
 
       - name: 提交数据变更
+        id: commit
         run: |
           git config user.name "StarScope Bot"
           git config user.email "starscope-bot@users.noreply.github.com"
@@ -43,7 +45,20 @@ jobs:
           git add data/intro-cache.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "数据无变化，跳过提交"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: 自动更新榜单数据 $(date -u +%Y-%m-%d)"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # 关键：GitHub 不会由 GITHUB_TOKEN 的 push 触发另一个 workflow，
+      # 所以数据提交后必须显式触发 Pages 部署，否则网站永远停在旧快照。
+      - name: 触发 Pages 部署
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/deploy.yml/dispatches" \
+            -d '{"ref":"main"}'
