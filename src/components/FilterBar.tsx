@@ -17,6 +17,7 @@ interface Props {
   selectedDate: string
   onDate: (value: string) => void
   resultCount: number
+  isSearching?: boolean
 }
 
 const PERIODS: { id: Period; label: string; hint: string }[] = [
@@ -28,10 +29,16 @@ const PERIODS: { id: Period; label: string; hint: string }[] = [
 
 export default function FilterBar({
   period, onPeriod, category, onCategory, categories, commercial, onCommercial,
-  sort, onSort, history, comparisonDate, selectedDate, onDate, resultCount,
+  sort, onSort, history, comparisonDate, selectedDate, onDate, resultCount, isSearching,
 }: Props) {
   return (
     <section className="filterbar" aria-label="榜单筛选">
+      {isSearching ? (
+        <div className="search-mode-banner">
+          <span className="search-mode-icon">⌕</span>
+          <span><strong>全库搜索模式</strong> · 正在全部项目中查找，不再局限于当前榜单</span>
+        </div>
+      ) : (
       <div className="period-tabs" role="tablist">
         {PERIODS.map((p) => (
           <button
@@ -46,6 +53,7 @@ export default function FilterBar({
           </button>
         ))}
       </div>
+      )}
 
       <div className="filter-row">
         <div className="category-scroll" aria-label="分类">

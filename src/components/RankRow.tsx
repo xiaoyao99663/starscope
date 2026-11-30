@@ -9,10 +9,11 @@ interface Props {
   period: Period
   categoryName: string
   movement: RankMovement | null
+  matchReasons?: string[]
   onOpen: () => void
 }
 
-export default function RankRow({ repo, rank, period, categoryName, movement, onOpen }: Props) {
+export default function RankRow({ repo, rank, period, categoryName, movement, matchReasons = [], onOpen }: Props) {
   const gain = period === 'daily' ? repo.gains.daily
     : period === 'weekly' ? repo.gains.weekly
       : period === 'monthly' ? repo.gains.monthly
@@ -41,6 +42,11 @@ export default function RankRow({ repo, rank, period, categoryName, movement, on
         </span>
         <span className="rank-desc">{repo.descriptionZh || repo.description || '暂无简介'}</span>
         <span className="rank-tags">
+          {matchReasons.length > 0 && (
+            <span className="match-reasons" title="搜索命中原因">
+              {matchReasons.map((reason) => <span className="match-chip" key={reason}>✓ {reason}</span>)}
+            </span>
+          )}
           {repo.language && (
             <span className="tag tag-language">
               <i style={{ background: languageColor(repo.language) }} />{repo.language}

@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import type { LiveInfo } from '../types'
 import { timeAgo } from '../utils/format'
+import { HOT_SEARCHES } from '../utils/search'
 
 interface Props {
   theme: 'dark' | 'light'
@@ -15,6 +17,7 @@ interface Props {
 export default function Header({
   theme, onToggleTheme, onRefresh, refreshing, liveInfo, onOpenSettings, search, onSearch,
 }: Props) {
+  const [focused, setFocused] = useState(false)
   return (
     <header className="topbar">
       <div className="topbar-inner">
@@ -26,21 +29,38 @@ export default function Header({
           </span>
         </a>
 
-        <label className="topbar-search">
-          <span className="search-icon" aria-hidden="true">⌕</span>
-          <input
-            id="global-search"
-            value={search}
-            onChange={(e) => onSearch(e.target.value)}
-            placeholder="搜索项目、作者或关键词…"
-            spellCheck={false}
-          />
-          {search ? (
-            <button className="search-clear" onClick={() => onSearch('')} aria-label="清空搜索">×</button>
-          ) : (
-            <kbd>/</kbd>
+        <div className="search-wrap">
+          <label className="topbar-search">
+            <span className="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="global-search"
+              value={search}
+              onChange={(e) => onSearch(e.target.value)}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setTimeout(() => setFocused(false), 150)}
+              placeholder="搜项目、作者或需求，比如「e盘清理」"
+              spellCheck={false}
+            />
+            {search ? (
+              <button className="search-clear" onClick={() => onSearch('')} aria-label="清空搜索">×</button>
+            ) : (
+              <kbd>/</kbd>
+            )}
+          </label>
+          {focused && !search && (
+            <div className="search-suggest">
+              <div className="suggest-title">大家都在搜</div>
+              <div className="suggest-chips">
+                {HOT_SEARCHES.map((term) => (
+                  <button key={term} onMouseDown={(e) => e.preventDefault()} onClick={() => { onSearch(term); setFocused(false) }}>
+                    {term}
+                  </button>
+                ))}
+              </div>
+              <div className="suggest-tip">支持中文需求搜索 · 输入即全库匹配</div>
+            </div>
           )}
-        </label>
+        </div>
 
         <div className="topbar-actions">
           <button className="icon-btn" onClick={onToggleTheme} title={theme === 'dark' ? '切换到浅色' : '切换到深色'} aria-label="切换主题">

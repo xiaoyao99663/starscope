@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Period, RankMovement, Repo, SortKey } from './types'
 import { useAppData } from './hooks/useAppData'
 import Header from './components/Header'
@@ -7,6 +7,7 @@ import FilterBar, { type CommercialFilter } from './components/FilterBar'
 import RankRow from './components/RankRow'
 import ProjectDetail from './components/ProjectDetail'
 import { timeAgo } from './utils/format'
+import { searchRepos, HOT_SEARCHES } from './utils/search'
 
 interface HistoryView {
   date: string
@@ -60,31 +61,46 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const listed = useMemo(() => {
-    if (!app.data) return []
-    const ranks = historyView?.ranks || app.data.ranks
-    const order = ranks[period] || []
+  const categoryNameForSearch = useCallback(
+    (id: string) => app.data?.categories.find((c) => c.id === id)?.name || '其他',
+    [app.data],
+  )
+
+  const { listed, matchReasons } = useMemo(() => {
+    if (!app.data) return { listed: [] as Repo[], matchReasons: {} as Record<string, string[]> }
+    const query = search.trim()
     const repoMap = new Map<string, Repo>(
       app.data.repos.map((r) => [
         r.fullName,
         historyView ? { ...r, stars: historyView.stars[r.fullName] ?? r.stars } : r,
       ]),
     )
-    let list = order.map((name) => repoMap.get(name)).filter((r): r is Repo => !!r)
-    if (!list.length && historyView) {
-      list = [...repoMap.values()].sort((a, b) => b.stars - a.stars)
+
+    let list: Repo[]
+    const reasons: Record<string, string[]> = {}
+
+    if (query) {
+      // 搜索走全库（不只当前榜单），按相关度排序
+      const hits = searchRepos([...repoMap.values()], query, categoryNameForSearch)
+      list = hits.map((h) => {
+        reasons[h.repo.fullName] = h.reasons
+        return h.repo
+      })
+    } else {
+      const ranks = historyView?.ranks || app.data.ranks
+      const order = ranks[period] || []
+      list = order.map((name) => repoMap.get(name)).filter((r): r is Repo => !!r)
+      if (!list.length && historyView) {
+        list = [...repoMap.values()].sort((a, b) => b.stars - a.stars)
+      }
     }
 
     if (category !== 'all') list = list.filter((r) => r.category === category)
     if (commercial !== 'all') {
       list = list.filter((r) => commercial === 'free' ? r.commercial === 'free' : r.commercial !== 'free')
     }
-    const query = search.trim().toLowerCase()
-    if (query) {
-      list = list.filter((r) => [r.name, r.fullName, r.descriptionZh, r.description, ...r.topics]
-        .join(' ').toLowerCase().includes(query))
-    }
 
+    // 搜索结果默认按相关度；用户显式选择排序时尊重用户选择
     if (sort === 'stars') list = [...list].sort((a, b) => b.stars - a.stars)
     if (sort === 'recent') {
       list = [...list].sort((a, b) => new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime())
@@ -93,8 +109,8 @@ export default function App() {
       const key = period === 'overall' ? 'daily' : period
       list = [...list].sort((a, b) => (b.gains[key] || 0) - (a.gains[key] || 0))
     }
-    return list
-  }, [app.data, historyView, period, category, commercial, search, sort])
+    return { listed: list, matchReasons: reasons }
+  }, [app.data, historyView, period, category, commercial, search, sort, categoryNameForSearch])
 
   const selectedRepo = useMemo(
     () => app.data?.repos.find((r) => r.fullName === selected) || null,
@@ -167,7 +183,13 @@ export default function App() {
                 selectedDate={selectedDate}
                 onDate={handleDate}
                 resultCount={listed.length}
+                isSearching={!!search.trim()}
               />
+            )}
+            {search.trim() && listed.length > 0 && (
+              <div className="search-summary">
+                搜索「<strong>{search.trim()}</strong>」· 在全库 {app.data?.repos.length || 0} 个项目中找到 <strong>{listed.length}</strong> 个 · 按匹配度排序
+              </div>
             )}
             {historyLoading ? (
               <SkeletonList />
@@ -185,6 +207,7 @@ export default function App() {
                         ? historyView.rankChanges?.[period]?.[repo.fullName] || null
                         : repo.rankChanges?.[period] || null
                     }
+                    matchReasons={matchReasons[repo.fullName] || []}
                     onOpen={() => setSelected(repo.fullName)}
                   />
                 ))}
@@ -192,9 +215,14 @@ export default function App() {
             ) : (
               <div className="empty-state">
                 <div className="empty-illustration">⌕</div>
-                <h3>没有找到匹配的项目</h3>
-                <p>试试换个分类、商业模式，或者清空搜索关键词。</p>
-                <button onClick={() => { setSearch(''); setCategory('all'); setCommercial('all') }}>清除筛选</button>
+                <h3>{search.trim() ? `没有找到与「${search.trim()}」相关的项目` : '没有找到匹配的项目'}</h3>
+                <p>换个说法试试，比如「清理」「视频下载」「本地大模型」，或者看看大家都在搜什么：</p>
+                <div className="hot-searches">
+                  {HOT_SEARCHES.map((term) => (
+                    <button key={term} className="hot-chip" onClick={() => { setSearch(term); setCategory('all'); setCommercial('all') }}>{term}</button>
+                  ))}
+                </div>
+                <button className="clear-filter-btn" onClick={() => { setSearch(''); setCategory('all'); setCommercial('all'); setSort('default') }}>清除筛选</button>
               </div>
             )}
           </>
