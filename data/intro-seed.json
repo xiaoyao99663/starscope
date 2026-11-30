@@ -954,5 +954,1086 @@
       "无障碍树快照",
       "引用点击"
     ]
+  },
+  "521xueweihan/HelloGitHub": {
+    "descriptionZh": "一个分享 GitHub 上有趣、入门级开源项目的中文榜单，适合想找练手项目的新手开发者。它帮你从海量仓库里挑出值得一看的项目。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n浏览推荐列表，点进感兴趣的项目查看。",
+    "highlights": [
+      "入门级项目",
+      "中文介绍",
+      "开源精选"
+    ]
+  },
+  "Significant-Gravitas/AutoGPT": {
+    "descriptionZh": "一个让普通人也能使用和搭建 AI 自主智能体的开源平台。它把构建智能体的工具准备好，让你专注于想完成的任务。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明完成安装，使用现成智能体或搭建自己的智能体。",
+    "highlights": [
+      "自主智能体",
+      "开源平台",
+      "人人可用"
+    ]
+  },
+  "flutter/flutter": {
+    "descriptionZh": "谷歌出的跨平台应用开发框架，用 Dart 一套代码就能做出移动端、桌面端的漂亮应用。适合想一次开发多端上架的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明安装开发环境后，创建项目并运行。",
+    "highlights": [
+      "跨平台开发",
+      "一套代码多端",
+      "Dart 语言"
+    ]
+  },
+  "f/prompts.chat": {
+    "descriptionZh": "原 Awesome ChatGPT Prompts，是一个社区共享、发现和收集 AI 提示词的开源清单。支持自建部署，方便团队在私密环境里使用。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n浏览或搜索现成提示词直接复制使用，需要隐私可自行部署。",
+    "highlights": [
+      "提示词合集",
+      "社区共享",
+      "可自建部署"
+    ]
+  },
+  "github/gitignore": {
+    "descriptionZh": "GitHub 官方维护的 .gitignore 模板合集，帮你按语言或工具快速拿到忽略规则。适合新建项目时不想手写忽略文件的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n找到对应语言或工具的模板，复制为项目里的 .gitignore。",
+    "highlights": [
+      "模板合集",
+      "官方维护",
+      "开箱即用"
+    ]
+  },
+  "twbs/bootstrap": {
+    "descriptionZh": "最流行的前端框架之一，用 HTML、CSS 和 JavaScript 帮你快速做出适配手机的响应式网页。适合想快速搭页面的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按文档引入框架，使用现成组件拼出页面。",
+    "highlights": [
+      "响应式布局",
+      "组件丰富",
+      "移动优先"
+    ]
+  },
+  "msitarzewski/agency-agents": {
+    "descriptionZh": "把一整支「AI 团队」装进你的工具里：从前端高手到社区运营，每个智能体都有专长、流程和交付物。适合想让 AI 分工干活的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n选择需要的智能体角色，按其设定接入你的编码工具。",
+    "highlights": [
+      "AI 角色清单",
+      "各有所长",
+      "分工协作"
+    ]
+  },
+  "jlevy/the-art-of-command-line": {
+    "descriptionZh": "一页纸学会命令行的经典速查手册，汇总了 Unix、Linux、macOS 等系统下的常用命令行技巧。适合想快速提升终端操作水平的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n通读这份单页指南，按需要查用其中的命令技巧。",
+    "highlights": [
+      "一页速查",
+      "命令行技巧",
+      "多系统适用"
+    ]
+  },
+  "clash-verge-rev/clash-verge-rev": {
+    "descriptionZh": "基于 Tauri 做的现代图形界面客户端，在 Windows、macOS 和 Linux 上提供可定制的代理体验。适合需要图形化管理代理配置的用户。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明安装客户端，导入配置后在界面里管理代理。",
+    "highlights": [
+      "图形界面",
+      "跨平台",
+      "Tauri 构建"
+    ]
+  },
+  "Snailclimb/JavaGuide": {
+    "descriptionZh": "一份面向 Java 后端求职的面试指南，覆盖计算机基础、数据库、分布式、高并发、系统设计，还加入了 AI 应用开发。适合准备后端面试的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按目录选择面试主题，逐章阅读并动手实践。",
+    "highlights": [
+      "Java 面试指南",
+      "后端全覆盖",
+      "含 AI 应用"
+    ]
+  },
+  "farion1231/cc-switch": {
+    "descriptionZh": "一个跨平台的桌面「总控台」，把 Claude Code、Codex、OpenCode、DeepSeek Harness 等多种编码助手集中管理。适合同时用好几个 AI 编码工具的人。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n安装后添加你要用的编码助手，在统一界面里切换管理。",
+    "highlights": [
+      "多助手管理",
+      "跨平台桌面",
+      "一站式切换"
+    ]
+  },
+  "anthropics/claude-code": {
+    "descriptionZh": "Anthropic 出的终端编码助手，能读懂你的代码库，用自然语言帮你跑常规任务、解释复杂代码、处理 git 流程。适合习惯在命令行里写代码的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n在终端启动工具，用自然语言描述任务让它执行。",
+    "highlights": [
+      "终端编码助手",
+      "懂代码库",
+      "自然语言指令"
+    ]
+  },
+  "langflow-ai/langflow": {
+    "descriptionZh": "一个用来搭建和部署 AI 智能体与工作流的工具，用可视化方式把大模型串起来。适合想快速拼出 AI 应用的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按文档启动后，用节点编排智能体和工作流并部署。",
+    "highlights": [
+      "可视化编排",
+      "智能体工作流",
+      "支持部署"
+    ]
+  },
+  "Genymobile/scrcpy": {
+    "descriptionZh": "一个用电脑显示并操控安卓手机的工具，还能录屏。适合想在电脑上看手机画面、演示或录屏的用户。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n用数据线连接安卓设备，启动后在电脑上查看并操作画面。",
+    "highlights": [
+      "电脑控手机",
+      "屏幕镜像",
+      "支持录屏"
+    ]
+  },
+  "Graphify-Labs/graphify": {
+    "descriptionZh": "一个 /graphify 技能，能把代码库连同文档、SQL 结构、配置、PDF 变成可查询的知识图谱。它用本地 AST 解析，每条关系都能解释，不依赖向量库，适配 Claude Code、Cursor 等工具。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n在支持的编码工具里安装该技能，对代码库运行 /graphify 后查询图谱。",
+    "highlights": [
+      "代码知识图谱",
+      "本地 AST 解析",
+      "关系可解释"
+    ]
+  },
+  "github/spec-kit": {
+    "descriptionZh": "GitHub 出的工具包，帮你用「规格驱动开发」（SDD）的方式先写清需求规格再动手写代码。适合想把开发流程规范化的团队。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明初始化规格模板，先写规格再进入开发流程。",
+    "highlights": [
+      "规格驱动开发",
+      "GitHub 官方",
+      "流程模板"
+    ]
+  },
+  "Comfy-Org/ComfyUI": {
+    "descriptionZh": "一个用节点图搭建的扩散模型界面、接口和后端，模块化程度高，本地出图速度快。适合想本地跑 Stable Diffusion、精细控制生成流程的玩家。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明安装并启动，在画布上连接节点来编排生成流程。",
+    "highlights": [
+      "节点式界面",
+      "本地快速推理",
+      "模块化强"
+    ]
+  },
+  "harry0703/MoneyPrinterTurbo": {
+    "descriptionZh": "输入一个主题或关键词，用 AI 大模型和自动化流程一键生成高清短视频。适合想批量做短视频内容的创作者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明配置好环境，输入主题即可一键生成视频。",
+    "highlights": [
+      "一键生成视频",
+      "AI 自动化",
+      "自动字幕"
+    ]
+  },
+  "Shubhamsaboo/awesome-llm-apps": {
+    "descriptionZh": "一个开源合集，收录了 100 多个 AI 智能体、智能体技能和 RAG 应用。适合想找现成示例学习或改用的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按分类浏览项目，点进感兴趣的示例查看代码。",
+    "highlights": [
+      "百余示例",
+      "AI 智能体",
+      "RAG 应用"
+    ]
+  },
+  "stablyai/orca": {
+    "descriptionZh": "让你用自己的订阅账号（如 Claude Code、Codex、Grok）同时跑一群 AI 机器人，支持桌面、手机和远程运行。适合想批量调度编码助手的人。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明接入你的订阅账号，创建并管理多个机器人任务。",
+    "highlights": [
+      "机器人舰队",
+      "自带订阅",
+      "多端运行"
+    ]
+  },
+  "iptv-org/iptv": {
+    "descriptionZh": "一个公开 IPTV 频道播放列表合集，覆盖全球各地频道，整理成 m3u 清单。适合想在播放器里看网络电视的用户。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n下载对应的 m3u 播放列表，导入你常用的播放器中。",
+    "highlights": [
+      "全球频道",
+      "m3u 列表",
+      "公开可用"
+    ]
+  },
+  "x1xhlol/system-prompts-and-models-of-ai-tools": {
+    "descriptionZh": "一个资料合集，收录了 Cursor、Claude Code、Devin、v0、Manus 等众多 AI 编程工具的系统提示词、内部工具和模型信息。适合研究提示词和 AI 工具原理的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按工具名称查找对应文件，阅读其系统提示词内容。",
+    "highlights": [
+      "系统提示词合集",
+      "多款工具",
+      "原理研究"
+    ]
+  },
+  "garrytan/gstack": {
+    "descriptionZh": "Garry Tan 本人那套 Claude Code 配置的公开仓库，包含 23 个各司其职的工具，分别扮演 CEO、设计师、工程经理、发版经理等角色。适合想照搬成熟 AI 开发流程的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明把这组工具接入 Claude Code，再按角色分工使用。",
+    "highlights": [
+      "23 个工具",
+      "角色分工",
+      "现成配置"
+    ]
+  },
+  "ytdl-org/youtube-dl": {
+    "descriptionZh": "一个命令行视频下载工具，能从 YouTube 等许多视频网站下载视频。适合习惯用终端批量下载视频的用户。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n安装后在终端输入视频网址即可下载。",
+    "highlights": [
+      "命令行下载",
+      "支持多站点",
+      "免费开源"
+    ]
+  },
+  "microsoft/PowerToys": {
+    "descriptionZh": "微软出的一套 Windows 效率工具集，包含窗口分屏、取色器、批量重命名、命令面板、键盘映射等小工具。适合想让 Windows 更好用的用户。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n安装后按需启用各个小工具并在系统里配置。",
+    "highlights": [
+      "窗口分屏",
+      "取色改名",
+      "效率工具集"
+    ]
+  },
+  "openai/codex": {
+    "descriptionZh": "OpenAI 出的轻量级编码助手，直接在终端里运行，能帮你改代码、跑任务。适合喜欢在命令行干活的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n在终端启动工具，用自然语言下达编码任务。",
+    "highlights": [
+      "终端编码助手",
+      "轻量",
+      "OpenAI 官方"
+    ]
+  },
+  "excalidraw/excalidraw": {
+    "descriptionZh": "一个线上白板，画出来的图是手绘风格，还能多人协作。适合画流程图、草图并一起讨论的团队。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n打开网页版即可画图，可通过链接邀请他人协作。",
+    "highlights": [
+      "手绘风格",
+      "在线白板",
+      "多人协作"
+    ]
+  },
+  "labuladong/fucking-algorithm": {
+    "descriptionZh": "一份刷 LeetCode 的算法教程，不只讲怎么做，还讲为什么这么做，覆盖数据结构、动态规划等常见考点。适合准备算法面试的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按专题顺序阅读文章，配合题目动手练习。",
+    "highlights": [
+      "算法刷题教程",
+      "讲透原理",
+      "面试向"
+    ]
+  },
+  "rustdesk/rustdesk": {
+    "descriptionZh": "一个可自建服务器的开源远程桌面工具，用来替代 TeamViewer，支持电脑和手机多平台。适合想自己掌控连接、不依赖第三方服务的用户。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明在两台设备安装，再配对连接使用。",
+    "highlights": [
+      "可自建服务器",
+      "远程控制",
+      "跨平台"
+    ]
+  },
+  "shadcn-ui/ui": {
+    "descriptionZh": "一套可组合、无障碍的 React 组件集合，默认样式讲究，代码可以直接复制进你的项目里改。适合想拥有自己组件库又不愿从零写的前端开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按文档把需要的组件添加到项目，再按需修改源码。",
+    "highlights": [
+      "可复制组件",
+      "无障碍",
+      "自由定制"
+    ]
+  },
+  "react/react-native": {
+    "descriptionZh": "用 React 写原生移动应用的框架，一套代码能跑在 iOS 和 Android 上。适合熟悉 React 又想做 App 的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按文档初始化项目，编写组件后运行到模拟器或真机。",
+    "highlights": [
+      "React 写原生",
+      "双端覆盖",
+      "一套代码"
+    ]
+  },
+  "earendil-works/pi": {
+    "descriptionZh": "一个 AI 智能体工具箱，把统一的大模型接口、智能体循环、终端界面和编码助手命令行都打包在一起。适合想自己搭智能体应用的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按文档安装后，用命令行启动并配置模型接口。",
+    "highlights": [
+      "智能体工具箱",
+      "统一模型接口",
+      "含 TUI 与 CLI"
+    ]
+  },
+  "microsoft/generative-ai-for-beginners": {
+    "descriptionZh": "微软出的生成式 AI 入门教程，共 21 课，带你从零开始学做生成式 AI 应用。适合刚接触大模型的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按课程顺序逐课学习，跟着示例动手写代码。",
+    "highlights": [
+      "21 节课程",
+      "生成式 AI 入门",
+      "微软出品"
+    ]
+  },
+  "electron/electron": {
+    "descriptionZh": "用 JavaScript、HTML 和 CSS 就能开发跨平台桌面应用的框架。适合前端开发者把网页做成桌面软件。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按文档初始化项目，用网页技术写界面并打包成应用。",
+    "highlights": [
+      "前端做桌面应用",
+      "跨平台",
+      "网页技术"
+    ]
+  },
+  "TauricResearch/TradingAgents": {
+    "descriptionZh": "一个面向金融研究的多智能体交易框架，用多个 AI 智能体分工做分析和交易研究。适合做量化、金融 AI 研究的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按文档配置环境与数据源，运行示例研究流程。",
+    "highlights": [
+      "金融多智能体",
+      "交易研究",
+      "LLM 驱动"
+    ]
+  },
+  "JuliusBrussee/caveman": {
+    "descriptionZh": "一个给编码助手用的技能和本地代理，让回答更短、工具输出更小，从而省下 token，同时原文随时可找回。适合想降低 AI 编码成本的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明安装技能并启动本地代理，再让编码助手走这个代理。",
+    "highlights": [
+      "压缩 token",
+      "本地代理",
+      "原文可恢复"
+    ]
+  },
+  "Leonxlnx/taste-skill": {
+    "descriptionZh": "一组给编码助手「审美」的技能，通过艺术方向、参考图和浏览器检查，让 AI 做出的页面不再千篇一律。适合在意前端界面质感的人。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n把技能加到你的编码工具，让它在生成页面时参考。",
+    "highlights": [
+      "提升界面审美",
+      "参考图驱动",
+      "浏览器校验"
+    ]
+  },
+  "browser-use/browser-use": {
+    "descriptionZh": "开源的浏览器智能体基础设施，让 AI 能自动操作网页完成任务。适合想做网页自动化或浏览器智能体的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n安装后配置模型，用代码描述任务让智能体操作网页。",
+    "highlights": [
+      "浏览器自动化",
+      "AI 代理",
+      "开源基础设施"
+    ]
+  },
+  "2dust/v2rayN": {
+    "descriptionZh": "一个 Windows、Linux、macOS 上的图形界面客户端，支持 Xray、sing-box 等多种代理内核。适合想用图形界面管理代理配置的用户。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明安装客户端，导入配置后在界面中切换节点。",
+    "highlights": [
+      "图形客户端",
+      "多内核支持",
+      "跨平台"
+    ]
+  },
+  "addyosmani/agent-skills": {
+    "descriptionZh": "一套面向生产环境的工程技能包，给 AI 编码助手补充专业开发规范和流程。适合想让编码助手产出更靠谱代码的团队。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作。\n按说明把技能加入编码工具，在任务中按需调用。",
+    "highlights": [
+      "生产级技能",
+      "工程规范",
+      "编码助手增强"
+    ]
+  },
+  "godotengine/godot": {
+    "descriptionZh": "Godot 是一款开源、跨平台的多用途游戏引擎，主要给独立开发者和小团队用来制作 2D 与 3D 游戏，解决从零搭一套游戏开发工具链的问题。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明获取对应平台的编辑器\n新建项目开始制作 2D 或 3D 游戏",
+    "highlights": [
+      "开源免费",
+      "跨平台",
+      "2D/3D 通吃",
+      "适合独立开发者"
+    ]
+  },
+  "debpalash/VoiceStudio": {
+    "descriptionZh": "VoiceStudio 是一个完全本地运行的开源语音工具，相当于 ElevenLabs 的开源替代品，提供声音克隆、声音设计、视频配音、听写转写和有声书制作，支持 646 种语言。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明在本地部署\n启动后选择所需语音功能使用",
+    "highlights": [
+      "完全本地运行",
+      "声音克隆",
+      "视频配音",
+      "646 种语言"
+    ]
+  },
+  "paperclipai/paperclip": {
+    "descriptionZh": "Paperclip 是一个开源应用，用来在工作场景中统一管理多个 AI 智能体，适合需要在团队里编排和治理 agent 的人。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装并启动\n按文档添加和编排智能体",
+    "highlights": [
+      "开源",
+      "管理 AI 智能体",
+      "团队工作流"
+    ]
+  },
+  "Panniantong/Agent-Reach": {
+    "descriptionZh": "Agent Reach 是一个命令行工具，让 AI 智能体能够读取和搜索 Twitter、Reddit、YouTube、GitHub、B 站、小红书等网站的内容，主打一个 CLI 搞定且无需 API 费用。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装这个 CLI\n用命令行让智能体读取或搜索网站",
+    "highlights": [
+      "一个 CLI",
+      "免 API 费用",
+      "覆盖多平台"
+    ]
+  },
+  "d3/d3": {
+    "descriptionZh": "D3 是一个用 SVG、Canvas 和 HTML 做数据可视化的 JavaScript 库，给需要在网页上做图表和交互可视化的开发者用。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明引入 D3\n参照文档用数据生成图表",
+    "highlights": [
+      "数据可视化库",
+      "SVG/Canvas",
+      "可做交互图表"
+    ]
+  },
+  "openai/whisper": {
+    "descriptionZh": "Whisper 是 OpenAI 开源的语音识别模型，用大规模弱监督训练而成，适合把语音转成文字的需求。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装并使用模型\n传入音频即可得到转写文本",
+    "highlights": [
+      "语音转文字",
+      "开源模型",
+      "识别稳健"
+    ]
+  },
+  "tauri-apps/tauri": {
+    "descriptionZh": "Tauri 是一个用 Web 前端技术构建桌面和移动应用的框架，主打让应用体积更小、运行更快、安全性更高，适合前端开发者做跨平台客户端。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明搭建项目\n用 Web 技术编写界面并打包",
+    "highlights": [
+      "体积更小",
+      "更快更安全",
+      "Web 前端开发",
+      "跨平台"
+    ]
+  },
+  "papers-we-love/papers-we-love": {
+    "descriptionZh": "Papers We Love 是一份计算机科学论文清单，给想阅读和讨论经典论文的开发者与技术社区使用。",
+    "usage": "打开 GitHub 仓库阅读 README\n浏览清单挑选感兴趣的论文\n参与社区阅读与讨论",
+    "highlights": [
+      "论文清单",
+      "计算机科学",
+      "社区讨论"
+    ]
+  },
+  "nexu-io/open-design": {
+    "descriptionZh": "Open Design 是一个本地优先、开源的协作式 AI 设计工作台，让团队和 AI 智能体一起做动效、原型、网站、应用、图表、演示、图片和视频，并共享反馈迭代。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明在本地部署\n进入工作台与团队和 AI 协作设计",
+    "highlights": [
+      "本地优先",
+      "协作设计",
+      "AI 设计智能体"
+    ]
+  },
+  "axios/axios": {
+    "descriptionZh": "Axios 是一个基于 Promise 的 HTTP 客户端库，可在浏览器和 Node.js 中使用，方便开发者发送请求、处理网络请求。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装到项目\n按文档用 Promise 方式发请求",
+    "highlights": [
+      "HTTP 客户端",
+      "基于 Promise",
+      "浏览器/Node 通用"
+    ]
+  },
+  "google-gemini/gemini-cli": {
+    "descriptionZh": "Gemini CLI 是一个开源的 AI 智能体，把 Gemini 的能力直接带进终端，适合习惯在命令行里用 AI 完成任务的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装并启动\n在终端中用自然语言下达任务",
+    "highlights": [
+      "终端里的 AI",
+      "开源智能体",
+      "Gemini 驱动"
+    ]
+  },
+  "rasbt/LLMs-from-scratch": {
+    "descriptionZh": "这是一套手把手的教学教程，用 PyTorch 从零一步步实现一个类似 ChatGPT 的大语言模型，适合想搞懂大模型内部原理的学习者。",
+    "usage": "打开 GitHub 仓库阅读 README\n按章节顺序阅读 notebooks\n跟着代码动手实现模型",
+    "highlights": [
+      "从零实现 LLM",
+      "PyTorch",
+      "逐步教学"
+    ]
+  },
+  "denoland/deno": {
+    "descriptionZh": "Deno 是一个现代的 JavaScript 和 TypeScript 运行时，给需要用 JS/TS 写服务端或脚本的开发者用。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装 Deno\n编写并运行 JS/TS 程序",
+    "highlights": [
+      "JS/TS 运行时",
+      "现代运行时",
+      "支持服务端"
+    ]
+  },
+  "D4Vinci/Scrapling": {
+    "descriptionZh": "Scrapling 是一个 Python 网页抓取框架，从单次请求到大规模爬取都能处理，适合需要采集网页数据的开发者。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装\n按文档发起请求或启动爬取",
+    "highlights": [
+      "网页抓取框架",
+      "支持大规模爬取",
+      "Python"
+    ]
+  },
+  "goldbergyoni/nodebestpractices": {
+    "descriptionZh": "这是一份 Node.js 最佳实践清单，汇总了开发、测试、部署等方面的经验，给 Node.js 开发者参考以提升代码质量。",
+    "usage": "打开 GitHub 仓库阅读 README\n按需浏览对应主题的最佳实践\n对照检查自己的项目",
+    "highlights": [
+      "最佳实践清单",
+      "Node.js",
+      "经验汇总"
+    ]
+  },
+  "microsoft/terminal": {
+    "descriptionZh": "Windows 终端是微软的新一代命令行终端程序，把原来的 Windows 控制台和新终端整合在一起，给 Windows 用户一个更好用的命令行窗口。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装\n从开始菜单打开并使用",
+    "highlights": [
+      "命令行终端",
+      "Windows",
+      "整合控制台"
+    ]
+  },
+  "ruvnet/RuView": {
+    "descriptionZh": "RuView 利用普通 WiFi 信号实现实时空间感知、体征监测和存在检测，全程不需要摄像头画面，适合智能家居和物联网场景。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明准备硬件与固件\n部署后查看感知结果",
+    "highlights": [
+      "WiFi 感知",
+      "无需摄像头",
+      "体征监测"
+    ]
+  },
+  "fastapi/fastapi": {
+    "descriptionZh": "FastAPI 是一个高性能、易上手的 Python Web 框架，用来快速编写 API，代码写得快且能直接用于生产环境。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装\n按文档编写并运行 API",
+    "highlights": [
+      "高性能框架",
+      "易学快速",
+      "适合生产"
+    ]
+  },
+  "Anduin2017/HowToCook": {
+    "descriptionZh": "这是一份写给程序员的家常菜做饭指南，教没有下厨经验的人如何自己在家做菜。",
+    "usage": "打开 GitHub 仓库阅读 README\n按菜谱挑选想做的菜\n照着步骤准备食材并烹饪",
+    "highlights": [
+      "程序员做饭指南",
+      "家常菜谱",
+      "中文"
+    ]
+  },
+  "react/create-react-app": {
+    "descriptionZh": "Create React App 是一个 React 项目脚手架工具，运行一条命令就能搭好一个免配置的现代 Web 应用开发环境。",
+    "usage": "运行一条命令创建新项目\n进入项目目录开始开发\n具体命令见仓库 README",
+    "highlights": [
+      "一键建项目",
+      "免配置",
+      "React"
+    ]
+  },
+  "NationalSecurityAgency/ghidra": {
+    "descriptionZh": "Ghidra 是美国国家安全局开源的软件逆向工程框架，提供反汇编和代码分析能力，给做二进制分析、逆向研究的安全人员使用。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装并启动\n导入二进制文件开始分析",
+    "highlights": [
+      "逆向工程框架",
+      "反汇编",
+      "开源"
+    ]
+  },
+  "angular/angular": {
+    "descriptionZh": "Angular 是一个用于构建 Web 应用的前端框架，基于 TypeScript，帮助开发者有条理地交付复杂的前端项目。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明搭建项目\n用 Angular 编写并运行应用",
+    "highlights": [
+      "Web 应用框架",
+      "TypeScript",
+      "Angular 生态"
+    ]
+  },
+  "localsend/localsend": {
+    "descriptionZh": "LocalSend 是一个开源、跨平台的隔空投送替代品，用来在设备之间互传文件，不依赖云服务。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明在设备上安装\n在局域网内互传文件",
+    "highlights": [
+      "跨平台传文件",
+      "开源",
+      "AirDrop 替代"
+    ]
+  },
+  "tt-a1i/archify": {
+    "descriptionZh": "Archify 是一个给 Claude Code、Codex、Cursor 等编码智能体用的技能插件，能把想法、计划或代码库转成交互式图表或单页回答，支持 10 种图表类型。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装这个技能\n在编码智能体中调用生成图表",
+    "highlights": [
+      "代码转图表",
+      "10 种图类型",
+      "Agent 技能"
+    ]
+  },
+  "microsoft/playwright": {
+    "descriptionZh": "Playwright 是一个 Web 测试与自动化框架，用同一套 API 就能测试 Chromium、Firefox 和 WebKit 三大浏览器。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装\n编写脚本进行浏览器测试或自动化",
+    "highlights": [
+      "Web 测试框架",
+      "一套 API",
+      "覆盖三大浏览器"
+    ]
+  },
+  "karpathy/autoresearch": {
+    "descriptionZh": "这是一个让 AI 智能体在单张 GPU 上自动开展 nanochat 训练研究的实验项目，适合想用自动化方式做模型训练探索的人。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明准备单 GPU 环境\n启动智能体自动开展训练研究",
+    "highlights": [
+      "AI 自动研究",
+      "单 GPU",
+      "nanochat"
+    ]
+  },
+  "mtdvio/every-programmer-should-know": {
+    "descriptionZh": "这是一份面向软件开发者的知识清单，汇总了程序员理应了解的各种技术内容，适合用来查漏补缺。",
+    "usage": "打开 GitHub 仓库阅读 README\n按需浏览清单主题\n对照补充自己的知识盲区",
+    "highlights": [
+      "知识清单",
+      "面向开发者",
+      "查漏补缺"
+    ]
+  },
+  "ant-design/ant-design": {
+    "descriptionZh": "Ant Design 是一套企业级 UI 设计语言和 React 组件库，给做中后台和后台管理系统的前端开发者用。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装组件库\n按文档引入组件搭建界面",
+    "highlights": [
+      "企业级 UI 库",
+      "React 组件",
+      "中后台常用"
+    ]
+  },
+  "OpenCut-app/OpenCut": {
+    "descriptionZh": "OpenCut 是开源版的剪映替代品，一个视频剪辑工具，给需要剪辑视频的用户使用。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明部署或打开应用\n导入素材开始剪辑视频",
+    "highlights": [
+      "开源剪辑工具",
+      "剪映替代",
+      "视频编辑"
+    ]
+  },
+  "mui/material-ui": {
+    "descriptionZh": "Material UI 是一套完整实现 Google Material Design 的 React 组件库，免费使用，适合需要快速搭建规范界面的前端开发者。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装组件库\n按文档引入组件搭建界面",
+    "highlights": [
+      "React 组件库",
+      "谷歌设计风格",
+      "免费"
+    ]
+  },
+  "hacksider/Deep-Live-Cam": {
+    "descriptionZh": "Deep-Live-Cam 是一个实时换脸和一键视频深度伪造工具，只用一张图片就能生成，主要用于 AI 换脸和虚拟摄像头场景。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装\n准备一张图片并启动实时换脸",
+    "highlights": [
+      "实时换脸",
+      "一键深伪",
+      "单张图片"
+    ]
+  },
+  "tailwindlabs/tailwindcss": {
+    "descriptionZh": "Tailwind CSS 是一个工具类优先的 CSS 框架，把样式拆成大量小类名，帮助开发者快速搭出界面。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装配置\n在代码中用工具类写样式",
+    "highlights": [
+      "工具类 CSS 框架",
+      "快速开发",
+      "响应式"
+    ]
+  },
+  "florinpop17/app-ideas": {
+    "descriptionZh": "这是一份应用开发点子清单，收集了各种可以用来练手的项目创意，适合想通过做项目提升编程能力的人。",
+    "usage": "打开 GitHub 仓库阅读 README\n从清单中挑选感兴趣的点子\n自己动手实现这个项目",
+    "highlights": [
+      "练手点子",
+      "项目创意",
+      "提升编程"
+    ]
+  },
+  "punkpeye/awesome-mcp-servers": {
+    "descriptionZh": "这是一份 MCP 服务器资源清单，收集了各种模型上下文协议的服务端实现，方便查找和选用。",
+    "usage": "打开 GitHub 仓库阅读 README\n浏览清单挑选需要的服务器\n按对应链接查看使用方法",
+    "highlights": [
+      "MCP 服务器清单",
+      "资源合集",
+      "便于查找"
+    ]
+  },
+  "nvbn/thefuck": {
+    "descriptionZh": "The Fuck 是一个命令行小工具，会自动纠正你上一条敲错的终端命令，省得手动改。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装\n敲错命令后用它自动纠正",
+    "highlights": [
+      "纠正命令",
+      "命令行工具",
+      "省时"
+    ]
+  },
+  "vllm-project/vllm": {
+    "descriptionZh": "vLLM 是一个高吞吐、省显存的大模型推理与服务引擎，适合需要高效部署和提供模型在线服务的人。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装\n按文档启动模型推理服务",
+    "highlights": [
+      "高吞吐推理",
+      "省显存",
+      "模型服务引擎"
+    ]
+  },
+  "Stirling-Tools/Stirling-PDF": {
+    "descriptionZh": "Stirling-PDF 是一个可在各种设备上使用的 PDF 处理应用，提供合并、转换、编辑等常用 PDF 操作。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明部署应用\n打开界面选择所需的 PDF 功能",
+    "highlights": [
+      "PDF 工具箱",
+      "多设备可用",
+      "合并转换编辑"
+    ]
+  },
+  "microsoft/Web-Dev-For-Beginners": {
+    "descriptionZh": "这是一套微软出品的 Web 开发入门课程，共 24 课、按 12 周安排，教零基础的人从 HTML、CSS、JavaScript 开始上手做网页。",
+    "usage": "打开 GitHub 仓库阅读 README\n按课程顺序逐章学习\n跟着示例动手写代码",
+    "highlights": [
+      "Web 入门课程",
+      "24 课 12 周",
+      "微软出品"
+    ]
+  },
+  "3b1b/manim": {
+    "descriptionZh": "Manim 是一个用来制作数学讲解视频的动画引擎，给想把数学概念做成精美动画的创作者使用。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装 Manim\n编写脚本生成数学动画",
+    "highlights": [
+      "数学动画引擎",
+      "讲解视频",
+      "Python"
+    ]
+  },
+  "oven-sh/bun": {
+    "descriptionZh": "Bun 是一个极快的 JavaScript 一体化工具集，把运行时、打包器、测试运行器和包管理器都集成在一起。",
+    "usage": "打开 GitHub 仓库阅读 README\n按其中说明安装 Bun\n用这一套工具运行、打包、测试",
+    "highlights": [
+      "极快 JS 运行时",
+      "打包测试管理一体",
+      "一体化工具"
+    ]
+  },
+  "nvm-sh/nvm": {
+    "descriptionZh": "一个用 bash 写的 Node.js 版本管理工具，给需要在同一台机器上切换不同 Node 版本的开发者用，解决多个项目依赖不同版本的问题。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明安装 nvm\n用 nvm 安装需要的 Node.js 版本\n在项目里用 .nvmrc 指定并切换版本",
+    "highlights": [
+      "管理多个 Node 版本",
+      "支持 LTS",
+      ".nvmrc 指定版本"
+    ]
+  },
+  "odysseus-dev/odysseus": {
+    "descriptionZh": "一个可以自己部署的 AI 工作空间，给想在自己环境里使用 AI 的团队或个人用。仓库描述比较简短，具体功能需要看 README。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明操作\n在自己的环境中部署这个 AI 工作空间",
+    "highlights": [
+      "自托管 AI 工作空间"
+    ]
+  },
+  "zed-industries/zed": {
+    "descriptionZh": "一款高性能、支持多人协作的代码编辑器，由 Atom 和 Tree-sitter 的作者团队开发，给追求速度的程序员写代码用。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明下载安装\n启动后创建或打开项目开始写代码",
+    "highlights": [
+      "高性能编辑器",
+      "多人协作",
+      "Rust 编写"
+    ]
+  },
+  "puppeteer/puppeteer": {
+    "descriptionZh": "一个操作 Chrome 和 Firefox 的 JavaScript 库，给前端开发者做网页自动化和自动测试用，能控制浏览器以无头模式运行。",
+    "usage": "作为 Node 模块安装到项目里\n在脚本中引入并启动浏览器\n用 API 打开页面、截图或做自动化测试",
+    "highlights": [
+      "浏览器自动化",
+      "支持无头模式",
+      "用于网页测试"
+    ]
+  },
+  "louislam/uptime-kuma": {
+    "descriptionZh": "一个可以自己部署的服务监控工具，给运维或个人盯着网站和服务是否在线用，界面是响应式单页应用。",
+    "usage": "用 Docker 部署到自己的服务器\n打开网页界面添加要监控的站点\n查看监控站点的在线状态",
+    "highlights": [
+      "自托管监控",
+      "Docker 部署",
+      "响应式界面"
+    ]
+  },
+  "Egonex-AI/Understand-Anything": {
+    "descriptionZh": "一个把代码库转成交互式知识图谱的 AI 工具，给开发者理解陌生项目用，能探索、搜索并直接提问，可作为技能接入 Claude Code、Codex、Cursor、Copilot 等编码助手。",
+    "usage": "在 Claude Code、Codex 或 Cursor 中安装对应技能\n对代码库运行，生成知识图谱\n在图谱里探索、搜索并提问",
+    "highlights": [
+      "代码知识图谱",
+      "可探索可提问",
+      "支持多种编码助手"
+    ]
+  },
+  "infiniflow/ragflow": {
+    "descriptionZh": "一个面向 AI 智能体的检索增强生成（RAG）引擎，能给大模型提供知识检索和上下文能力，给搭建智能体应用的开发者用。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明安装部署\n参考文档把它接入自己的 AI 应用",
+    "highlights": [
+      "RAG 检索引擎",
+      "面向智能体",
+      "提供上下文"
+    ]
+  },
+  "ryanmcdermott/clean-code-javascript": {
+    "descriptionZh": "一份把代码整洁原则改写成 JavaScript 版本的教程清单，给前端开发者写出易读、好维护的代码时参考。",
+    "usage": "打开 GitHub 仓库在线阅读这份指南\n按章节学习整洁代码原则\n在日常编码中对照实践",
+    "highlights": [
+      "整洁代码原则",
+      "JavaScript 版",
+      "最佳实践清单"
+    ]
+  },
+  "OpenHands/OpenHands": {
+    "descriptionZh": "一个 AI 驱动的开发工具，让 AI 智能体帮你写代码、改代码，给想用 AI 辅助开发的程序员用，可在命令行里使用。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明安装\n在命令行启动，让 AI 帮你完成开发任务",
+    "highlights": [
+      "AI 驱动开发",
+      "智能体助手",
+      "命令行可用"
+    ]
+  },
+  "PaddlePaddle/PaddleOCR": {
+    "descriptionZh": "一个轻量但强大的 OCR 工具库，能把图片和 PDF 文档转成结构化数据给 AI 用，支持 100 多种语言，给需要识别文字、解析文档的开发者用。",
+    "usage": "按 README 安装 PaddleOCR\n用命令行或 Python 接口传入图片或 PDF\n读取识别出的文字和结构化结果",
+    "highlights": [
+      "OCR 文字识别",
+      "支持百余语言",
+      "文档转结构化"
+    ]
+  },
+  "astral-sh/uv": {
+    "descriptionZh": "一个用 Rust 写的、速度极快的 Python 包和项目管理工具，给 Python 开发者管理依赖和项目用。",
+    "usage": "按 README 安装 uv\n在项目里用 uv 安装和管理依赖\n用 uv 管理 Python 项目",
+    "highlights": [
+      "极速包管理",
+      "Rust 编写",
+      "管理包和项目"
+    ]
+  },
+  "microsoft/ML-For-Beginners": {
+    "descriptionZh": "微软出品的经典机器学习入门教程，12 周 26 节课加 52 个小测验，给零基础想学机器学习的人系统学习用。",
+    "usage": "打开仓库按顺序阅读每周课程\n在 Jupyter Notebook 中动手练习\n完成每节的小测验检验效果",
+    "highlights": [
+      "12 周 26 课",
+      "52 个小测验",
+      "经典 ML 教程"
+    ]
+  },
+  "modelcontextprotocol/servers": {
+    "descriptionZh": "模型上下文协议（MCP）的参考服务器实现合集，给想了解或接入 MCP 协议的开发者做示例和参考用。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明查看各服务器\n参考示例实现自己的 MCP 服务",
+    "highlights": [
+      "MCP 参考实现",
+      "服务器示例",
+      "协议参考"
+    ]
+  },
+  "django/django": {
+    "descriptionZh": "一个 Python 写的全栈 Web 框架，自带 ORM、模板和视图等能力，让开发者赶工期时也能快速、规范地搭出网站。",
+    "usage": "安装 Django 并创建项目\n按文档定义模型、视图和模板\n参考仓库示例把应用跑起来",
+    "highlights": [
+      "Python Web 框架",
+      "自带 ORM",
+      "模板和视图"
+    ]
+  },
+  "opencv/opencv": {
+    "descriptionZh": "一个开源的计算机视觉库，给开发者做图像处理和视觉识别用，也集成了深度学习相关能力。",
+    "usage": "按官方文档安装 OpenCV\n用 C++ 调用库里的图像处理接口\n参考示例代码处理图片或视频",
+    "highlights": [
+      "开源视觉库",
+      "图像处理",
+      "支持深度学习"
+    ]
+  },
+  "ByteByteGoHq/system-design-101": {
+    "descriptionZh": "一份用图解和大白话讲复杂系统的教程资料，帮程序员准备系统设计面试，也适合想搞懂软件架构的人看。",
+    "usage": "打开仓库按主题阅读图文内容\n重点看系统设计常见场景\n结合面试题查漏补缺",
+    "highlights": [
+      "图解系统设计",
+      "面试准备",
+      "大白话讲架构"
+    ]
+  },
+  "koala73/worldmonitor": {
+    "descriptionZh": "一个实时全球信息看板，用 AI 聚合新闻、追踪基础设施动态，并把这些内容放在一个界面里方便查看，可作为 MCP 服务或 Gemini CLI 扩展使用。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明部署\n在界面中查看聚合后的实时信息",
+    "highlights": [
+      "实时信息看板",
+      "AI 新闻聚合",
+      "支持 MCP"
+    ]
+  },
+  "mermaid-js/mermaid": {
+    "descriptionZh": "一个用文本生成图表的 JavaScript 库，像写 Markdown 一样写几行文字就能画出流程图、时序图和思维导图，给写文档的人配图用。",
+    "usage": "在文档或网页里引入 Mermaid\n按语法写图表描述文本\n渲染出流程图等图",
+    "highlights": [
+      "文本画图",
+      "流程图时序图",
+      "文档配图"
+    ]
+  },
+  "cheaper-inference/OmniRoute": {
+    "descriptionZh": "一个免费的 AI 模型网关，把上百家服务商、上千个模型统一成一个接口，给编码助手用，额度用完能自动切换，还会压缩文本省 token。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明获取网关地址\n把 Claude Code、Cursor 等工具指向这个接口\n选择模型开始使用",
+    "highlights": [
+      "统一模型网关",
+      "千余模型可选",
+      "自动切换额度"
+    ]
+  },
+  "syncthing/syncthing": {
+    "descriptionZh": "一个开源的点对点文件同步工具，让多台设备之间自动保持文件一致，给想自己掌控同步、不依赖云盘的人用。",
+    "usage": "在各台设备上安装 Syncthing\n互相添加设备并配对\n选择要同步的文件夹即可自动同步",
+    "highlights": [
+      "点对点同步",
+      "开源文件同步",
+      "多设备一致"
+    ]
+  },
+  "bitcoin/bitcoin": {
+    "descriptionZh": "比特币核心客户端（Bitcoin Core）的源码仓库，用 C++ 写，给想研究或参与比特币节点软件开发的程序员用，不是给普通用户理财的应用。",
+    "usage": "打开 GitHub 仓库阅读 README 和构建说明\n按文档编译并运行节点\n了解代码结构后再参与开发",
+    "highlights": [
+      "比特币核心源码",
+      "C++ 编写",
+      "节点软件"
+    ]
+  },
+  "Ebony-Vinyl/dsh-our-free-model": {
+    "descriptionZh": "一个 dsh 插件，装上后不用注册也不用填 API Key 就能调用 DeepSeek、Kimi 等前沿模型，项目称完全免费不限量，给用 dsh 的开发者试用模型。",
+    "usage": "先安装 dsh 工具\n在 dsh 中安装这个插件\n直接调用插件提供的模型",
+    "highlights": [
+      "dsh 插件",
+      "免 API Key",
+      "免费不限量"
+    ]
+  },
+  "gohugoio/hugo": {
+    "descriptionZh": "一个用 Go 写的静态网站生成器，主打构建速度快，给做博客、文档站的人用，把内容文件生成成网页。",
+    "usage": "安装 Hugo 并新建站点\n把文章写进内容文件\n运行构建命令生成静态网页",
+    "highlights": [
+      "静态网站生成",
+      "构建速度快",
+      "适合博客文档"
+    ]
+  },
+  "PanJiaChen/vue-element-admin": {
+    "descriptionZh": "一个基于 Vue 和 Element UI 的后台管理模板，把仪表盘等常见后台页面搭好了，给做管理系统前端的开发者当脚手架用。",
+    "usage": "克隆仓库并安装依赖\n按文档启动开发服务\n在现有页面上改成自己的业务",
+    "highlights": [
+      "Vue 后台模板",
+      "基于 Element UI",
+      "管理后台脚手架"
+    ]
+  },
+  "sveltejs/svelte": {
+    "descriptionZh": "一个构建网页界面的编译器式前端框架，写起来像写模板，编译后生成轻量的交互代码，给做 Web 界面的开发者用。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明创建项目\n用模板语法写组件\n构建后部署到网页",
+    "highlights": [
+      "前端框架",
+      "编译器式",
+      "模板写界面"
+    ]
+  },
+  "gin-gonic/gin": {
+    "descriptionZh": "一个用 Go 写的高性能 HTTP Web 框架，用来做 REST API、网站和微服务，路由和中间件是它的核心能力。",
+    "usage": "在 Go 项目里引入 Gin\n定义路由和处理函数\n启动服务并调用 API",
+    "highlights": [
+      "Go Web 框架",
+      "高性能路由",
+      "支持中间件"
+    ]
+  },
+  "ChatGPTNextWeb/NextChat": {
+    "descriptionZh": "一个免配置的 AI 聊天客户端，注册后就能和 GPT、Claude、Gemini、DeepSeek 等上百个模型对话，支持网页和多个平台，给想用一个界面用多种模型的人用。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明下载对应平台版本\n注册账号后选择模型\n开始对话",
+    "highlights": [
+      "免配置聊天",
+      "多模型可选",
+      "跨平台可用"
+    ]
+  },
+  "rtk-ai/rtk": {
+    "descriptionZh": "一个命令行代理工具，能把常见开发命令的输出压缩，让 AI 少花 60%-90% 的 token，单个 Rust 可执行文件、零依赖，给用 AI 编码的人省钱用。",
+    "usage": "下载并配置 rtk 这个命令行代理\n让 Claude Code 等工具的输出经过它\n查看节省的 token 用量",
+    "highlights": [
+      "省 60-90% token",
+      "Rust 单文件",
+      "零依赖"
+    ]
+  },
+  "datawhalechina/hello-agents": {
+    "descriptionZh": "Datawhale 出品的中文教程《从零开始构建智能体》，讲智能体的原理和动手实践，给想入门 Agent 开发的人系统学习用。",
+    "usage": "打开仓库按顺序阅读教程章节\n按书中的示例动手搭智能体\n结合 RAG 等内容练习",
+    "highlights": [
+      "智能体教程",
+      "中文从零开始",
+      "原理加实践"
+    ]
+  },
+  "unclecode/crawl4ai": {
+    "descriptionZh": "一个给 AI 智能体用的网页抓取和数据提取工具，这个仓库是背后开源的爬虫核心（Apache-2.0），也能自己部署；官方还提供托管 API。",
+    "usage": "按 README 安装并运行爬虫\n传入网址抓取并提取内容\n或申请官方 API Key 用托管服务",
+    "highlights": [
+      "网页抓取",
+      "数据提取",
+      "可自部署"
+    ]
+  },
+  "666ghj/MiroFish": {
+    "descriptionZh": "一个基于多智能体模拟的群体智能引擎，用来做趋势和舆情等预测分析，给研究多智能体仿真的人用。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明安装\n配置智能体和模拟参数\n运行引擎查看预测结果",
+    "highlights": [
+      "群体智能引擎",
+      "多智能体模拟",
+      "舆情分析"
+    ]
+  },
+  "bregman-arie/devops-exercises": {
+    "descriptionZh": "一份覆盖 Linux、Docker、Kubernetes、AWS 等主题的 DevOps 面试题和练习清单，给准备运维面试或查漏补缺的人用。",
+    "usage": "打开仓库按主题浏览题目\n自己先作答再对照思路\n重点复习不熟悉的方向",
+    "highlights": [
+      "DevOps 题库",
+      "覆盖多工具",
+      "面试练习"
+    ]
+  },
+  "lobehub/lobehub": {
+    "descriptionZh": "一个能把 AI 智能体加进团队现有聊天工具里的平台，让智能体主动接手工作，给想在协作中用到 AI 的团队用。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明部署\n把智能体接入团队聊天工具\n给智能体分配任务",
+    "highlights": [
+      "团队智能体",
+      "接入现有聊天",
+      "主动做工作"
+    ]
+  },
+  "bytedance/deer-flow": {
+    "descriptionZh": "字节开源的长周期智能体框架，能联网研究、写代码和产出内容，靠沙箱、记忆、子智能体等能力处理从几分钟到几小时的任务，给搭建智能体应用的人用。",
+    "usage": "打开 GitHub 仓库阅读 README，按其中说明部署\n配置所需工具和模型\n给它一个任务让它自己执行",
+    "highlights": [
+      "长周期智能体",
+      "研究写代码",
+      "沙箱加记忆"
+    ]
+  },
+  "career-ops-hq/career-ops": {
+    "descriptionZh": "一个开源的 AI 求职助手，能按简历给职位打分、改写成适合 ATS 的简历和求职信、跟踪投递进度，最后投递仍由你确认；可在本地 AI 命令行或 Claude Code 插件里跑。",
+    "usage": "在 Codex 等 AI CLI 或 Claude Code 中安装这个助手\n让它读取你的简历并扫描职位\n按生成的材料确认后自行投递",
+    "highlights": [
+      "AI 求职助手",
+      "职位匹配打分",
+      "简历求职信"
+    ]
+  },
+  "laravel/laravel": {
+    "descriptionZh": "一个语法优雅的 PHP Web 应用框架，把常见的基础设施都准备好了，让开发者专注业务逻辑，给做网站和后端服务的人用。",
+    "usage": "按 README 创建 Laravel 项目\n参考文档写路由和页面\n在本地启动应用查看效果",
+    "highlights": [
+      "PHP Web 框架",
+      "语法优雅",
+      "开箱基础能力"
+    ]
+  },
+  "mlabonne/llm-course": {
+    "descriptionZh": "一份入门大语言模型的课程，配了学习路线图和 Colab 笔记本，给想系统学 LLM 的人按图索骥用。",
+    "usage": "打开仓库先看学习路线图\n按顺序阅读课程并在 Colab 里跑示例\n结合笔记动手练习",
+    "highlights": [
+      "LLM 入门课",
+      "学习路线图",
+      "Colab 笔记"
+    ]
+  },
+  "Developer-Y/cs-video-courses": {
+    "descriptionZh": "一份带视频讲座的计算机课程清单，按算法、数据库、计算机体系结构等方向整理，给想找免费公开课自学的人用。",
+    "usage": "打开仓库按方向浏览课程列表\n挑一门感兴趣的视频课\n跟着视频安排学习计划",
+    "highlights": [
+      "公开课清单",
+      "视频讲座",
+      "多个 CS 方向"
+    ]
+  },
+  "macrozheng/mall": {
+    "descriptionZh": "一套用 Spring Boot 和 MyBatis 写的电商系统，前台商城和后台管理都齐了，用 Docker 部署，给学 Java 做电商项目的人参考。",
+    "usage": "按 README 用 Docker 部署\n分别打开前台商城和后台管理\n按模块改造成自己的业务",
+    "highlights": [
+      "电商系统",
+      "前后台齐全",
+      "Docker 部署"
+    ]
+  },
+  "fighting41love/funNLP": {
+    "descriptionZh": "一份超大的中文自然语言处理资源合集，里面是各种词库、语料、数据集和小工具，覆盖分词、情感分析、知识图谱等方向，给做中文 NLP 的人查资料用。",
+    "usage": "打开仓库按目录浏览资源\n按需要的方向找词库、语料或工具\n下载后接入自己的 NLP 项目",
+    "highlights": [
+      "中文 NLP 合集",
+      "词库语料齐全",
+      "工具数据都有"
+    ]
   }
 }
