@@ -94,7 +94,7 @@ export default function App() {
       } finally {
         if (!controller.signal.aborted) setLiveLoading(false)
       }
-    }, 550)
+    }, 280)
     return () => {
       window.clearTimeout(timer)
       controller.abort()
@@ -255,7 +255,12 @@ export default function App() {
                 {liveLoading && ' · 正在从 GitHub 实时补充…'}
                 {liveResult && ` · GitHub 实时补充 ${liveResult.fetched} 个（全网共 ${liveResult.totalCount} 个）`}
                 {liveError && ` · 实时补充失败：${liveError}`}
-                {listed.length > 0 && <> · 当前匹配 <strong>{listed.length}</strong> 个，按匹配度排序</>}
+                {listed.length > 0 && <> · 当前匹配 <strong>{listed.length}</strong> 个，{
+                  sort === 'stars' ? '按星数排序' :
+                  sort === 'recent' ? '按最近更新排序' :
+                  sort === 'growth' ? '按涨星排序' :
+                  sort === 'installable' ? '按可安装优先排序' : '按匹配度排序'
+                }</>}
               </div>
             )}
             {historyLoading ? (

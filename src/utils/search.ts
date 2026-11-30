@@ -18,66 +18,90 @@ const RESOURCE_IDS = Object.keys(RESOURCE_TERMS) as ResourceKind[]
 /**
  * 中文意图词典：把口语化的需求词扩展为一组应当匹配的关键词。
  * 例：搜 "e盘清理" → 展开 clean / cleaner / 垃圾 / 磁盘 / 空间 ...
- * 这样即便用户不知道项目名，也能找到对应工具。
+ *
+ * 关键设计：must 是「入场门槛」，expand 只是「加分项」。
+ * 之前所有扩展词都能单独把项目拉进结果，导致搜「短剧」时
+ * yt-dlp 只因简介里有 video 就混进来，点星数排序还冲到第一。
+ * 现在必须命中 token 本身或 must 强特征词才算相关，泛化词只加分。
  */
-interface Intent { trigger: string[]; expand: string[] }
+interface Intent {
+  trigger: string[]
+  /** 强特征词：命中其中一个才算真正相关（入场券） */
+  must: string[]
+  /** 泛化辅助词：只对已相关项目加分，不能单独入场 */
+  expand: string[]
+}
 
 const INTENTS: Intent[] = [
   {
     trigger: ['清理', '垃圾', '磁盘', '硬盘', '存储', '空间', '缓存', '卸载', '盘清', 'c盘', 'd盘', 'e盘', 'f盘', '瘦身', '占满'],
-    expand: ['clean', 'cleaner', 'cleanmymac', 'appcleaner', 'daisydisk', 'junk', 'disk', 'storage', 'cache', 'uninstall', '清理', '垃圾', '磁盘', '空间', '缓存', '卸载', '瘦身'],
+    must: ['clean', 'cleaner', '清理', '垃圾', '磁盘', 'disk', 'storage', 'uninstall', '卸载'],
+    expand: ['cleanmymac', 'appcleaner', 'daisydisk', 'junk', 'cache', '空间', '缓存', '瘦身'],
   },
   {
     trigger: ['下载', '视频', '油管', 'b站', '音乐', '字幕', '画质'],
-    expand: ['download', 'downloader', 'video', 'youtube', 'yt-dlp', 'youtube-dl', 'audio', 'subtitle', '下载', '视频', '影音'],
+    must: ['download', 'downloader', 'video', 'youtube', 'yt-dlp', 'youtube-dl', '下载', '油管', 'b站', '字幕'],
+    expand: ['audio', 'subtitle', '音乐', '影音', '画质'],
   },
   {
     trigger: ['短剧', '漫剧', '微短剧', '剧本', '分镜', '动漫', '动画', '影视剧'],
-    expand: ['短剧', '漫剧', '微短剧', '剧本', '分镜', '动漫', '动画', '影视', 'short drama', 'short-drama', 'drama', 'video'],
+    must: ['短剧', '漫剧', '微短剧', '剧本', '分镜', 'short drama', 'short-drama', 'drama', '影视剧'],
+    expand: ['动漫', '动画', '影视'],
   },
   {
     trigger: ['大模型', '本地模型', '本地跑', 'ollama', '跑模型', 'ai模型'],
-    expand: ['ollama', 'llm', '大模型', '本地模型', '本地部署'],
+    must: ['ollama', 'llm', '大模型', '本地模型', '本地部署'],
+    expand: ['本地跑', '跑模型', 'ai模型'],
   },
   {
     trigger: ['人工智能', 'ai', '聊天', '对话', 'ai助手', '绘画', '生图', '画图'],
-    expand: ['ai', 'chatbot', 'chat', 'gpt', 'agent', 'diffusion', '智能', '绘画'],
+    must: ['ai', 'gpt', 'agent', 'diffusion', '人工智能', '智能', '大模型'],
+    expand: ['chatbot', 'chat', '聊天', '对话', '绘画', '生图'],
   },
   {
     trigger: ['知识库', '笔记', '文档', 'wiki', '记录', '第二大脑'],
-    expand: ['notes', 'note', 'wiki', 'knowledge', 'obsidian', 'notion', '文档', '笔记', '知识库'],
+    must: ['notes', 'note', 'wiki', 'knowledge', 'obsidian', 'notion', '文档', '笔记', '知识库'],
+    expand: ['记录', '第二大脑'],
   },
   {
     trigger: ['密码', '账号', '账户', '密钥', '二次验证', '2fa'],
-    expand: ['password', 'bitwarden', 'vault', 'authenticator', '2fa', '密码', '口令'],
+    must: ['password', 'bitwarden', 'vault', 'authenticator', '2fa', '密码', '口令'],
+    expand: ['账号', '账户', '密钥'],
   },
   {
     trigger: ['影视', '家庭影院', '播放', '播放器', '串流', '追剧', '相册', '照片'],
-    expand: ['jellyfin', 'media', 'player', 'stream', 'immich', 'photo', 'gallery', '影视', '播放', '相册', '照片'],
+    must: ['jellyfin', 'media', 'player', 'stream', 'immich', 'photo', 'gallery', '影视', '播放', '相册', '照片'],
+    expand: ['家庭影院', '串流', '追剧'],
   },
   {
     trigger: ['自动化', '工作流', '定时任务', '爬虫', '抓取', '采集'],
-    expand: ['n8n', 'workflow', 'automation', 'crawler', 'scraper', 'firecrawl', '自动化', '工作流', '抓取'],
+    must: ['n8n', 'workflow', 'automation', 'crawler', 'scraper', 'firecrawl', '自动化', '工作流', '抓取'],
+    expand: ['定时任务', '采集'],
   },
   {
     trigger: ['自托管', '自建', '私有云', 'nas', '服务器', '部署'],
-    expand: ['self-hosted', 'selfhost', 'docker', 'nas', 'server', '自建', '自托管', '私有云'],
+    must: ['self-hosted', 'selfhost', 'docker', 'nas', 'server', '自建', '自托管', '私有云'],
+    expand: ['部署'],
   },
   {
     trigger: ['编程', '代码', '开发', 'ide', '编辑器', '调试'],
-    expand: ['code', 'editor', 'vscode', 'ide', 'developer', '编程', '代码', '开发', '编辑器'],
+    must: ['code', 'editor', 'vscode', 'ide', 'developer', '编程', '代码', '开发', '编辑器'],
+    expand: ['调试'],
   },
   {
     trigger: ['安全', '隐私', '防火墙', '翻墙', '代理', 'vpn', '组网'],
-    expand: ['security', 'privacy', 'firewall', 'proxy', 'vpn', 'tailscale', '安全', '隐私', '组网'],
+    must: ['security', 'privacy', 'firewall', 'proxy', 'vpn', 'tailscale', '安全', '隐私', '组网'],
+    expand: ['翻墙', '防火墙'],
   },
   {
     trigger: ['学习', '教程', '课程', '算法', '面试', '读书'],
-    expand: ['learn', 'tutorial', 'course', 'algorithm', 'roadmap', '学习', '教程', '课程', '算法'],
+    must: ['learn', 'tutorial', 'course', 'algorithm', 'roadmap', '学习', '教程', '课程', '算法'],
+    expand: ['面试', '读书'],
   },
   {
     trigger: ['表格', 'excel', '办公', '文档处理', 'pdf', '转换'],
-    expand: ['excel', 'office', 'spreadsheet', 'pdf', 'markdown', 'markitdown', '表格', '办公', '转换'],
+    must: ['excel', 'office', 'spreadsheet', 'pdf', 'markdown', 'markitdown', '表格', '办公'],
+    expand: ['转换', '文档处理'],
   },
 ]
 
@@ -135,13 +159,9 @@ function tokenize(q: string): string[] {
   return [...new Set(tokens)]
 }
 
-/** 意图扩展：原始 query 触发了哪些意图词 */
-function expandIntent(q: string): string[] {
-  const out: string[] = []
-  for (const intent of INTENTS) {
-    if (intent.trigger.some((t) => q.includes(normalize(t)))) out.push(...intent.expand)
-  }
-  return [...new Set(out)]
+/** 原始 query 触发了哪些意图 */
+function activeIntents(q: string): Intent[] {
+  return INTENTS.filter((intent) => intent.trigger.some((t) => q.includes(normalize(t))))
 }
 
 function escapeRe(s: string): string {
@@ -163,12 +183,21 @@ function editDistance(a: string, b: string): number {
   return prev[b.length]
 }
 
-/** 单词在字段中的匹配强度：3=完全相等 2=词边界 1=子串 0.4=模糊 */
-function matchStrength(field: string, term: string): number {
+/**
+ * 单词在字段中的匹配强度：3=完全相等 2=词边界 1=子串 0.4=模糊
+ * strictMode 用于入场门槛词（must）：英文短词只认词边界，避免
+ * "ipa" 命中 "ipad"、"clean" 命中 "clean-code" 这类子串误伤。
+ */
+function matchStrength(field: string, term: string, strictMode = false): number {
   if (!term || !field) return 0
   if (field === term) return 3
+  const hasChinese = /[\u4e00-\u9fa5]/.test(term)
   if (term.length >= 2 && new RegExp(`(^|[^a-z0-9])${escapeRe(term)}([^a-z0-9]|$)`).test(field)) return 2
-  if (field.includes(term)) return 1
+  if (field.includes(term)) {
+    // 严格模式下，英文/数字词不接受裸子串（中文没有词边界，仍允许包含）
+    if (strictMode && !hasChinese && /^[a-z0-9]+$/.test(term)) return 0
+    return 1
+  }
   if (term.length >= 5) {
     for (const word of field.split(/[\s,，、/\\-]+/)) {
       if (word.length >= 4 && Math.abs(word.length - term.length) <= 1 && editDistance(word, term) <= 1) return 0.35
@@ -204,52 +233,72 @@ export function searchRepos(repos: Repo[], query: string, categoryName: (id: str
   const q = normalize(query)
   if (!q) return []
   const tokens = tokenize(q)
-  const expansions = expandIntent(q)
-  if (!tokens.length && !expansions.length) return []
+  const intents = activeIntents(q)
+  const mustTerms = [...new Set(intents.flatMap((i) => i.must))].map(normalize)
+  const expandTerms = [...new Set(intents.flatMap((i) => i.expand))].map(normalize)
+  if (!tokens.length && !mustTerms.length && !expandTerms.length) return []
 
   const hits: SearchHit[] = []
   for (const repo of repos) {
     const fields = buildFields(repo, categoryName)
-    let score = 0
+    let exactScore = 0   // 用户输入的词直接命中
+    let mustScore = 0    // 意图强特征词命中（入场券）
+    let expandScore = 0  // 泛化词命中（只加分，不入场）
     const reasons = new Set<string>()
 
-    // 1) 用户输入的词：权重 1.0
+    // 1) 用户输入的词：权重 1.0，同时是最强的相关性证据
     for (const token of tokens) {
       for (const field of fields) {
         const m = matchStrength(field.text, token)
         if (m > 0) {
-          score += m * field.weight
+          exactScore += m * field.weight
           if (m >= 1) reasons.add(`${field.label}·${token}`)
         }
       }
     }
-    // 2) 意图扩展词：权重 0.55，避免扩展淹没精确匹配
-    for (const exp of expansions) {
-      if (tokens.includes(exp)) continue
-      let expScore = 0
+    // 2) 意图强特征词 must：命中才算相关，权重 0.6，用严格匹配防子串误伤
+    for (const must of mustTerms) {
+      if (tokens.includes(must)) continue
+      for (const field of fields) {
+        const m = matchStrength(field.text, must, true)
+        if (m > 0) {
+          mustScore += m * field.weight * 0.6
+          if (m >= 1) reasons.add(`命中·${must}`)
+        }
+      }
+    }
+    // 3) 泛化词 expand：权重 0.25，且只有在已相关时才生效
+    for (const exp of expandTerms) {
+      if (tokens.includes(exp) || mustTerms.includes(exp)) continue
       for (const field of fields) {
         const m = matchStrength(field.text, exp)
         if (m > 0) {
-          expScore += m * field.weight * 0.55
-          if (m >= 2) reasons.add(`意图·${exp}`)
+          expandScore += m * field.weight * 0.25
+          if (m >= 2) reasons.add(`相关·${exp}`)
         }
       }
-      score += expScore
     }
-    // 3) 口语别名精确命中：额外加分
+    // 4) 口语别名精确命中：额外加分，也算相关性证据
     for (const alias of ALIASES[repo.fullName.toLowerCase()] || []) {
       const a = normalize(alias)
       if (q.includes(a) || a.includes(q)) {
-        score += 18
+        exactScore += 18
         reasons.add(`别名·${alias}`)
       }
     }
 
-    if (score > 0) {
-      // 按 token 数归一化，避免长查询虚高；星数作为轻微加权
-      const normalized = score / Math.max(1, tokens.length)
-      hits.push({ repo, score: normalized + Math.log10(repo.stars + 10) * 0.5, reasons: [...reasons] })
-    }
+    /**
+     * 相关性门槛：必须有「用户输入词命中」或「意图强特征词命中」。
+     * 只命中泛化词的（例如搜短剧却只有 video）一律不入场。
+     * 例外：没有任何意图被触发时（如直接搜项目名），仍允许精确命中。
+     */
+    const gate = exactScore > 0 || mustScore > 0 || (intents.length === 0 && expandScore > 0)
+    if (!gate) continue
+
+    const base = exactScore + mustScore + expandScore
+    const normalized = base / Math.max(1, tokens.length)
+    // 星数权重从 0.5 降到 0.2：避免高星无关项目靠星数压过真正相关的
+    hits.push({ repo, score: normalized + Math.log10(repo.stars + 10) * 0.2, reasons: [...reasons] })
   }
 
   // 资源类型词命中：让"安卓包""电脑软件""IPA"这类需求对应的资源整体前排
