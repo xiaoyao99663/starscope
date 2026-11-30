@@ -8,6 +8,7 @@ import RankRow from './components/RankRow'
 import ProjectDetail from './components/ProjectDetail'
 import { timeAgo } from './utils/format'
 import { searchRepos, HOT_SEARCHES } from './utils/search'
+import { searchGitHubRepos, type GitHubLiveResult } from './utils/githubLive'
 
 interface HistoryView {
   date: string
@@ -49,6 +50,9 @@ export default function App() {
   const [selectedDate, setSelectedDate] = useState('latest')
   const [historyView, setHistoryView] = useState<HistoryView | null>(null)
   const [historyLoading, setHistoryLoading] = useState(false)
+  const [liveResult, setLiveResult] = useState<GitHubLiveResult | null>(null)
+  const [liveLoading, setLiveLoading] = useState(false)
+  const [liveError, setLiveError] = useState('')
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -61,6 +65,41 @@ export default function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+
+  /**
+   * 搜索时向 GitHub 官方接口补充实时结果。
+   * 本地快照负责稳定与中文介绍，实时结果负责长尾覆盖率；
+   * 接口失败时保留本地结果，不影响正常使用。
+   */
+  useEffect(() => {
+    const q = search.trim()
+    if (q.length < 2 || historyView) {
+      setLiveResult(null)
+      setLiveError('')
+      setLiveLoading(false)
+      return
+    }
+    const controller = new AbortController()
+    const timer = window.setTimeout(async () => {
+      setLiveLoading(true)
+      setLiveError('')
+      try {
+        const result = await searchGitHubRepos(q, app.token, controller.signal)
+        if (!controller.signal.aborted) setLiveResult(result)
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setLiveResult(null)
+          setLiveError(err instanceof Error ? err.message : '实时补充失败')
+        }
+      } finally {
+        if (!controller.signal.aborted) setLiveLoading(false)
+      }
+    }, 550)
+    return () => {
+      window.clearTimeout(timer)
+      controller.abort()
+    }
+  }, [search, app.token, historyView])
 
   const categoryNameForSearch = useCallback(
     (id: string) => app.data?.categories.find((c) => c.id === id)?.name || '其他',
@@ -81,8 +120,10 @@ export default function App() {
     const reasons: Record<string, string[]> = {}
 
     if (query) {
-      // 搜索走全库（不只当前榜单），按相关度排序
-      const hits = searchRepos([...repoMap.values()], query, categoryNameForSearch)
+      // 搜索走全库（不只当前榜单），并临时并入 GitHub 实时搜索结果
+      const localNames = new Set([...repoMap.keys()].map((name) => name.toLowerCase()))
+      const liveRepos = (liveResult?.repos || []).filter((r) => !localNames.has(r.fullName.toLowerCase()))
+      const hits = searchRepos([...repoMap.values(), ...liveRepos], query, categoryNameForSearch)
       list = hits.map((h) => {
         reasons[h.repo.fullName] = h.reasons
         return h.repo
@@ -124,12 +165,17 @@ export default function App() {
       })
     }
     return { listed: list, matchReasons: reasons }
-  }, [app.data, historyView, period, category, resource, commercial, search, sort, categoryNameForSearch])
+  }, [app.data, historyView, period, category, resource, commercial, search, sort, categoryNameForSearch, liveResult])
 
-  const selectedRepo = useMemo(
-    () => app.data?.repos.find((r) => r.fullName === selected) || null,
-    [app.data, selected],
+  const liveNames = useMemo(
+    () => new Set((liveResult?.repos || []).map((r) => r.fullName)),
+    [liveResult],
   )
+
+  const selectedRepo = useMemo(() => {
+    const all = [...(app.data?.repos || []), ...(liveResult?.repos || [])]
+    return all.find((r) => r.fullName === selected) || null
+  }, [app.data, liveResult, selected])
   const categoryName = (id: string) => app.data?.categories.find((c) => c.id === id)?.name || '其他'
 
   const handleDate = async (value: string) => {
@@ -203,9 +249,13 @@ export default function App() {
                 isSearching={!!search.trim()}
               />
             )}
-            {search.trim() && listed.length > 0 && (
+            {search.trim() && (listed.length > 0 || liveLoading || liveError || liveResult) && (
               <div className="search-summary">
-                搜索「<strong>{search.trim()}</strong>」· 在全库 {app.data?.repos.length || 0} 个项目中找到 <strong>{listed.length}</strong> 个 · 按匹配度排序
+                搜索「<strong>{search.trim()}</strong>」· 本地快照 {app.data?.repos.length || 0} 个
+                {liveLoading && ' · 正在从 GitHub 实时补充…'}
+                {liveResult && ` · GitHub 实时补充 ${liveResult.fetched} 个（全网共 ${liveResult.totalCount} 个）`}
+                {liveError && ` · 实时补充失败：${liveError}`}
+                {listed.length > 0 && <> · 当前匹配 <strong>{listed.length}</strong> 个，按匹配度排序</>}
               </div>
             )}
             {historyLoading ? (
@@ -225,6 +275,7 @@ export default function App() {
                         : repo.rankChanges?.[period] || null
                     }
                     matchReasons={matchReasons[repo.fullName] || []}
+                    isLive={liveNames.has(repo.fullName)}
                     onOpen={() => setSelected(repo.fullName)}
                   />
                 ))}

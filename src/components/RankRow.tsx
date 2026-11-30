@@ -22,10 +22,11 @@ interface Props {
   categoryName: string
   movement: RankMovement | null
   matchReasons?: string[]
+  isLive?: boolean
   onOpen: () => void
 }
 
-export default function RankRow({ repo, rank, period, categoryName, movement, matchReasons = [], onOpen }: Props) {
+export default function RankRow({ repo, rank, period, categoryName, movement, matchReasons = [], isLive = false, onOpen }: Props) {
   const gain = period === 'daily' ? repo.gains.daily
     : period === 'weekly' ? repo.gains.weekly
       : period === 'monthly' ? repo.gains.monthly
@@ -52,6 +53,7 @@ export default function RankRow({ repo, rank, period, categoryName, movement, ma
             <span className="movement-badge down" title={`上次第 ${movement.prevRank} 名`}>↓{Math.abs(movement.change)}</span>
           )}
           {hasDownload && <span className="dl-badge" title="有可下载的安装包">↓ 可下载</span>}
+          {isLive && <span className="live-badge" title="搜索时从 GitHub 官方接口实时补充，不在每日快照中">实时</span>}
           {repo.commercial === 'freemium' && <span className="paid-badge" title={repo.commercialNote}>有付费版</span>}
           {badges.map((kind) => {
             const meta = RESOURCE_BADGE[kind]

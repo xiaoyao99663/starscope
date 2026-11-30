@@ -32,6 +32,10 @@ const INTENTS: Intent[] = [
     expand: ['download', 'downloader', 'video', 'youtube', 'yt-dlp', 'youtube-dl', 'audio', 'subtitle', '下载', '视频', '影音'],
   },
   {
+    trigger: ['短剧', '漫剧', '微短剧', '剧本', '分镜', '动漫', '动画', '影视剧'],
+    expand: ['短剧', '漫剧', '微短剧', '剧本', '分镜', '动漫', '动画', '影视', 'short drama', 'short-drama', 'drama', 'video'],
+  },
+  {
     trigger: ['大模型', '本地模型', '本地跑', 'ollama', '跑模型', 'ai模型'],
     expand: ['ollama', 'llm', '大模型', '本地模型', '本地部署'],
   },
@@ -94,6 +98,14 @@ const ALIASES: Record<string, string[]> = {
   'home-assistant/core': ['home assistant', '智能家居'],
   'supabase/supabase': ['supabase', '开源firebase'],
   'grafana/grafana': ['grafana', '监控面板'],
+  'waligoraamodio288-rgb/hongguo-desktop-releases': ['红果短剧', '红果短剧电脑版', 'hongguo'],
+  'yangbin1322/hongguo-player': ['红果短剧', '红果短剧电脑版', 'hongguo player'],
+  'hbai-ltd/toonflow-app': ['短剧制作', '漫剧制作', 'toonflow'],
+  'chatfire-ai/huobao-drama': ['火宝短剧', '短剧生成', 'huobao drama'],
+  'forget-c/jellyfish': ['AI短剧', '短剧工作台', 'jellyfish'],
+  'eternityspring/shuohao-skills': ['短剧制作', 'AI短剧技能'],
+  'zenstory-ai/drama-skills': ['短剧制作', 'AI短剧技能'],
+  'lixiaoxiao9888-create/manju-laoli-skill': ['漫剧制作', '短剧漫剧'],
 }
 
 export interface SearchHit {
@@ -259,4 +271,4 @@ export function searchRepos(repos: Repo[], query: string, categoryName: (id: str
 }
 
 /** 热门搜索词（空状态与搜索框提示用） */
-export const HOT_SEARCHES = ['e盘清理', '安卓app', '电脑软件', 'IPA', 'AI工具', '视频下载', '本地大模型', '自建相册']
+export const HOT_SEARCHES = ['短剧', 'e盘清理', '安卓app', '电脑软件', 'IPA', 'AI工具', '视频下载', '本地大模型', '自建相册']

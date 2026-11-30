@@ -179,6 +179,14 @@ const CURATED_QUERIES = [
   { id: 'awesome', label: '资源合集', q: 'topic:awesome-list stars:>1000' },
   { id: 'webapp', label: '网站服务', q: 'topic:web-app stars:>1000' },
   { id: 'productivity', label: '效率工具', q: 'topic:productivity stars:>1000' },
+  // 中文场景补盲：GitHub 总榜里短剧/漫剧/影视创作项目 star 普遍不高，
+  // 但正是普通用户最常搜的资源，因此单独按关键词抓取，避免只搜到一个。
+  { id: 'short-drama', label: '短剧', q: '短剧 in:name,description stars:>50' },
+  { id: 'manju', label: '漫剧', q: '漫剧 in:name,description stars:>50' },
+  { id: 'hongguo', label: '红果短剧', q: '红果 in:name,description stars:>50' },
+  { id: 'drama-en', label: 'AI 短剧', q: 'short drama in:name,description stars:>100' },
+  { id: 'ai-video', label: 'AI 视频', q: 'AI video in:name,description stars:>300' },
+  { id: 'media-cn', label: '影视动漫', q: '影视 OR 动漫 in:name,description stars:>100' },
 ]
 
 async function fetchCuratedSources() {

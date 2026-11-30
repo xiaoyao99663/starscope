@@ -66,6 +66,8 @@ export interface Repo {
   resourceEvidence: Partial<Record<ResourceKind, string>>
   platformAssets: Partial<Record<Platform, number>>
   hasInstaller: boolean
+  /** 搜索时从 GitHub 实时补充的仓库（不在每日快照里） */
+  isLive?: boolean
 }
 
 export interface Category {
