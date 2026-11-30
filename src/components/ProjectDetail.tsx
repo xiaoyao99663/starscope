@@ -94,6 +94,20 @@ export default function ProjectDetail({ repo, categoryName, onClose }: Props) {
                 </div>
               )}
               {repo.commercialNote && <p className="commercial-note">商业模式：{repo.commercialNote}</p>}
+              {(repo.resourceKinds || []).length > 0 && (
+                <div className="detail-resource-box">
+                  <div className="detail-resource-title">资源类型 · 识别依据</div>
+                  {(repo.resourceKinds || []).map((kind) => (
+                    <div className="detail-resource-line" key={kind}>
+                      <span className={`resource-badge ${kind}`}>{kind}</span>
+                      <span>{repo.resourceEvidence?.[kind] || '根据项目信息归类'}</span>
+                    </div>
+                  ))}
+                  {!repo.hasInstaller && (
+                    <p className="detail-resource-note">未在官方 Releases 中发现可直接安装的安装包，下载区提供的是源码或包管理器入口。</p>
+                  )}
+                </div>
+              )}
             </section>
 
             <section className="detail-card">

@@ -1,4 +1,19 @@
-import type { Repo } from '../types'
+import type { Repo, ResourceKind } from '../types'
+
+/**
+ * 资源类型词表：用户搜"安卓包""电脑软件""ipa"时，
+ * 除了关键词匹配，还要让对应类型的资源整体排在前面。
+ */
+const RESOURCE_TERMS: Record<ResourceKind, { name: string; terms: string[] }> = {
+  desktop: { name: '电脑软件', terms: ['电脑软件', '桌面软件', '电脑端', 'windows', 'exe', 'msi', 'mac软件', '安装包'] },
+  android: { name: '安卓应用', terms: ['安卓', 'android', 'apk', '安卓包', '手机软件'] },
+  ios: { name: 'iOS / iPadOS', terms: ['ios', 'ipa', 'ipad', 'iphone', '苹果应用', '平板'] },
+  ai: { name: 'AI 工具', terms: ['ai', '人工智能', '大模型', '智能工具', 'agent'] },
+  web: { name: '网站服务', terms: ['网站', '在线', 'web', '网址', '在线工具', '自建'] },
+  cli: { name: '命令行工具', terms: ['命令行', '终端', 'cli', 'cmd', 'shell'] },
+  collection: { name: '资源合集', terms: ['合集', '清单', '教程', '书单', 'awesome', '资源库'] },
+}
+const RESOURCE_IDS = Object.keys(RESOURCE_TERMS) as ResourceKind[]
 
 /**
  * 中文意图词典：把口语化的需求词扩展为一组应当匹配的关键词。
@@ -161,6 +176,11 @@ function buildFields(repo: Repo, categoryName: (id: string) => string): Field[] 
     { text: normalize(repo.description), weight: 3, label: '原始简介' },
     { text: normalize(categoryName(repo.category)), weight: 3, label: '分类' },
     { text: normalize(repo.installCommands.map((c) => c.command).join(' ')), weight: 1, label: '安装命令' },
+    {
+      text: normalize((repo.resourceKinds || []).flatMap((k) => RESOURCE_TERMS[k]?.terms || [k]).join(' ')),
+      weight: 6,
+      label: '资源类型',
+    },
   ]
 }
 
@@ -216,13 +236,27 @@ export function searchRepos(repos: Repo[], query: string, categoryName: (id: str
     if (score > 0) {
       // 按 token 数归一化，避免长查询虚高；星数作为轻微加权
       const normalized = score / Math.max(1, tokens.length)
-      hits.push({ repo, score: normalized + Math.log10(repo.stars + 10) * 0.5, reasons: [...reasons].slice(0, 3) })
+      hits.push({ repo, score: normalized + Math.log10(repo.stars + 10) * 0.5, reasons: [...reasons] })
     }
   }
 
+  // 资源类型词命中：让"安卓包""电脑软件""IPA"这类需求对应的资源整体前排
+  for (const kind of RESOURCE_IDS) {
+    const meta = RESOURCE_TERMS[kind]
+    const matched = meta.terms.some((term) => q.includes(term) || (term.length >= 2 && q.length >= 2 && term.includes(q)))
+    if (!matched) continue
+    for (const hit of hits) {
+      if ((hit.repo.resourceKinds || []).includes(kind)) {
+        hit.score += 14
+        if (!hit.reasons.some((r) => r.startsWith('资源·'))) hit.reasons.unshift(`资源·${meta.name}`)
+      }
+    }
+  }
+
+  hits.forEach((hit) => { hit.reasons = hit.reasons.slice(0, 3) })
   hits.sort((a, b) => b.score - a.score || b.repo.stars - a.repo.stars)
   return hits
 }
 
 /** 热门搜索词（空状态与搜索框提示用） */
-export const HOT_SEARCHES = ['e盘清理', '视频下载', '本地大模型', '知识库', '密码管理', '自动化', '自建相册', '代码编辑器']
+export const HOT_SEARCHES = ['e盘清理', '安卓app', '电脑软件', 'IPA', 'AI工具', '视频下载', '本地大模型', '自建相册']

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { Period, RankMovement, Repo, SortKey } from './types'
+import type { Period, RankMovement, Repo, ResourceKind, SortKey } from './types'
 import { useAppData } from './hooks/useAppData'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -39,6 +39,7 @@ export default function App() {
   const app = useAppData()
   const [period, setPeriod] = useState<Period>('daily')
   const [category, setCategory] = useState('all')
+  const [resource, setResource] = useState<ResourceKind | 'all'>('all')
   const [commercial, setCommercial] = useState<CommercialFilter>('all')
   const [sort, setSort] = useState<SortKey>('default')
   const [search, setSearch] = useState('')
@@ -86,6 +87,9 @@ export default function App() {
         reasons[h.repo.fullName] = h.reasons
         return h.repo
       })
+    } else if (resource !== 'all') {
+      // 按资源类型浏览时也必须走全库，否则日榜只有十几个项目，安卓/iOS 类会几乎是空的
+      list = [...repoMap.values()]
     } else {
       const ranks = historyView?.ranks || app.data.ranks
       const order = ranks[period] || []
@@ -96,11 +100,15 @@ export default function App() {
     }
 
     if (category !== 'all') list = list.filter((r) => r.category === category)
+    if (resource !== 'all') list = list.filter((r) => (r.resourceKinds || []).includes(resource))
     if (commercial !== 'all') {
       list = list.filter((r) => commercial === 'free' ? r.commercial === 'free' : r.commercial !== 'free')
     }
 
     // 搜索结果默认按相关度；用户显式选择排序时尊重用户选择
+    if (sort === 'default' && resource !== 'all' && !query) {
+      list = [...list].sort((a, b) => b.stars - a.stars)
+    }
     if (sort === 'stars') list = [...list].sort((a, b) => b.stars - a.stars)
     if (sort === 'recent') {
       list = [...list].sort((a, b) => new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime())
@@ -109,8 +117,14 @@ export default function App() {
       const key = period === 'overall' ? 'daily' : period
       list = [...list].sort((a, b) => (b.gains[key] || 0) - (a.gains[key] || 0))
     }
+    if (sort === 'installable') {
+      list = [...list].sort((a, b) => {
+        const score = (r: Repo) => (r.hasInstaller ? 2 : 0) + (r.installCommands.some((c) => c.official) ? 1 : 0)
+        return score(b) - score(a) || b.stars - a.stars
+      })
+    }
     return { listed: list, matchReasons: reasons }
-  }, [app.data, historyView, period, category, commercial, search, sort, categoryNameForSearch])
+  }, [app.data, historyView, period, category, resource, commercial, search, sort, categoryNameForSearch])
 
   const selectedRepo = useMemo(
     () => app.data?.repos.find((r) => r.fullName === selected) || null,
@@ -174,6 +188,9 @@ export default function App() {
                 category={category}
                 onCategory={setCategory}
                 categories={app.data.categories}
+                resourceKinds={app.data.resourceKinds || []}
+                resource={resource}
+                onResource={setResource}
                 commercial={commercial}
                 onCommercial={setCommercial}
                 sort={sort}
@@ -219,10 +236,10 @@ export default function App() {
                 <p>换个说法试试，比如「清理」「视频下载」「本地大模型」，或者看看大家都在搜什么：</p>
                 <div className="hot-searches">
                   {HOT_SEARCHES.map((term) => (
-                    <button key={term} className="hot-chip" onClick={() => { setSearch(term); setCategory('all'); setCommercial('all') }}>{term}</button>
+                    <button key={term} className="hot-chip" onClick={() => { setSearch(term); setCategory('all'); setResource('all'); setCommercial('all') }}>{term}</button>
                   ))}
                 </div>
-                <button className="clear-filter-btn" onClick={() => { setSearch(''); setCategory('all'); setCommercial('all'); setSort('default') }}>清除筛选</button>
+                <button className="clear-filter-btn" onClick={() => { setSearch(''); setCategory('all'); setResource('all'); setCommercial('all'); setSort('default') }}>清除筛选</button>
               </div>
             )}
           </>

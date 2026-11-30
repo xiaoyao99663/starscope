@@ -23,7 +23,14 @@ export default function Hero({ stats }: Props) {
       <div className="hero-content">
         <div className="eyebrow"><span className="pulse" /> 每日更新 · 数据来自 GitHub 官方接口</div>
         <h1>发现值得关注的<br /><span className="gradient-text">开源好项目</span></h1>
-        <p className="hero-sub">按热度、分类和商业模式挑选软件。看懂它是做什么的，找到适合你设备的安装包，一键开始用。</p>
+        <p className="hero-sub">电脑软件、安卓 App、iOS / iPadOS、AI 工具、可自托管的网站——按资源类型挑，看懂它是干什么的，找到适合你设备的安装包，一键开始用。</p>
+        <div className="hero-resource-hint">
+          <span>▣ 电脑软件</span>
+          <span>▯ 安卓应用</span>
+          <span>◐ iOS / iPadOS</span>
+          <span>✦ AI 工具</span>
+          <span>◍ 网站服务</span>
+        </div>
         <div className="stat-grid">
           <Stat label="收录项目" value={formatCompact(stats.totalRepos)} />
           <Stat label="累计星数" value={formatCompact(stats.totalStars)} />

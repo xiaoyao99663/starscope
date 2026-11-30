@@ -1,7 +1,8 @@
 export type Period = 'daily' | 'weekly' | 'monthly' | 'overall'
 export type CommercialType = 'free' | 'freemium' | 'paid'
 export type Platform = 'windows' | 'macos' | 'linux' | 'android' | 'ios' | 'universal' | 'other'
-export type SortKey = 'default' | 'stars' | 'growth' | 'recent'
+export type SortKey = 'default' | 'stars' | 'growth' | 'recent' | 'installable'
+export type ResourceKind = 'desktop' | 'android' | 'ios' | 'ai' | 'web' | 'cli' | 'collection'
 
 export interface Asset {
   name: string
@@ -61,12 +62,23 @@ export interface Repo {
   installCommands: InstallCommand[]
   installNote: string
   rankChanges: Partial<Record<Period, RankMovement>>
+  resourceKinds: ResourceKind[]
+  resourceEvidence: Partial<Record<ResourceKind, string>>
+  platformAssets: Partial<Record<Platform, number>>
+  hasInstaller: boolean
 }
 
 export interface Category {
   id: string
   name: string
   icon: string
+}
+
+export interface ResourceKindMeta {
+  id: ResourceKind
+  name: string
+  icon: string
+  hint: string
 }
 
 export interface RankData {
@@ -83,6 +95,7 @@ export interface RankData {
   warnings: string[]
   rankComparisonDate: string | null
   categories: Category[]
+  resourceKinds: ResourceKindMeta[]
   ranks: Record<Period, string[]>
   history: string[]
   repos: Repo[]

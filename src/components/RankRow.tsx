@@ -1,4 +1,16 @@
-import type { Period, RankMovement, Repo } from '../types'
+import type { Period, RankMovement, Repo, ResourceKind } from '../types'
+
+/** 列表里一眼看清这是什么资源、能不能装 */
+const RESOURCE_BADGE: Record<ResourceKind, { icon: string; label: string }> = {
+  desktop: { icon: '▣', label: '电脑软件' },
+  android: { icon: '▯', label: '安卓' },
+  ios: { icon: '◐', label: 'iOS' },
+  ai: { icon: '✦', label: 'AI' },
+  web: { icon: '◍', label: '网站' },
+  cli: { icon: '⌘', label: '命令行' },
+  collection: { icon: '◈', label: '合集' },
+}
+const RESOURCE_ORDER: ResourceKind[] = ['desktop', 'android', 'ios', 'ai', 'web', 'cli', 'collection']
 import { categoryColor, languageColor } from '../utils/categories'
 import { formatGain, formatCompact } from '../utils/format'
 import Avatar from './Avatar'
@@ -20,6 +32,8 @@ export default function RankRow({ repo, rank, period, categoryName, movement, ma
         : null
   const medal = rank <= 3 ? ['gold', 'silver', 'bronze'][rank - 1] : ''
   const hasDownload = repo.releases.some((release) => release.assets.length > 0)
+  const badges = RESOURCE_ORDER.filter((kind) => (repo.resourceKinds || []).includes(kind)).slice(0, 3)
+  const evidence = RESOURCE_ORDER.map((kind) => repo.resourceEvidence?.[kind]).find(Boolean) || ''
 
   return (
     <button className="rank-row" onClick={onOpen}>
@@ -39,8 +53,25 @@ export default function RankRow({ repo, rank, period, categoryName, movement, ma
           )}
           {hasDownload && <span className="dl-badge" title="有可下载的安装包">↓ 可下载</span>}
           {repo.commercial === 'freemium' && <span className="paid-badge" title={repo.commercialNote}>有付费版</span>}
+          {badges.map((kind) => {
+            const meta = RESOURCE_BADGE[kind]
+            const hasFile = kind === 'desktop' || kind === 'android' || kind === 'ios'
+              ? (repo.platformAssets?.[kind === 'desktop' ? 'windows' : kind] || 0) > 0
+                || (kind === 'desktop' && ((repo.platformAssets?.macos || 0) > 0 || (repo.platformAssets?.linux || 0) > 0))
+              : false
+            return (
+              <span
+                key={kind}
+                className={`resource-badge ${kind} ${hasFile ? 'has-file' : ''}`}
+                title={repo.resourceEvidence?.[kind] || meta.label}
+              >
+                {meta.icon} {meta.label}{hasFile ? ' ✓' : ''}
+              </span>
+            )
+          })}
         </span>
         <span className="rank-desc">{repo.descriptionZh || repo.description || '暂无简介'}</span>
+        {evidence && <span className="resource-evidence" title={evidence}>{evidence}</span>}
         <span className="rank-tags">
           {matchReasons.length > 0 && (
             <span className="match-reasons" title="搜索命中原因">

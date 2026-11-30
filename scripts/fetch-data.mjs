@@ -159,6 +159,44 @@ async function fetchSearchTop(pages = 3) {
   return out
 }
 
+/**
+ * 定向资源搜索：按用户实际使用场景补充项目，而不是只看全站星数总榜。
+ * 全站 Top300 会被 star 数量极高的框架/教程/库占满，真正好用的桌面软件、
+ * 安卓 App、AI 工具、可自托管的网站反而排不进去。这里按主题各取一批高星项目。
+ * 每条都是 GitHub Search API 的真实结果，不写死任何虚构项目。
+ */
+const CURATED_QUERIES = [
+  { id: 'desktop', label: '桌面软件', q: 'topic:desktop-app stars:>800' },
+  { id: 'desktop-wide', label: '桌面软件', q: 'topic:desktop stars:>2000' },
+  { id: 'android', label: '安卓应用', q: 'topic:android-app stars:>400' },
+  { id: 'android-wide', label: '安卓应用', q: 'topic:android stars:>3000' },
+  { id: 'ios', label: 'iOS / iPadOS', q: 'topic:ios stars:>1000' },
+  { id: 'ios-app', label: 'iOS 应用', q: 'topic:ios-app stars:>200' },
+  { id: 'ai-agent', label: 'AI 工具', q: 'topic:ai-agent stars:>800' },
+  { id: 'llm', label: '大模型', q: 'topic:llm stars:>2000' },
+  { id: 'selfhost', label: '自托管网站', q: 'topic:self-hosted stars:>1000' },
+  { id: 'cli', label: '命令行工具', q: 'topic:cli stars:>1000' },
+  { id: 'awesome', label: '资源合集', q: 'topic:awesome-list stars:>1000' },
+  { id: 'webapp', label: '网站服务', q: 'topic:web-app stars:>1000' },
+  { id: 'productivity', label: '效率工具', q: 'topic:productivity stars:>1000' },
+]
+
+async function fetchCuratedSources() {
+  const out = []
+  for (const item of CURATED_QUERIES) {
+    const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(item.q)}&sort=stars&order=desc&per_page=35`
+    const data = await ghGet(url)
+    if (!data || !Array.isArray(data.items)) {
+      warnings.push(`定向资源抓取失败（${item.label}）：${item.q}`)
+      continue
+    }
+    out.push(...data.items.map((r) => ({ ...r, curatedSource: item.id })))
+    log(`定向 ${item.label}：${data.items.length} 条`)
+    await sleep(400)
+  }
+  return out
+}
+
 /** 识别安装包适用的平台 */
 export function detectPlatform(filename) {
   const n = filename.toLowerCase()
@@ -170,6 +208,12 @@ export function detectPlatform(filename) {
   if (/\.(zip|tar\.gz|tgz)$/.test(n)) return 'universal'
   return 'other'
 }
+
+/**
+ * checksum / 签名 / 元数据文件不是安装包，展示出来只会淹没真正的下载按钮，
+ * 还会把数据文件撑到十几 MB 拖慢网页。这里只保留可安装/可运行的产物。
+ */
+const NOISE_ASSET = /\.(?:sig|sha\d+|sha256sums?|sha512sums?|asc|pem|blockmap|sbom|json|ya?ml|txt|pdf|epub|xml|md5|sum|sigstore|txt\.sig|dsc)$/i
 
 /** 抓取仓库 Releases 与安装包 */
 async function fetchReleases(fullName) {
@@ -183,14 +227,18 @@ async function fetchReleases(fullName) {
       publishedAt: r.published_at,
       url: r.html_url,
       prerelease: !!r.prerelease,
-      assets: (r.assets || []).map((a) => ({
-        name: a.name,
-        size: a.size,
-        downloads: a.download_count,
-        url: a.browser_download_url,
-        platform: detectPlatform(a.name),
-      })),
+      assets: (r.assets || [])
+        .filter((a) => !NOISE_ASSET.test(a.name))
+        .map((a) => ({
+          name: a.name,
+          size: a.size,
+          downloads: a.download_count,
+          url: a.browser_download_url,
+          platform: detectPlatform(a.name),
+        })),
     }))
+    .filter((r) => r.assets.length > 0)
+    .slice(0, 4)
 }
 
 /** 抓取 README 用于生成通俗介绍 */
@@ -226,6 +274,108 @@ function classify(repo) {
     if (cat.id === 'mobile' && ['swift', 'kotlin', 'dart'].includes(language)) return cat.id
   }
   return 'other'
+}
+
+// ---------- 资源类型识别 ----------
+/**
+ * 用户真正关心的是「这是什么类型的资源、能不能装在我设备上」，
+ * 而不是只有「AI / 前端 / 开发工具」这种主题分类。
+ * 这里基于 Releases 的真实文件名、GitHub topics、官网与语言来打标，
+ * 每条标签都附证据：没有 .ipa 就只标「iOS 源码」，绝不冒充有安装包。
+ */
+export const RESOURCE_KINDS = [
+  { id: 'desktop', name: '电脑软件', icon: '▣', hint: 'Windows / macOS / Linux 安装包' },
+  { id: 'android', name: '安卓应用', icon: '▯', hint: 'APK 安装包或安卓应用源码' },
+  { id: 'ios', name: 'iOS / iPadOS', icon: '◐', hint: 'IPA 安装包或 iOS 应用源码' },
+  { id: 'ai', name: 'AI 工具', icon: '✦', hint: '大模型、Agent、AI 应用' },
+  { id: 'web', name: '网站 / 在线服务', icon: '◍', hint: '可自托管或在线使用的 Web 服务' },
+  { id: 'cli', name: '命令行工具', icon: '⌘', hint: '终端里运行的效率工具' },
+  { id: 'collection', name: '资源合集', icon: '◈', hint: ' awesome 清单、教程、书单' },
+]
+
+export function detectResource(repo) {
+  const kinds = new Set()
+  const evidence = {}
+  const platformAssets = { windows: 0, macos: 0, linux: 0, android: 0, ios: 0 }
+
+  for (const release of repo.releases || []) {
+    for (const asset of release.assets || []) {
+      if (Object.prototype.hasOwnProperty.call(platformAssets, asset.platform)) {
+        platformAssets[asset.platform]++
+      }
+    }
+  }
+
+  const topics = (repo.topics || []).map((t) => String(t).toLowerCase())
+  const desc = String(repo.description || '').toLowerCase()
+  const name = String(repo.name || '').toLowerCase()
+  const language = String(repo.language || '').toLowerCase()
+  const homepage = String(repo.homepage || '').trim()
+
+  const desktopCount = platformAssets.windows + platformAssets.macos + platformAssets.linux
+  if (desktopCount > 0) {
+    kinds.add('desktop')
+    const parts = []
+    if (platformAssets.windows) parts.push(`Windows ${platformAssets.windows} 个`)
+    if (platformAssets.macos) parts.push(`macOS ${platformAssets.macos} 个`)
+    if (platformAssets.linux) parts.push(`Linux ${platformAssets.linux} 个`)
+    evidence.desktop = `官方 Releases 提供：${parts.join('、')}`
+  } else if (topics.some((t) => ['desktop-app', 'desktop-application', 'windows', 'macos'].includes(t))
+    && /desktop|application|app/i.test(desc)) {
+    kinds.add('desktop')
+    evidence.desktop = 'GitHub 标注为桌面应用，但未见官方安装包，可能需自行编译'
+  }
+
+  if (platformAssets.android > 0) {
+    kinds.add('android')
+    evidence.android = `官方 Releases 提供 APK 安装包（${platformAssets.android} 个）`
+  } else if (topics.some((t) => ['android-app', 'android-application', 'mobile-app'].includes(t))
+    || (topics.includes('android') && ['kotlin', 'java', 'dart'].includes(language) && /app|应用/i.test(desc))) {
+    kinds.add('android')
+    evidence.android = 'Android 应用源码，未在 Releases 中发现 APK，需自行编译'
+  }
+
+  if (platformAssets.ios > 0) {
+    kinds.add('ios')
+    evidence.ios = `官方 Releases 提供 IPA 安装包（${platformAssets.ios} 个）`
+  } else if (topics.some((t) => ['ios-app', 'ios-application', 'swiftui', 'ipados'].includes(t))
+    || (topics.includes('ios') && language === 'swift')) {
+    kinds.add('ios')
+    evidence.ios = 'iOS / iPadOS 应用源码，未在 Releases 中发现 IPA，需自行编译或签名'
+  }
+
+  if (repo.category === 'ai' || topics.some((t) => ['ai', 'ai-agent', 'llm', 'generative-ai', 'chatgpt', 'rag', 'diffusion'].includes(t))) {
+    kinds.add('ai')
+    evidence.ai = repo.category === 'ai' ? '归类为 AI 与大模型主题' : `GitHub 标签：${topics.filter((t) => /ai|llm|gpt|rag|diffusion/.test(t)).slice(0, 3).join(', ')}`
+  }
+
+  if (topics.some((t) => ['self-hosted', 'selfhosted', 'web-app', 'dashboard', 'web-ui'].includes(t))
+    || (homepage && /\b(web|app|io|dev|ai|cloud|online|selfhost)\b/i.test(homepage) && /web|server|service|dashboard|平台|网站|在线|自托管/i.test(desc))) {
+    kinds.add('web')
+    evidence.web = homepage ? `提供官网 / Web 入口：${homepage.replace(/^https?:\/\//, '').slice(0, 60)}` : 'GitHub 标注为 Web 服务或自托管项目'
+  }
+
+  if (topics.some((t) => ['cli', 'command-line', 'terminal', 'cli-tool'].includes(t))
+    || (repo.installCommands || []).some((c) => c.official)) {
+    kinds.add('cli')
+    evidence.cli = topics.some((t) => ['cli', 'command-line', 'terminal', 'cli-tool'].includes(t)) ? 'GitHub 标注为命令行工具' : 'README 中提供官方命令行安装方式'
+  }
+
+  if (repo.category === 'learning' || /awesome|roadmap|tutorial|book|curriculum|cheatsheet|学习|教程|书单/i.test(name + ' ' + desc)
+    || topics.some((t) => ['awesome-list', 'tutorial', 'roadmap', 'books', 'course'].includes(t))) {
+    kinds.add('collection')
+    evidence.collection = '资源清单 / 教程 / 书单类项目'
+  }
+
+  // 保证至少有一个可展示的类型
+  if (!kinds.size) kinds.add('web')
+
+  return {
+    resourceKinds: RESOURCE_KINDS.filter((k) => kinds.has(k.id)).map((k) => k.id),
+    resourceEvidence: evidence,
+    platformAssets,
+    hasInstaller: desktopCount > 0 || platformAssets.android > 0 || platformAssets.ios > 0,
+  }
 }
 
 // ---------- AI 中文介绍 ----------
@@ -443,8 +593,18 @@ async function main() {
 
   log('开始抓取 GitHub 星数总榜...')
   const searchRepos = await fetchSearchTop(3)
+  log('开始按资源类型定向抓取（桌面/安卓/iOS/AI/网站/CLI/合集）...')
+  const curatedRepos = await fetchCuratedSources()
 
-  let repos = searchRepos.filter((r) => r && r.id && r.full_name)
+  const seenNames = new Set()
+  let repos = [...searchRepos, ...curatedRepos].filter((r) => {
+    if (!r || !r.id || !r.full_name) return false
+    const key = r.full_name.toLowerCase()
+    if (seenNames.has(key)) return false
+    seenNames.add(key)
+    return true
+  })
+  log(`候选项目 ${repos.length} 个（星数总榜 ${searchRepos.length} + 定向补充 ${curatedRepos.length}）`)
   if (MAX_REPOS) repos = repos.slice(0, MAX_REPOS)
 
   // 合并 Trending 中出现但榜单未覆盖的项目（需要补详情）
@@ -547,6 +707,16 @@ async function main() {
     }
   })
   if (seedUsed) warnings.push('部分安装包信息来自本地 Release 快照（GitHub API 限流），生产环境会用实时数据覆盖')
+
+  // 识别资源类型：必须在 releases 填充后执行，这样安装包证据才是真实抓取到的
+  log('识别资源类型（电脑软件 / 安卓 / iOS / AI / 网站 / CLI / 合集）...')
+  baseRepos.forEach((repo) => {
+    const detected = detectResource(repo)
+    repo.resourceKinds = detected.resourceKinds
+    repo.resourceEvidence = detected.resourceEvidence
+    repo.platformAssets = detected.platformAssets
+    repo.hasInstaller = detected.hasInstaller
+  })
 
   // AI 中文介绍：优先种子库 → 缓存 → AI 生成 → 原文降级
   const needIntro = baseRepos.filter((r) => !r.descriptionZh).slice(0, TOP_INTROS)
@@ -687,6 +857,7 @@ async function main() {
     warnings,
     rankComparisonDate: previousRanks?.date || null,
     categories: CATEGORY_RULES.map(({ id, name, icon }) => ({ id, name, icon })),
+    resourceKinds: RESOURCE_KINDS,
     ranks,
     history: history.slice(-31),
     repos: baseRepos,
@@ -699,7 +870,10 @@ async function main() {
   if (warnings.length) log(`警告 ${warnings.length} 条：`, warnings.slice(0, 5))
 }
 
-main().catch((err) => {
-  console.error('[StarScope] 抓取失败：', err)
-  process.exit(1)
-})
+// 作为脚本运行时才抓取；被 import 时只导出识别函数，方便本地校验
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error('[StarScope] 抓取失败：', err)
+    process.exit(1)
+  })
+}
